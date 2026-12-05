@@ -67,11 +67,15 @@ def apply(root,preset,log):
         rules=json.load(open(os.path.join(here,'balanced_rules.json'))).get(TRACK,[])
         if not rules: log.append('no changes: stock restrictions kept (see balanced_rules.json)')
         for rule in rules:
-            for me in root.iter():
-                if me.tag=='MarkupElement' and me.get('Name')==rule['zone']:
+            for me in [m for m in root.iter() if m.tag=='MarkupElement' and m.get('Name')==rule['zone']]:
+                if True:
                     for k,v in rule.get('set',{}).items():
                         for p in me.iter():
                             if p.tag=='Property' and p.get('Type')==k: p.set('Value',v)
+                    if 'split' in rule:   # keep start..a in this zone, add a copy covering b..end
+                        a,bb=rule['split']; cp=copy.deepcopy(me); cp.set('Name',rule['zone']+'_b'); cp.set('Start',bb)
+                        me.set('End',a); ml=root.children[0]; ml.children.insert(ml.children.index(me)+1,cp)
+                        log.append('%s split: %s-%s and %s %s-%s'%(rule['zone'],me.get('Start'),a,cp.get('Name'),bb,cp.get('End')))
                     if 'start' in rule: me.set('Start',rule['start'])
                     if 'end' in rule: me.set('End',rule['end'])
                     log.append('%s -> %s-%s %s : %s'%(rule['zone'],me.get('Start'),me.get('End'),rule.get('set',''),rule['why']))

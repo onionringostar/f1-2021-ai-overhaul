@@ -1,17 +1,65 @@
 {
  "_about": "Balanced preset: stock restrictions are kept in corner sequences, chicanes, esses and street sections; they are lifted or trimmed only where a real-world overtaking or defending spot sits at the end of a straight. Positions are fractions of a lap from the start line, matched against the game's own DRS and heavy-braking (lock-up) zones.",
  "monza": [
-  {"zone": "ai_override_04", "set": {"overtake": "Default"}, "why": "Variante della Roggia braking zone (0.362-0.393) is a main real overtaking spot at the end of the Curva Grande run"},
-  {"zone": "ai_override_03", "start": "0.705", "why": "Ascari: allow overtakes under braking at the end of DRS 2 (0.687-0.705), keep them banned inside the chicane"}
+  {
+   "zone": "ai_override_04",
+   "set": {
+    "overtake": "Default"
+   },
+   "why": "Variante della Roggia braking zone (0.362-0.393) is a main real overtaking spot at the end of the Curva Grande run"
+  },
+  {
+   "zone": "ai_override_03",
+   "start": "0.705",
+   "why": "Ascari: allow overtakes under braking at the end of DRS 2 (0.687-0.705), keep them banned inside the chicane"
+  }
  ],
  "montreal": [
-  {"zone": "ai_override_01", "set": {"overtake": "Default"}, "why": "Final chicane braking at the end of the back-straight DRS zone is the main real overtaking spot"},
-  {"zone": "ai_override_03", "end": "0.005", "why": "Allow defending on the last ~200 m of the main straight into turn 1; no weaving earlier on the straight"}
+  {
+   "zone": "ai_override_01",
+   "set": {
+    "overtake": "Default"
+   },
+   "why": "Final chicane braking at the end of the back-straight DRS zone is the main real overtaking spot"
+  },
+  {
+   "zone": "ai_override_03",
+   "end": "0.985",
+   "why": "T1-T2: allow defending from the researched defend window (0.985) into the T1 braking zone (0.015-0.088); no weaving earlier on the straight"
+  }
  ],
  "abu_dhabi": [
-  {"zone": "ai_override_01", "end": "0.600", "why": "Back straight: allow taking a defensive line in the last ~300 m before the hairpin braking zone (0.660)"}
+  {
+   "zone": "ai_override_01",
+   "end": "0.600",
+   "why": "Back straight: allow taking a defensive line in the last ~300 m before the hairpin braking zone (0.660)"
+  }
  ],
  "suzuka": [
-  {"zone": "ai_override_01", "set": {"overtake": "Default"}, "why": "Main straight into turn 1 (inside the DRS zone, before the 0.122 braking point) is Suzuka's main overtaking spot"}
+  {
+   "zone": "ai_override_01",
+   "set": {
+    "overtake": "Default"
+   },
+   "why": "Main straight into turn 1 (inside the DRS zone, before the 0.122 braking point) is Suzuka's main overtaking spot"
+  }
+ ],
+ "_version": "v2 (2026-12-05): adds the stock-vs-real conflicts from docs/TRACK_RESEARCH.md (data/track_zones.json): Shanghai T1, Monaco Nouvelle chicane, Montreal T1 defend window moved to the researched start.",
+ "shanghai": [
+  {
+   "zone": "ai_override_01",
+   "end": "0.004",
+   "why": "T1-T3 snail (0.034-0.168): allow defending from the researched defend window (0.004) through the corner; blocking stays banned on the start/finish straight before it"
+  }
+ ],
+ "monaco": [
+  {
+   "zone": "ai_override_03",
+   "split": [
+    "0.555",
+    "0.6465"
+   ],
+   "why": "Nouvelle chicane after the tunnel (0.585-0.6465) is Monaco's main passing spot: allow defending from 0.555 through the chicane; blocking stays banned in the tunnel before it and Tabac/Piscine after it"
+  }
  ]
 }
