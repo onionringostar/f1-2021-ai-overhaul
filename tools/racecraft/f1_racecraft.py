@@ -208,7 +208,7 @@ def guess_type(v):
     if v["str"] is not None:
         return "text", v["str"]
     f, i = v["f32"], v["i32"]
-    if i == 0:
+    if i == 0 or v["raw8"][:4] == b"\0\0\0\x80":
         return "zero", 0          # 0.0 and 0 look the same; pass --as float or --as int to change
     if i == 1:
         return "int/bool", 1
@@ -346,8 +346,8 @@ def load_names(t, p):
     if os.path.exists(cache):
         with open(cache) as f:
             names = {int(k): v for k, v in json.load(f).items()}
-        if sum(1 for h in names if h in t.nodes) < 0.8 * len(names):
-            names = {}
+        if sum(1 for h in names if h in t.nodes) < 0.8 * len(names) or len(t.nodes) > 1.1 * max(1, len(names)) + 100:
+            names = {}  # stale, or the table has grown since (a session loaded more keys)
     if not names:
         names = resolve_names(t, getattr(p, "exe_path", None))
         os.makedirs(OUT, exist_ok=True)
@@ -414,6 +414,8 @@ def cmd_get(a):
         print("No setting matches", a.pattern)
     for n, h in hits:
         v = t.read_node(t.nodes[h][1])
+        if v is None:
+            print("%s = (unreadable, the game may be loading)" % n); continue
         print("%s = %s   (%s)" % (n, v["value"], v["type"]))
 
 
@@ -457,6 +459,8 @@ def apply_specs(lines, as_type=None, dry=False):
         for n, h in hits:
             node = t.nodes[h][1]
             v = t.read_node(node)
+            if v is None:
+                print("  skip %s: unreadable (game loading?)" % n); continue
             hexkey = "%016x" % h
             orig = backup["entries"].get(hexkey)
             if orig is None:
@@ -487,6 +491,7 @@ def apply_specs(lines, as_type=None, dry=False):
                 print("    write failed")
                 continue
             backup["entries"][hexkey] = orig
+            save_backup(backup)
             changed += 1
     if not dry:
         save_backup(backup)
@@ -526,7 +531,11 @@ def cmd_watch(a):
         print("No setting matches", a.pattern); return
     try:
         while True:
-            print(time.strftime("%H:%M:%S"), "  ".join("%s=%s" % (n.split(".")[-1], t.read_node(t.nodes[h][1])["value"]) for n, h in hits))
+            vals = []
+            for n, h in hits:
+                v = t.read_node(t.nodes[h][1])
+                vals.append("%s=%s" % (n.split(".")[-1], v["value"] if v else "?"))
+            print(time.strftime("%H:%M:%S"), "  ".join(vals))
             time.sleep(1)
     except KeyboardInterrupt:
         pass
