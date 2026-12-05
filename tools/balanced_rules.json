@@ -1,0 +1,17 @@
+{
+ "_about": "Balanced preset: stock restrictions are kept in corner sequences, chicanes, esses and street sections; they are lifted or trimmed only where a real-world overtaking or defending spot sits at the end of a straight. Positions are fractions of a lap from the start line, matched against the game's own DRS and heavy-braking (lock-up) zones.",
+ "monza": [
+  {"zone": "ai_override_04", "set": {"overtake": "Default"}, "why": "Variante della Roggia braking zone (0.362-0.393) is a main real overtaking spot at the end of the Curva Grande run"},
+  {"zone": "ai_override_03", "start": "0.705", "why": "Ascari: allow overtakes under braking at the end of DRS 2 (0.687-0.705), keep them banned inside the chicane"}
+ ],
+ "montreal": [
+  {"zone": "ai_override_01", "set": {"overtake": "Default"}, "why": "Final chicane braking at the end of the back-straight DRS zone is the main real overtaking spot"},
+  {"zone": "ai_override_03", "end": "0.005", "why": "Allow defending on the last ~200 m of the main straight into turn 1; no weaving earlier on the straight"}
+ ],
+ "abu_dhabi": [
+  {"zone": "ai_override_01", "end": "0.600", "why": "Back straight: allow taking a defensive line in the last ~300 m before the hairpin braking zone (0.660)"}
+ ],
+ "suzuka": [
+  {"zone": "ai_override_01", "set": {"overtake": "Default"}, "why": "Main straight into turn 1 (inside the DRS zone, before the 0.122 braking point) is Suzuka's main overtaking spot"}
+ ]
+}

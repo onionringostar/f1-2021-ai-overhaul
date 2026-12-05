@@ -9,6 +9,9 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
 - **Per-track AI zone mod (v1).** Each track's `trackmarkup` file has zones where AI blocking or
   overtaking is turned off. `build_zones.py` rebuilds those files from your own install with a preset:
   - `open`: removes the stock "Disable" on blocking/overtaking (blue-flag zones untouched)
+  - `balanced`: stock restrictions kept in corners, chicanes and street sections; lifted or trimmed only at real
+    overtaking/defending spots at the end of straights (Monza Roggia/Ascari, Montreal final chicane and main straight,
+    Abu Dhabi back straight, Suzuka turn 1). Rules and reasons: tools/balanced_rules.json
   - `pressure`: experimental, whole-lap `block/overtake=Pressure` copied from the F1 22 Improved AI mod (unconfirmed in F1 2021)
 - **Race logger.** Reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time and retirements.
 
@@ -43,6 +46,13 @@ python tools/install_zones.py install "F:\Games\F1 2021" mod/zones_open bahrain 
 ```
 Originals are copied to `backups/` first. Patched archives keep all original data byte-identical
 except the one zone entry.
+
+## One-click (Windows, needs only Python)
+- INSTALL_OPEN_ALL_TRACKS.bat / INSTALL_BALANCED_ALL_TRACKS.bat: back up and patch all 24 tracks
+- RESTORE_ORIGINAL_FILES.bat: put every original back
+- START_RACE_LOGGER.bat: log one race; COMPARE_RESULTS.bat: stock vs modded table (logs/comparison.md)
+
+`build_zones.py` writes pre-compressed `.zst` files next to each zone file, so installing does not need zstd.
 
 ## Restore
 ```

@@ -7,8 +7,8 @@ What it measures (all inferred from telemetry, the game has no collision event i
   contact      = a car's wing/floor/sidepod/diffuser damage jumps while another car is within 6 m
   solo_damage  = damage jump with no car within 6 m (barrier, kerb, debris)
   overtake     = two cars swap race position on track (neither in the pit lane)
-  side_by_side = seconds two cars spend within 5 m of track distance and 6 m of each other
-  battle       = adjacent cars within 1.0 s for at least one full lap (counted per pair, per stint)
+  side_by_side = seconds two cars above 108 km/h spend overlapped (under 4 m apart along the track, 6 m apart in space)
+  battle       = adjacent cars within 0.5 s for at least one full lap after lap 1 (per pair, per stint)
   retirement   = RTMT event
 """
 import socket, struct, sys, time, json, csv, os, math
@@ -18,7 +18,7 @@ TRACKS={0:'melbourne',1:'paul_ricard',2:'shanghai',3:'bahrain',4:'catalunya',5:'
 def dec(b):
     try: return b.decode('utf-8')
     except UnicodeDecodeError: return b.decode('latin-1')
-CONTACT_M=6.0; DMG_STEP=2
+CONTACT_M=6.0; DMG_STEP=2; BATTLE_GAP_S=0.5
 class Logger:
     def __init__(s,label):
         s.label=label; s.events=[]; s.names={}; s.ai={}; s.pos={}; s.lap={}; s.pit={}; s.dist={}
@@ -84,24 +84,25 @@ class Logger:
                         if back: s.events.remove(back[-1]); print('  (position swap reversed within 3 s, not counted)')
                         else: s.ev('overtake',i,j,'P%d->P%d'%(old,p))
         s.pos.update(new)
+        dt=min(s.t-getattr(s,'last_lap_t',s.t),0.5); s.last_lap_t=s.t
         order=sorted(new,key=lambda i:new[i])
         for a,b in zip(order,order[1:]):  # a ahead of b
             if s.pit.get(a) or s.pit.get(b): continue
             gapm=s.dist.get(a,0)-s.dist.get(b,0); spd=max(s.vel.get(b,1),10)
             key=(min(a,b),max(a,b))
-            if 0<=gapm and gapm/spd<1.0:
+            if 0<=gapm and gapm/spd<BATTLE_GAP_S and s.lap.get(b,0)>1:
                 st=s.close.setdefault(key,[s.t,s.dist.get(b,0)])
                 if s.dist.get(b,0)-st[1]>=self_lap(s) and key not in s.battles: s.battles[key]=s.t; s.ev('battle_1lap',b,a)
             else:
                 if key in s.close:
                     st=s.close.pop(key); s.battles.pop(key,None)
-            if 0<=gapm<5 and a in s.xyz and b in s.xyz and math.dist(s.xyz[a],s.xyz[b])<6:
-                s.sbs[key]=s.sbs.get(key,0)+0.05
+            if dt>0 and 0<=gapm<4 and s.vel.get(a,0)>30 and s.vel.get(b,0)>30 and a in s.xyz and b in s.xyz and math.dist(s.xyz[a],s.xyz[b])<6:
+                s.sbs[key]=s.sbs.get(key,0)+dt
     def summary(s):
         c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
         return {'track':s.track,'label':s.label,'race_time_s':round(getattr(s,'tmax',s.t)),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
                 'solo_damage':c('solo_damage'),'overtakes':c('overtake'),'overtakes_after_lap1':sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1),'overtakes_AI_AI':c('overtake','AI-AI'),'battles_1lap':c('battle_1lap'),
-                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0])}
+                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0]),'logger_version':2}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
 

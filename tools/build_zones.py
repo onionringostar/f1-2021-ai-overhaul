@@ -3,20 +3,24 @@ usage: python build_zones.py <game dir> <preset> <out dir> [track ...]
 presets:
   none      - no changes; tests that a repacked archive loads
   open      - remove stock 'Disable' on block/overtake zones (blue flags untouched)
+  balanced  - stock kept except tuned real overtaking/defending spots (rules in balanced_rules.json)
   pressure  - experimental: one whole-lap zone block=Pressure, overtake=Pressure (F1 22 Improved AI style)
 Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touches the game dir."""
-import sys,os,subprocess,copy
+import sys,os,subprocess,copy,json
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
 from erp_extract import parse; import bxml
 def load(game,track):
     for line in open(os.path.join(here,'track_files.tsv')):
         t,rt,p,n=line.rstrip('\n').split('\t')
         if t==track and rt=='TM':
-            erp=os.path.join(game,'2021_asset_groups/environment_package/tracks',p); d,res=parse(erp)
+            erp=os.path.join(game,'2021_asset_groups/environment_package/tracks',p)
+            bk=os.path.join(os.path.dirname(here),'backups','2021_asset_groups/environment_package/tracks',p)
+            src=bk if os.path.exists(bk) else erp   # always build from the untouched original
+            d,res=parse(src)
             for name,typ,fr in res:
                 if typ=='TM':
                     fn,off,size,flags,comp,packed=fr[0]
-                    with open(erp,'rb') as f: f.seek(d+off); raw=f.read(packed)
+                    with open(src,'rb') as f: f.seek(d+off); raw=f.read(packed)
                     raw=subprocess.run(['zstd','-dc'],input=raw,capture_output=True,check=True).stdout
                     return erp,name,raw
     raise KeyError(track)
@@ -50,15 +54,31 @@ def apply(root,preset,log):
             ps.children.append(bxml.E('Property',[('Type',k),('Value',v)]))
         a.children.append(ps); at.children.append(a); me.children.append(at); ml.children.append(me)
         log.append('added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure')
+    elif preset=='balanced':
+        rules=json.load(open(os.path.join(here,'balanced_rules.json'))).get(TRACK,[])
+        if not rules: log.append('no changes: stock restrictions kept (see balanced_rules.json)')
+        for rule in rules:
+            for me in root.iter():
+                if me.tag=='MarkupElement' and me.get('Name')==rule['zone']:
+                    for k,v in rule.get('set',{}).items():
+                        for p in me.iter():
+                            if p.tag=='Property' and p.get('Type')==k: p.set('Value',v)
+                    if 'start' in rule: me.set('Start',rule['start'])
+                    if 'end' in rule: me.set('End',rule['end'])
+                    log.append('%s -> %s-%s %s : %s'%(rule['zone'],me.get('Start'),me.get('End'),rule.get('set',''),rule['why']))
     else: raise SystemExit('unknown preset '+preset)
 if __name__=='__main__':
     game,preset,out=sys.argv[1:4]; tracks=sys.argv[4:] or sorted({l.split('\t')[0] for l in open(os.path.join(here,'track_files.tsv'))})
     os.makedirs(out,exist_ok=True); summary=[]
     for t in tracks:
         erp,name,raw=load(game,t); root,tail=bxml.loads(raw); assert bxml.dumps(root,tail)==raw
+        global TRACK; TRACK=t
         log=[]; apply(root,preset,log); new=bxml.dumps(root,tail)
         base=os.path.join(out,t+'_common.trackmarkup')
         open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
+        try:
+            import erp_patch; open(base+'.zst','wb').write(erp_patch.zcompress(new))  # lets install run without zstd
+        except Exception as e: print('note: no .zst written (%s); install will need zstd'%e)
         rel=os.path.relpath(erp,game).replace(os.sep,'/')
         summary.append('%s\t%s\t%s\t%d changes'%(t,rel,name,len(log)))
         open(os.path.join(out,t+'_changes.txt'),'w').write('\n'.join(log)+'\n')

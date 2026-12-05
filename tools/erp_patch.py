@@ -18,13 +18,13 @@ def zcompress(raw, level=19):
     finally: os.unlink(tn)
     assert out[4]&0x04==0 and out[4]&0x20, 'unexpected zstd frame header'
     return out
-def patch(src, dst, resname, newraw, frag=0, level=19):
+def patch(src, dst, resname, newraw, frag=0, level=19, packed=None):
     with open(src,'rb') as f:
         h=bytearray(f.read(0x38)); info_size=struct.unpack_from('<Q',h,0x18)[0]; data_off=struct.unpack_from('<Q',h,0x20)[0]
         nres=struct.unpack_from("<I",h,0x30)[0]; buf=bytearray(f.read(data_off-0x38))
         loc,allf=entries(bytes(buf),nres); frs,md5pos=loc[resname]; fp=frs[frag]
         comp=buf[fp+24]; old_off,old_size=struct.unpack_from('<QQ',buf,fp+4); old_packed=struct.unpack_from('<Q',buf,fp+25)[0]
-        new_packed=zcompress(newraw,level) if comp else newraw
+        new_packed=(packed if packed is not None else zcompress(newraw,level)) if comp else newraw
         old_len=old_packed if comp else old_size; delta=len(new_packed)-old_len
         for q in allf:
             o=struct.unpack_from('<Q',buf,q+4)[0]

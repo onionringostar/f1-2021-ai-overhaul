@@ -24,6 +24,7 @@ def manifest(pdir):
     return m
 def install(game,pdir,tracks):
     s=state(); m=manifest(pdir)
+    if tracks==['all']: tracks=sorted(m)
     for t in tracks:
         rel,name=m[t]; g=os.path.join(game,rel); b=os.path.join(BK,rel)
         if t not in s:
@@ -31,8 +32,9 @@ def install(game,pdir,tracks):
             if not os.path.exists(b): shutil.copyfile(g,b)
             h=sha(b); assert h==sha(g),'backup mismatch '+t
             s[t]={'rel':rel,'sha256':h}
-        new=open(os.path.join(pdir,t+'_common.trackmarkup.bxml'),'rb').read()
-        tmp=g+'.zonemod_tmp'; erp_patch.patch(b,tmp,name,new); os.replace(tmp,g)
+        base=os.path.join(pdir,t+'_common.trackmarkup'); new=open(base+'.bxml','rb').read()
+        packed=open(base+'.zst','rb').read() if os.path.exists(base+'.zst') else None
+        tmp=g+'.zonemod_tmp'; erp_patch.patch(b,tmp,name,new,packed=packed); os.replace(tmp,g)
         s[t]['preset']=os.path.basename(os.path.normpath(pdir)); save(s); print('installed',t,s[t]['preset'])
 def uninstall(game,tracks):
     s=state()
@@ -42,6 +44,6 @@ def uninstall(game,tracks):
         del s[t]; save(s); print('restored',t)
 if __name__=='__main__':
     cmd=sys.argv[1]
-    if cmd=='install': install(sys.argv[2],sys.argv[3],sys.argv[4:])
+    if cmd=='install': install(sys.argv[2],sys.argv[3],sys.argv[4:] or ['all'])
     elif cmd=='uninstall': uninstall(sys.argv[2],sys.argv[3:])
     else: print(json.dumps(state(),indent=1))
