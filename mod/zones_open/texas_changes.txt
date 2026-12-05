@@ -1,1 +1,4 @@
-
+removed scripted lock-up zone lockup_zone_01 0.09-0.11
+removed scripted lock-up zone lockup_zone_02 0.44-0.462
+removed scripted lock-up zone lockup_zone_03 0.66-0.681
+removed scripted lock-up zone lockup_zone_04 0.95-0.964

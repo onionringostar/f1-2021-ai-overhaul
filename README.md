@@ -12,6 +12,7 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
   - `balanced`: stock restrictions kept in corners, chicanes and street sections; lifted or trimmed only at real
     overtaking/defending spots at the end of straights (Monza Roggia/Ascari, Montreal final chicane and main straight,
     Abu Dhabi back straight, Suzuka turn 1). Rules and reasons: tools/balanced_rules.json
+  - All presets (except `none`) also remove the track's scripted wheel lock-up zones, so no lock-up is placed by the track file. `--keep-lockups` keeps them.
   - `pressure`: experimental, whole-lap `block/overtake=Pressure` copied from the F1 22 Improved AI mod (unconfirmed in F1 2021)
 - **Race logger.** Reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time and retirements.
 
