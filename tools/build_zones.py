@@ -1,6 +1,7 @@
 """Build modified per-track AI zone files (trackmarkup) for F1 2021.
 usage: python build_zones.py <game dir> <preset> <out dir> [track ...]
 presets:
+  none      - no changes; tests that a repacked archive loads
   open      - remove stock 'Disable' on block/overtake zones (blue flags untouched)
   pressure  - experimental: one whole-lap zone block=Pressure, overtake=Pressure (F1 22 Improved AI style)
 Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touches the game dir."""
@@ -25,7 +26,9 @@ def overrides(root):
             for a in me.iter():
                 if a.tag=='Attribute' and a.get('Type')=='ai_override': yield me,a
 def apply(root,preset,log):
-    if preset=='open':
+    if preset=='none':
+        log.append('no changes (repack test)')
+    elif preset=='open':
         for me,a in overrides(root):
             for p in a.iter():
                 if p.tag=='Property' and p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':

@@ -1,27 +1,41 @@
-"""Replace one resource fragment inside an EGO ERP (v3/v4) by appending new zstd data and
-rewriting that fragment's offset/size/packed size and the resource MD5. Everything else is
-copied byte for byte."""
-import struct, hashlib, subprocess, shutil, os
-def locate(buf, nres):
-    p=0; out={}
+"""Replace one resource fragment inside an EGO ERP (v3/v4) the way ERP tools do: the data region is
+rewritten in original order with the new blob in place, later fragment offsets are shifted, and the
+resource MD5 is updated. New data is zstd-compressed with the same frame layout as the game's own
+(content size in header, no checksum). All other resource bytes are copied unchanged."""
+import struct, hashlib, subprocess, os, tempfile
+def entries(buf, nres):
+    p=0; out={}; frs_all=[]
     for i in range(nres):
         esz=struct.unpack_from('<I',buf,p)[0]; s=p+4
         nl=struct.unpack_from('<H',buf,s)[0]; name=buf[s+2:s+2+nl].rstrip(b'\0').decode()
         q=s+2+nl+16+4; nf=buf[q]; q+=1; frs=[]
-        for j in range(nf): frs.append(q); q+=33
-        out[name]=(frs,q)  # q = md5 position
-        p=s+esz
+        for j in range(nf): frs.append(q); frs_all.append(q); q+=33
+        out[name]=(frs,q); p=s+esz
+    return out,frs_all
+def zcompress(raw, level=19):
+    with tempfile.NamedTemporaryFile(delete=False) as t: t.write(raw); tn=t.name
+    try: out=subprocess.run(['zstd','-%d'%level,'--no-check','-c','-q',tn],capture_output=True,check=True).stdout
+    finally: os.unlink(tn)
+    assert out[4]&0x04==0 and out[4]&0x20, 'unexpected zstd frame header'
     return out
 def patch(src, dst, resname, newraw, frag=0, level=19):
-    shutil.copyfile(src,dst)
-    with open(dst,'r+b') as f:
-        h=f.read(0x38); info_size=struct.unpack_from('<Q',h,0x18)[0]; data_off=struct.unpack_from('<Q',h,0x20)[0]
-        nres=struct.unpack_from('<I',h,0x30)[0]; buf=bytearray(f.read(info_size))
-        loc=locate(bytes(buf),nres); frs,md5pos=loc[resname]; fp=frs[frag]
-        comp=buf[fp+24]
-        packed=subprocess.run(['zstd','-%d'%level,'-c','-q'],input=newraw,capture_output=True,check=True).stdout if comp else newraw
-        f.seek(0,2); end=f.tell(); f.write(packed)
-        struct.pack_into('<QQ',buf,fp+4,end-data_off,len(newraw))
-        struct.pack_into('<Q',buf,fp+25,len(packed))
+    with open(src,'rb') as f:
+        h=bytearray(f.read(0x38)); info_size=struct.unpack_from('<Q',h,0x18)[0]; data_off=struct.unpack_from('<Q',h,0x20)[0]
+        nres=struct.unpack_from("<I",h,0x30)[0]; buf=bytearray(f.read(data_off-0x38))
+        loc,allf=entries(bytes(buf),nres); frs,md5pos=loc[resname]; fp=frs[frag]
+        comp=buf[fp+24]; old_off,old_size=struct.unpack_from('<QQ',buf,fp+4); old_packed=struct.unpack_from('<Q',buf,fp+25)[0]
+        new_packed=zcompress(newraw,level) if comp else newraw
+        old_len=old_packed if comp else old_size; delta=len(new_packed)-old_len
+        for q in allf:
+            o=struct.unpack_from('<Q',buf,q+4)[0]
+            if o>old_off: struct.pack_into('<Q',buf,q+4,o+delta)
+        struct.pack_into('<Q',buf,fp+12,len(newraw)); struct.pack_into('<Q',buf,fp+25,len(new_packed))
         if len(frs)==1: buf[md5pos:md5pos+16]=hashlib.md5(newraw).digest()
-        f.seek(0x38); f.write(bytes(buf))
+        with open(dst,'wb') as o:
+            o.write(h); o.write(buf); assert o.tell()==data_off
+            f.seek(data_off)
+            remaining=old_off
+            while remaining>0:
+                c=f.read(min(remaining,1<<24)); o.write(c); remaining-=len(c)
+            o.write(new_packed); f.seek(data_off+old_off+old_len)
+            for c in iter(lambda:f.read(1<<24),b''): o.write(c)
