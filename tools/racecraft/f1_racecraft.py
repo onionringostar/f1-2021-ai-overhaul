@@ -419,7 +419,7 @@ def cmd_get(a):
         print("%s = %s   (%s)" % (n, v["value"], v["type"]))
 
 
-SPEC = re.compile(r"^\s*(\S+)\s*(\*=|\+=|=)\s*(\S+)\s*$")
+SPEC = re.compile(r"^\s*(\S.*?)\s*(\*=|\+=|=)\s*(\S+)\s*$")
 
 
 def load_backup(pid):
