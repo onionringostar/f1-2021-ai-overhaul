@@ -15,7 +15,10 @@ import socket, struct, sys, time, json, csv, os, math
 HDR=struct.Struct('<HBBBBQfIBB'); LAP=struct.Struct('<IIHHfffBBBBBBBBBBBBBBHHB'); DMG=struct.Struct('<4f4B4B15B')
 MOT=struct.Struct('<ffffff6h6f'); PART=struct.Struct('<BBBBBBB48sB')
 TRACKS={0:'melbourne',1:'paul_ricard',2:'shanghai',3:'bahrain',4:'catalunya',5:'monaco',6:'montreal',7:'silverstone',8:'hockenheim',9:'hungaroring',10:'spa',11:'monza',12:'singapore',13:'suzuka',14:'abu_dhabi',15:'texas',16:'brazil',17:'austria',18:'sochi',19:'mexico',20:'baku',21:'sakhir_short',22:'silverstone_short',23:'texas_short',24:'suzuka_short',25:'hanoi',26:'zandvoort',27:'imola',28:'portimao',29:'jeddah'}
-CONTACT_M=6.0; DMG_STEP=4
+def dec(b):
+    try: return b.decode('utf-8')
+    except UnicodeDecodeError: return b.decode('latin-1')
+CONTACT_M=6.0; DMG_STEP=2
 class Logger:
     def __init__(s,label):
         s.label=label; s.events=[]; s.names={}; s.ai={}; s.pos={}; s.lap={}; s.pit={}; s.dist={}
@@ -35,14 +38,14 @@ class Logger:
         return best
     def handle(s,data):
         if len(data)<24: return
-        fmt,maj,minr,ver,pid,uid,st,frame,pc,pc2=HDR.unpack_from(data,0); s.t=st; o=24
+        fmt,maj,minr,ver,pid,uid,st,frame,pc,pc2=HDR.unpack_from(data,0); s.t=st; s.tmax=max(getattr(s,'tmax',0),st); o=24
         if fmt!=2021: return
         if pid==1 and len(data)>=24+11:
             s.track=TRACKS.get(struct.unpack_from('<b',data,24+7)[0],'unknown'); LAPLEN[s.track]=struct.unpack_from('<H',data,24+4)[0] or 5000
         elif pid==4:
             n=data[o]; o+=1
             for i in range(22):
-                a,drv,net,team,my,num,nat,nm,tel=PART.unpack_from(data,o+i*56); s.ai[i]=a; s.names[i]=nm.split(b'\0')[0].decode('utf-8','replace') or 'car%d'%i
+                a,drv,net,team,my,num,nat,nm,tel=PART.unpack_from(data,o+i*56); s.ai[i]=a; s.names[i]=dec(nm.split(b'\0')[0]) or 'car%d'%i
             s.active={i for i in range(n)}
         elif pid==0:
             for i in range(22):
@@ -76,7 +79,10 @@ class Logger:
             old=s.pos.get(i)
             if old and p<old and not s.pit.get(i):
                 for j,q in new.items():
-                    if j!=i and s.pos.get(j)==p and q==old and not s.pit.get(j): s.ev('overtake',i,j,'P%d->P%d'%(old,p))
+                    if j!=i and s.pos.get(j)==p and q==old and not s.pit.get(j):
+                        back=[e for e in s.events[-40:] if e['type']=='overtake' and e['car']==s.name(j) and e['other']==s.name(i) and s.t-e['time']<3.0]
+                        if back: s.events.remove(back[-1]); print('  (position swap reversed within 3 s, not counted)')
+                        else: s.ev('overtake',i,j,'P%d->P%d'%(old,p))
         s.pos.update(new)
         order=sorted(new,key=lambda i:new[i])
         for a,b in zip(order,order[1:]):  # a ahead of b
@@ -93,9 +99,9 @@ class Logger:
                 s.sbs[key]=s.sbs.get(key,0)+0.05
     def summary(s):
         c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
-        return {'track':s.track,'label':s.label,'race_time_s':round(s.t),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
-                'solo_damage':c('solo_damage'),'overtakes':c('overtake'),'overtakes_AI_AI':c('overtake','AI-AI'),'battles_1lap':c('battle_1lap'),
-                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty')}
+        return {'track':s.track,'label':s.label,'race_time_s':round(getattr(s,'tmax',s.t)),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
+                'solo_damage':c('solo_damage'),'overtakes':c('overtake'),'overtakes_after_lap1':sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1),'overtakes_AI_AI':c('overtake','AI-AI'),'battles_1lap':c('battle_1lap'),
+                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0])}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
 
@@ -137,7 +143,7 @@ def main():
     except KeyboardInterrupt: pass
     out=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'logs'); os.makedirs(out,exist_ok=True)
     base=os.path.join(out,'%s_%s_%s'%(time.strftime('%Y%m%d_%H%M'),L.track,label))
-    with open(base+'_events.csv','w',newline='') as f:
+    with open(base+'_events.csv','w',newline='',encoding='utf-8-sig') as f:
         w=csv.DictWriter(f,fieldnames=['time','lap','type','car','other','pairing','info']); w.writeheader(); w.writerows(L.events)
     json.dump(L.summary(),open(base+'_summary.json','w'),indent=1); print(json.dumps(L.summary(),indent=1)); print('saved',base)
 if __name__=='__main__': main()
