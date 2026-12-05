@@ -5,8 +5,9 @@ presets:
   open      - remove stock 'Disable' on block/overtake zones (blue flags untouched)
   balanced  - stock kept except tuned real overtaking/defending spots (rules in balanced_rules.json)
   pressure  - experimental: one whole-lap zone block=Pressure, overtake=Pressure (F1 22 Improved AI style)
-By default every preset except 'none' also removes the scripted wheel lock-up zones
-(canned_event_wheel_lockup) so lock-ups are not placed by the track file; add --keep-lockups to keep them.
+Every preset except 'none' can also remove the wheel lock-up zones
+(canned_event_wheel_lockup) only with --remove-lockups. They are kept by default: race_type Pressure lock-ups fire
+only when braking close to a rival, which the natural-mistakes gamedb preset relies on.
 Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touches the game dir."""
 import sys,os,subprocess,copy,json
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
@@ -76,14 +77,14 @@ def apply(root,preset,log):
                     log.append('%s -> %s-%s %s : %s'%(rule['zone'],me.get('Start'),me.get('End'),rule.get('set',''),rule['why']))
     else: raise SystemExit('unknown preset '+preset)
 if __name__=='__main__':
-    args=[a for a in sys.argv[1:] if a!='--keep-lockups']; KEEP_LOCKUPS='--keep-lockups' in sys.argv
+    args=[a for a in sys.argv[1:] if a not in ('--keep-lockups','--remove-lockups')]; REMOVE_LOCKUPS='--remove-lockups' in sys.argv
     game,preset,out=args[0:3]; tracks=args[3:] or sorted({l.split('\t')[0] for l in open(os.path.join(here,'track_files.tsv'))})
     os.makedirs(out,exist_ok=True); summary=[]
     for t in tracks:
         erp,name,raw=load(game,t); root,tail=bxml.loads(raw); assert bxml.dumps(root,tail)==raw
         global TRACK; TRACK=t
         log=[]; apply(root,preset,log)
-        if not KEEP_LOCKUPS and preset!='none': remove_lockups(root,log)
+        if REMOVE_LOCKUPS and preset!='none': remove_lockups(root,log)
         new=bxml.dumps(root,tail)
         base=os.path.join(out,t+'_common.trackmarkup')
         open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
