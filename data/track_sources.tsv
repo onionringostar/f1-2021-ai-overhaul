@@ -1,0 +1,41 @@
+key	url	what it supports
+pf1_corners	https://www.planetf1.com/features/f1-most-dangerous-corners-ranked	Most dangerous corners: Jeddah T21/22, Eau Rouge, Copse, Piscine, Wall of Champions, Baku T8-10, 130R, Parabolica, Barcelona T14
+pf1_overtaking	https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar	Hard-to-pass tracks: Monaco, Hungaroring (passes limited to T1-T2), Marina Bay (T7 the one clear chance), Suzuka (T1, risky hairpin)
+dartmouth_lap1	https://sites.dartmouth.edu/sportsanalytics/2024/01/30/lights-out-and-away-we-go-how-race-factors-and-track-conditions-impact-first-lap-incidents-in-formula-1	117 first-lap incidents: 63% in the first two corners, ~36% at corner 1, almost none after corner 10; rain over-represented; street-circuit incidents less severe
+pirelli_2021	https://www.motorsport.com/f1/news/pirelli-reveals-30-increase-in-f1-overtakes-from-2021-to-2022/10403864/	599 proper overtakes in 2021 (about 27 per race), 785 in 2022
+f1_melb_t1	https://formula1.com/en/video/top-10-turn-1-melees-in-melbourne.1762445157788978190	Melbourne turn 1 melees (lap-1 funnel)
+bhr_2020	https://en.wikipedia.org/wiki/2020_Bahrain_Grand_Prix	Grosjean lap-1 crash after T3 on the run to T4 after moving across into Kvyat
+bhr_2021	https://en.wikipedia.org/wiki/2021_Bahrain_Grand_Prix	Verstappen passes Hamilton off track at T4 and gives it back; T4 track-limits policing
+imola_2021	https://www.formula1.com/en/latest/article/verstappen-takes-victory-from-hamilton-and-norris-in-action-packed-grand.4skUwE9rxHf7BE1xI2M1AG	Start contact at Tamburello, Latifi/Mazepin at Acque Minerali, Hamilton lock-up at Tosa, Russell/Bottas wet-grass crash at Tamburello, restart spins, Perez spin at Villeneuve
+por_2021	https://www.motorsport.com/f1/news/10-things-we-learned-2021-portuguese-gp/6502025/	T14 track limits, restart lost by looking in mirrors, Mazepin ignoring blue flags
+por_2021_wiki	https://en.wikipedia.org/wiki/2021_Portuguese_Grand_Prix	Hamilton passes Verstappen and Bottas into T1
+sau_2021	https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix	Schumacher T22 crash, restart pile-up approaching T3, Verstappen dive and Hamilton outside move at T1, contact at T26/27
+hun_2021	https://en.wikipedia.org/wiki/2021_Hungarian_Grand_Prix	Wet lap-1 T1 pile-up (Bottas and Stroll braking too late), Alonso defends Hamilton for 12 laps then locks up into T1
+ita_2021	https://en.wikipedia.org/wiki/2021_Italian_Grand_Prix	Lap-1 T4 squeeze (Verstappen/Hamilton), Giovinazzi rejoin contact at T5, Verstappen/Hamilton T1-2 crash after pit-exit side-by-side, Perez off-track pass at T4, sprint lap-1 Gasly at Curva Grande
+ita_2020	https://en.wikipedia.org/wiki/2020_Italian_Grand_Prix	Leclerc crash at Parabolica
+aut_2021	https://en.wikipedia.org/wiki/2021_Austrian_Grand_Prix	Lap-1 contact at T3/T4, Norris pushes Perez off at T4, Perez forces Leclerc off at T4 and T6
+aut_2019	https://en.wikipedia.org/wiki/2019_Austrian_Grand_Prix	Verstappen passes Leclerc at T3 with contact in the last laps
+aze_2018	https://en.wikipedia.org/wiki/2018_Azerbaijan_Grand_Prix	Ricciardo hits Verstappen into T1 after repeated defensive moves; lap-1 contact at T2/T3
+aze_2021	https://en.wikipedia.org/wiki/2021_Azerbaijan_Grand_Prix	Two-lap restart: Hamilton locks up and runs straight on at T1
+bra_2021	https://en.wikipedia.org/wiki/2021_S%C3%A3o_Paulo_Grand_Prix	Verstappen and Hamilton both off at T4 (outside line squeezed)
+bra_2003	https://en.wikipedia.org/wiki/2003_Brazilian_Grand_Prix	Wet race: many cars aquaplane off at Curva do Sol (T3) where water runs across the track
+esp_2016	https://en.wikipedia.org/wiki/2016_Spanish_Grand_Prix	Hamilton and Rosberg crash on lap 1 at T4 after a closing-the-door move with an energy-mode mistake
+esp_2021	https://en.wikipedia.org/wiki/2021_Spanish_Grand_Prix	Verstappen dives up the inside of Hamilton into T1 on lap 1
+aus_2016	https://en.wikipedia.org/wiki/2016_Australian_Grand_Prix	Alonso hits Gutierrez on the approach to T3 and flips
+mex_2021	https://en.wikipedia.org/wiki/2021_Mexico_City_Grand_Prix	Long run to T1: three-wide, Ricciardo hits Bottas at T1 on lap 1
+mon_2021	https://en.wikipedia.org/wiki/2021_Monaco_Grand_Prix	Leclerc crashes at the Swimming Pool exit in qualifying
+can_1999	https://en.wikipedia.org/wiki/1999_Canadian_Grand_Prix	Three world champions crash into the final-chicane exit wall (Wall of Champions)
+can_2019	https://en.wikipedia.org/wiki/2019_Canadian_Grand_Prix	Vettel runs across the grass at T3-T4 under pressure and rejoins in front of Hamilton
+fra_2021	https://en.wikipedia.org/wiki/2021_French_Grand_Prix	Verstappen runs wide at T1-2 on lap 1; passes Hamilton into the Mistral chicane with fresher tyres late in the race
+chn_2018	https://en.wikipedia.org/wiki/2018_Chinese_Grand_Prix	Verstappen lunges at Vettel into the T14 hairpin and spins him
+gbr_2021	https://en.wikipedia.org/wiki/2021_British_Grand_Prix	Hamilton and Verstappen collide at Copse on lap 1
+sgp_2017	https://en.wikipedia.org/wiki/2017_Singapore_Grand_Prix	Wet start: Vettel, Raikkonen and Verstappen collide before T1
+rus_2021	https://en.wikipedia.org/wiki/2021_Russian_Grand_Prix	Late rain: leader Norris stays on slicks and slides off; drivers who pitted for intermediates gain
+bel_2012	https://en.wikipedia.org/wiki/2012_Belgian_Grand_Prix	Grosjean triggers a lap-1 pile-up at La Source after moving across
+bel_2018	https://en.wikipedia.org/wiki/2018_Belgian_Grand_Prix	Hulkenberg misjudges braking into La Source on lap 1 and launches Alonso over Leclerc
+bel_2021	https://en.wikipedia.org/wiki/2021_Belgian_Grand_Prix	Norris crashes at Eau Rouge/Raidillon in wet qualifying; race held behind the safety car
+jpn_1989	https://en.wikipedia.org/wiki/1989_Japanese_Grand_Prix	Senna and Prost collide at the Casio chicane
+jpn_2005	https://en.wikipedia.org/wiki/2005_Japanese_Grand_Prix	Alonso passes Schumacher round the outside of 130R; Raikkonen passes Fisichella into T1 on the last lap
+usa_2021	https://en.wikipedia.org/wiki/2021_United_States_Grand_Prix	Hamilton takes the lead into the wide uphill T1 at the start; late DRS chase into T12
+ned_2021	https://en.wikipedia.org/wiki/2021_Dutch_Grand_Prix	Tarzan (T1) is the main overtaking spot; banked corners make passing hard elsewhere
+abu_2021	https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix	New layout: lap-1 dive into T6 and cut chicane, last-lap pass into T5 hairpin

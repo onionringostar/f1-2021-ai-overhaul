@@ -1,0 +1,145 @@
+track,spot,corner,start,end,overtake_weight,incident_weight,lap1_risk,wet_risk,pass_styles,incident_causes,position_confidence,suggested_block,suggested_overtake,defend_window_start,after_drs_zone,sources,note
+bahrain,T1,T1 hairpin (end of main straight),0.095,0.141,3,2,3,1,drs|late_brake|slipstream,lap1_funnel|lockup|defending_move,high,Default,Pressure,0.065,True,bhr_2021,Main passing spot. A pass that fails into T1 often sets up a switchback into T2-T3.
+bahrain,T2-3,T2-T3 and the run to T4,0.141,0.185,1,2,3,0,switchback|cutback_exit,lap1_funnel|squeeze_outside,med,Default,Default,,True,bhr_2020,Lap-1 cars spread across the track; a driver moving across on the run to T4 caused Grosjean's 2020 crash.
+bahrain,T4,T4 right-hander,0.245,0.3,3,2,2,0,drs|late_brake|outside,track_limits|squeeze_outside|kerb,high,Default,Pressure,0.215,True,bhr_2021,Second DRS zone. Wide entry allows the outside line; exit kerbs and track limits tempt drivers to run wide.
+bahrain,T8,T8 hairpin,0.39,0.432,1,1,1,0,late_brake,lockup,high,Default,Default,,False,-,Occasional dive after a good exit from T7.
+bahrain,T10,T9-T10 downhill left,0.475,0.517,2,2,1,0,late_brake,lockup|downhill_braking|tailwind,high,Default,Default,0.445,False,-,Braking while turning downhill; front-left lock-ups and running wide are common.
+bahrain,T11,T11 (end of DRS 3),0.61,0.66,2,1,0,0,drs|late_brake,defending_move,med,Default,Default,0.58,True,-,DRS 3 ends into T11; passes here are often set up from T10.
+bahrain,T13,T13 left-hander,0.72,0.781,1,1,0,0,slipstream|late_brake,-,med,Default,Default,,False,-,Rare; mostly sets up a run into T14.
+bahrain,T14,T14-T15 final corners,0.88,0.928,1,1,0,0,late_brake|cutback_exit,track_limits|lockup,high,Default,Default,,False,-,Positioning for the main-straight slipstream into T1.
+monza,T1,Rettifilo chicane (T1-T2),0.122,0.175,3,3,3,1,slipstream|drs|late_brake,lap1_funnel|lockup|kerb|defending_move|pit_exit_merge,high,Default,Pressure,0.092,True,ita_2021|pf1_corners,"The busiest pass and crash spot: lap-1 funnel, cut chicanes, sausage-kerb launch in 2021 after a pit-exit side-by-side."
+monza,CurvaGrande,"Curva Grande (flat, side-by-side)",0.175,0.318,1,2,3,0,slipstream|outside,squeeze_outside|high_speed,med,Default,Default,,True,ita_2021,Cars stay side by side out of T1; Gasly crashed here after contact on lap 1 of the 2021 sprint.
+monza,Roggia,Variante della Roggia (T4-T5),0.35,0.388,3,2,2,0,slipstream|late_brake,squeeze_outside|track_limits|rejoin,high,Default,Pressure,0.32,False,ita_2021,Slipstream down Curva Grande. Outside car gets pushed onto the run-off; off-track passes and contact on the rejoin (Giovinazzi/Sainz at T5 in 2021).
+monza,Lesmo1,Lesmo 1,0.412,0.467,1,1,0,1,outside,gravel,med,Default,Default,,False,-,Gravel on exit; few passes.
+monza,Lesmo2,Lesmo 2,0.475,0.5275,1,1,0,1,late_brake,gravel,med,Default,Default,,False,-,Exit gravel punishes running wide.
+monza,Ascari,Variante Ascari (T8-T10),0.672,0.7125,2,2,1,0,drs|slipstream|late_brake,kerb|gravel,high,Default,Default,0.642,True,-,DRS 2 ends here; aggressive kerb use and gravel on exit.
+monza,Parabolica,Parabolica (Curva Alboreto),0.848,0.9,1,2,0,0,late_brake|outside,track_limits|high_speed,high,Default,Default,,False,ita_2020|pf1_corners,Leclerc crashed here in 2020; track-limits deletions.
+hungaroring,T1,T1 downhill right,0.085,0.155,3,3,3,3,drs|late_brake|slipstream,lap1_funnel|lockup|wet_patch,high,Default,Pressure,0.055,True,hun_2021|pf1_overtaking,The main pass spot. 2021 wet start: two drivers braked too late and wiped out five cars.
+hungaroring,T2,T2 left-hander,0.208,0.275,2,2,2,1,switchback|outside|drs,squeeze_outside|track_limits,high,Default,Default,0.178,True,pf1_overtaking,Second DRS zone ends here; cars alongside from T1 fight on.
+hungaroring,T4,T3-T4 fast section,0.35,0.484,1,1,1,1,outside,track_limits|high_speed,med,Default,Default,,False,-,Occasional brave outside moves; off-track passes.
+hungaroring,T6,T6-T7 chicane,0.5,0.596,1,2,1,1,late_brake,kerb|lockup,high,Default,Default,,False,-,Late dive at the chicane; kerb strikes.
+hungaroring,T12,T12 right-hander,0.765,0.815,1,1,0,1,late_brake,lockup,high,Default,Default,,False,-,Rare dives.
+hungaroring,T14,T14 final corner,0.884,0.947,0,1,0,1,-,track_limits,med,Default,Default,,False,-,Exit speed sets up T1; no passes.
+imola,Tamburello,Tamburello chicane,0.154,0.196,3,3,3,3,drs|late_brake|slipstream,lap1_funnel|wet_patch|squeeze_outside|kerb,high,Default,Pressure,0.124,True,imola_2021,"Only DRS zone. 2021: start contact here, and Russell/Bottas crashed on the wet grass on the approach."
+imola,Villeneuve,Villeneuve chicane,0.28,0.343,1,1,1,2,late_brake,kerb|wet_patch,med,Default,Default,,False,imola_2021,Kerbs; Perez spun here in the wet in 2021.
+imola,Tosa,Tosa hairpin,0.345,0.407,2,2,1,2,late_brake,lockup|gravel,med,Default,Default,0.315,False,imola_2021,Second-best pass spot; Hamilton locked up and went into the gravel here in 2021.
+imola,AcqueMinerali,Acque Minerali,0.487,0.6307,1,2,1,3,late_brake,downhill_braking|wet_patch|wall,med,Default,Default,,False,imola_2021,Downhill braking onto a damp kerb; Latifi and Mazepin spun here in 2021.
+imola,VarianteAlta,Variante Alta,0.694,0.738,1,2,0,2,late_brake,kerb|lockup,high,Default,Default,,False,-,Big kerbs; bouncing over them unsettles the car.
+imola,Rivazza,Rivazza,0.853,0.889,1,1,1,2,late_brake,cold_tyres|restart_concertina,high,Default,Default,,False,imola_2021,Restart spot; Verstappen nearly lost the lead here on the 2021 restart.
+jeddah,T1,T1-T2 chicane,0.045,0.093,3,3,3,0,drs|late_brake|outside,lap1_funnel|restart_concertina|track_limits|defending_move,high,Default,Pressure,0.015,True,sau_2021,"2021: inside dive, outside pass, both cars off track; most restarts decided here."
+jeddah,T3,Run to T3,0.093,0.17,1,2,3,0,-,restart_concertina|wall,med,Default,Default,,True,sau_2021,"2021 restart pile-up approaching T3 (Leclerc/Perez, Mazepin/Russell)."
+jeddah,Esses,T4-T12 blind esses,0.17,0.315,0,2,1,0,-,blind|wall|high_speed,low,Disable,Disable,,False,pf1_corners,Flat-out between walls; no realistic passes.
+jeddah,T13,T13 banked hairpin,0.45,0.508,1,1,0,0,late_brake,lockup,low,Default,Default,,False,-,Occasional dive.
+jeddah,T22,T21-T22 fast blind left,0.79,0.82,0,3,0,0,-,blind|wall|high_speed,low,Disable,Disable,,False,sau_2021|pf1_corners,Schumacher crashed at T22 in the 2021 race; a top-ranked dangerous corner.
+jeddah,T27,T27 final corner,0.865,0.913,3,2,1,0,drs|late_brake,defending_move|lockup,high,Default,Pressure,0.835,True,sau_2021,End of DRS 2; 2021 contact at T26/27 when the leader braked hard.
+abu_dhabi,T1,T1 left-hander,0.031,0.077,1,2,3,0,late_brake,lap1_funnel,high,Default,Default,,False,-,Short run from the grid; lap-1 contact.
+abu_dhabi,T5,T5 hairpin,0.202,0.25,2,2,1,0,late_brake,lockup|defending_move,high,Default,Default,0.172,False,abu_2021,The decisive last-lap pass in 2021 came from a late dive here.
+abu_dhabi,T6,T6-T7 chicane (end of DRS 1),0.459,0.517,3,2,2,0,drs|late_brake|outside,track_limits|squeeze_outside,high,Default,Pressure,0.429,True,abu_2021,Main pass spot; 2021 lap-1 dive left the defender cutting the chicane.
+abu_dhabi,T9,T9 hairpin (end of DRS 2),0.64,0.71,3,1,0,0,drs|late_brake|switchback,lockup,high,Default,Pressure,0.61,True,-,Second DRS zone; switchbacks if the move into T6 failed.
+abu_dhabi,T12,Hotel section entry,0.798,0.836,1,1,0,0,late_brake,lockup,med,Default,Default,,False,-,Occasional dive.
+abu_dhabi,Final,Final corners,0.892,0.9785,0,1,0,0,-,track_limits|wall,med,Default,Default,,False,-,Walls close on exit.
+austria,T1,T1 uphill right,0.057,0.115,2,2,3,0,drs|late_brake|outside,lap1_funnel|track_limits,high,Default,Default,0.027,True,aut_2021,Lap-1 funnel uphill; outside line possible.
+austria,T3,T3 uphill hairpin,0.279,0.337,3,3,3,0,drs|late_brake|switchback,defending_move|squeeze_outside|lap1_funnel,high,Default,Pressure,0.249,True,aut_2021|aut_2019,"Main pass spot. Contact on exit when the inside car runs wide (2019 last-lap pass, 2021 lap-1 contact)."
+austria,T4,T4 downhill right,0.46,0.525,2,2,2,0,drs|late_brake|outside,squeeze_outside|gravel,high,Default,Default,0.43,True,aut_2021,Cars arrive side by side from T3; 2021 penalties for forcing others off here.
+austria,T6,T6-T7 fast sweeps,0.57,0.73,1,2,1,1,outside,squeeze_outside|gravel,med,Default,Default,,False,aut_2021,Leclerc was forced onto the gravel here in 2021.
+austria,T9,T9-T10 final corners,0.815,0.933,1,2,0,1,late_brake,track_limits|gravel|lockup,high,Default,Default,,False,-,Track limits and gravel on exit.
+baku,T1,T1 left (end of main straight),0.011,0.0562,3,3,3,0,drs|slipstream|late_brake,lap1_funnel|restart_concertina|lockup|defending_move,high,Default,Pressure,0.981,True,aze_2018|aze_2021,Very long flat run with tow; drivers moving under braking caused the 2018 team-mate crash; restart lock-up in 2021.
+baku,T2,T2 left,0.08,0.1151,1,1,2,0,late_brake,lockup,high,Default,Default,,True,-,Lap-1 congestion.
+baku,T3,T3 left (end of DRS 1),0.224,0.2621,3,2,2,0,drs|late_brake,lockup|wall,high,Default,Pressure,0.194,True,aze_2018,Second main pass spot.
+baku,Castle,T8-T10 castle section,0.4301,0.4891,0,3,1,0,-,wall|blind,high,Disable,Disable,,False,pf1_corners,7.6 m wide; barrier hits and escape-road visits. AI already bans everything here.
+baku,T15,T15 downhill left,0.597,0.6321,1,2,0,0,late_brake,downhill_braking|lockup|wall,high,Default,Default,,False,-,Downhill braking onto a wall; lock-ups into the run-off.
+baku,T16,T16 onto the long straight,0.655,0.6921,1,1,0,0,late_brake,wall,high,Default,Default,,False,-,Exit speed sets up the run to T1.
+brazil,T1,Senna S (T1-T2),0.025,0.084,3,3,3,2,drs|late_brake|switchback,lap1_funnel|defending_move,high,Default,Pressure,0.995,True,-,Downhill braking into a left; frequent lap-1 contact.
+brazil,T3,Curva do Sol (T3),0.084,0.134,0,1,1,3,-,wet_patch,low,Default,Default,,True,bra_2003,Water runs across here in rain; many cars aquaplaned off in 2003.
+brazil,T4,Descida do Lago (T4),0.255,0.311,3,2,1,1,drs|late_brake|outside,squeeze_outside|track_limits|defending_move,high,Default,Pressure,0.225,True,bra_2021,Second pass spot; in 2021 the defender braked late and both cars ran off.
+brazil,T6,Ferradura and Laranjinha,0.395,0.48,1,1,0,1,outside,gravel,med,Default,Default,,False,-,Occasional brave moves.
+brazil,Infield,"Pinheirinho, Bico de Pato, Mergulho",0.483,0.635,1,1,0,2,late_brake,lockup,low,Default,Default,,False,-,Tight infield; occasional dives.
+brazil,T12,Juncao (T12),0.695,0.755,0,1,0,1,-,track_limits,med,Default,Default,,False,-,Exit speed onto the long uphill run.
+catalunya,T1,T1-T2,0.127,0.193,3,2,3,0,drs|late_brake|outside,lap1_funnel|defending_move,high,Default,Pressure,0.097,True,esp_2021,Main pass spot; 2021 lap-1 dive past the pole-sitter.
+catalunya,T4,T3-T4 (Repsol),0.3175,0.385,1,2,2,0,outside,squeeze_outside|gravel,med,Default,Default,,False,esp_2016,2016 team-mate crash after a car closed the door on lap 1.
+catalunya,T5,T5 downhill left,0.412,0.4715,1,1,1,0,late_brake,lockup|gravel,high,Default,Default,,False,-,Rare dives.
+catalunya,T10,T10 (end of DRS 1),0.7,0.7625,2,1,0,0,drs|late_brake,lockup,high,Default,Default,0.67,False,-,Second pass spot.
+catalunya,Chicane,Final chicane (T14-T15),0.834,0.901,0,1,0,0,-,kerb|track_limits,med,Default,Default,,False,pf1_corners,Exit sets up the T1 slipstream.
+melbourne,T1,T1-T2,0.025,0.09,2,3,3,1,drs|late_brake|switchback,lap1_funnel|squeeze_outside,high,Default,Default,0.995,True,f1_melb_t1,Famous for lap-1 melees.
+melbourne,T3,T3 right (end of DRS 1),0.165,0.221,3,2,2,1,drs|late_brake,lockup|gravel,high,Default,Pressure,0.135,True,aus_2016,Main pass spot; 2016 high-speed crash on the approach after a rear-end hit.
+melbourne,T6,T6,0.323,0.375,1,2,1,1,late_brake,wall|high_speed,med,Default,Default,,False,-,"Fast corner, walls close."
+melbourne,T9,T9-T10,0.451,0.5,1,1,0,1,late_brake,gravel,med,Default,Default,,False,-,Occasional dives.
+melbourne,T11,T11-T12 fast chicane,0.57,0.668,0,2,0,1,-,kerb|high_speed|gravel,med,Disable,Disable,,False,-,Kerb strikes at speed.
+melbourne,T13,T13 (end of DRS 2),0.745,0.7995,2,1,0,1,drs|late_brake,lockup,high,Default,Default,0.715,True,-,Second pass spot.
+mexico,T1,T1-T3 (end of the 1.2 km straight),0.23,0.2865,3,3,3,0,slipstream|drs|late_brake|outside,lap1_funnel|squeeze_outside|track_limits,high,Default,Pressure,0.2,False,mex_2021,"Longest run to T1 of the year: 3-wide, contact and cut corners on lap 1."
+mexico,T4,T4 (end of DRS 2),0.435,0.48,2,1,1,0,drs|late_brake,lockup,high,Default,Default,0.405,True,-,Second pass spot.
+mexico,Esses,T7-T11 esses,0.564,0.699,0,1,0,0,-,track_limits,med,Default,Default,,False,-,Follow-only section.
+mexico,Stadium,Stadium T12 (end of DRS 3),0.805,0.86,1,1,0,0,drs|late_brake,lockup,high,Default,Default,,True,-,Occasional dive.
+monaco,T1,Ste Devote (T1),0.02,0.077,2,3,3,2,late_brake,lap1_funnel|wall,high,Default,Default,0.99,True,pf1_overtaking,Lap-1 congestion; walls.
+monaco,Mirabeau,Mirabeau (T5),0.246,0.286,1,1,1,1,late_brake,lockup|wall,med,Default,Default,,False,pf1_overtaking,Occasional lunge.
+monaco,Hairpin,Fairmont/Loews hairpin (T6),0.303,0.35,1,1,2,0,late_brake,lap1_funnel,high,Default,Default,,False,pf1_overtaking,Lap-1 queue; slow contact.
+monaco,Chicane,Nouvelle chicane (after the tunnel),0.585,0.6465,2,2,1,1,late_brake,lockup|kerb,high,Default,Default,0.555,False,-,Only real braking zone after a straight.
+monaco,Piscine,Tabac and Swimming Pool,0.6725,0.762,0,3,0,2,-,wall|kerb,med,Disable,Disable,,False,mon_2021|pf1_corners,Millimetres from barriers; early turn-in hits the wall.
+monaco,Rascasse,La Rascasse,0.771,0.822,1,1,0,1,late_brake,wall,high,Default,Default,,False,-,Rare dive.
+montreal,T1,T1-T2,0.015,0.088,2,3,3,1,drs|late_brake|switchback,lap1_funnel|squeeze_outside,high,Default,Default,0.985,True,-,Lap-1 contact through the T1-T2 hairpin.
+montreal,T3,T3-T4 chicane,0.1147,0.18,1,2,1,1,late_brake,rejoin|wall|track_limits,med,Default,Default,,False,can_2019,Running across the grass and rejoining unsafely (2019 penalty).
+montreal,T6,T6-T7,0.247,0.308,1,1,0,1,late_brake,wall,high,Default,Default,,False,-,Walls on exit.
+montreal,T8,T8-T9 (end of DRS 1),0.42,0.47,2,1,0,1,drs|late_brake,kerb,high,Default,Default,0.39,True,-,Pass spot after a short straight.
+montreal,T10,T10 hairpin,0.572,0.639,3,2,1,1,late_brake,lockup,high,Default,Pressure,0.542,False,-,Heavy braking hairpin; classic place to dive.
+montreal,T13,Final chicane (Wall of Champions),0.855,0.91,3,3,0,2,drs|slipstream|late_brake,lockup|wall|kerb,high,Default,Pressure,0.825,True,can_1999|pf1_corners,Main pass spot at the end of the back-straight DRS; exit wall punishes the smallest error.
+paul_ricard,T1,T1-T2 esses,0.0398,0.0887,2,2,2,0,drs|late_brake,lap1_funnel|track_limits,high,Default,Default,0.0098,True,fra_2021,Lap-1 run-wide in 2021.
+paul_ricard,T3,T3-T5 complex,0.1587,0.2369,1,1,1,0,late_brake,track_limits,med,Default,Default,,False,-,Occasional moves.
+paul_ricard,Mistral,Mistral chicane (T8-T9),0.4383,0.4982,3,1,0,0,drs|slipstream|late_brake,lockup|track_limits,high,Default,Pressure,0.4083,True,fra_2021,Main pass spot; 2021 race-winning pass with fresher tyres.
+paul_ricard,Beausset,Beausset (T11-T12),0.664,0.8041,0,1,0,0,-,track_limits,med,Default,Default,,False,-,"Long corner, run-off everywhere."
+paul_ricard,T14,T13-T15 final corners,0.842,0.9196,1,1,0,0,late_brake,track_limits,high,Default,Default,,False,-,Positioning for the main straight.
+portimao,T1,T1 right,0.079,0.117,3,2,3,0,drs|slipstream|late_brake|restart,lap1_funnel|defending_move,high,Default,Pressure,0.049,True,por_2021_wiki|por_2021,Main pass spot; restarts lost by looking in the mirrors.
+portimao,T3,T3 right,0.155,0.19,2,2,2,0,late_brake|switchback,lap1_funnel|lockup,high,Default,Default,0.125,False,-,Cars alongside from T1 fight on into T3.
+portimao,T5,T5 hairpin (end of DRS 2),0.312,0.35,3,1,1,0,drs|late_brake,lockup,high,Default,Pressure,0.282,True,-,Second pass spot.
+portimao,Rollercoaster,T6-T8 blind crests,0.395,0.493,0,1,0,1,-,blind,med,Default,Default,,False,-,Follow-only section.
+portimao,T14,T14-T15 final corners,0.84,0.892,0,1,0,0,-,track_limits,med,Default,Default,,False,por_2021,Track limits enforced at T14.
+shanghai,T1,T1-T3 snail,0.034,0.168,2,2,3,1,late_brake|outside|switchback,lap1_funnel|squeeze_outside,med,Default,Default,0.004,False,-,Very wide entry; cars side by side all the way round.
+shanghai,T6,T6 hairpin,0.245,0.3,2,2,1,1,late_brake,lockup,high,Default,Default,0.215,False,-,Late-braking dive.
+shanghai,T11,T11-T12,0.535,0.581,1,1,0,1,late_brake,lockup,high,Default,Default,,False,-,Occasional dive.
+shanghai,T14,T14 hairpin (end of the 1.2 km back straight),0.825,0.888,3,2,1,1,drs|slipstream|late_brake,lockup|defending_move,high,Default,Pressure,0.795,False,chn_2018,Main pass spot; an over-ambitious lunge spun a rival here in 2018.
+shanghai,T16,T16 final corner,0.907,0.955,0,1,0,1,-,track_limits,med,Default,Default,,True,-,Exit sets up the main straight.
+silverstone,Abbey,Abbey and Farm,0.024,0.085,1,2,3,1,outside,lap1_funnel|high_speed,med,Default,Default,,False,-,Fast lap-1 sorting.
+silverstone,Village,Village (T3),0.112,0.162,2,2,2,1,late_brake|outside,lap1_funnel|lockup,high,Default,Default,0.082,False,-,Second-best pass spot.
+silverstone,Loop,The Loop (T4),0.165,0.189,1,1,1,1,switchback,squeeze_outside,med,Default,Default,,False,-,Switchback from Village.
+silverstone,Brooklands,Brooklands (end of DRS 1),0.292,0.351,3,2,1,1,drs|late_brake|outside,lockup|squeeze_outside,high,Default,Pressure,0.262,True,-,Main pass spot after Wellington Straight.
+silverstone,Luffield,Luffield,0.352,0.378,1,1,0,1,switchback,-,med,Default,Default,,True,-,Switchback from Brooklands.
+silverstone,Copse,Copse (flat-out right),0.42,0.47,1,3,3,1,outside,high_speed|squeeze_outside,low,Default,Default,,False,gbr_2021|pf1_corners,2021 lap-1 collision; side-by-side at full speed.
+silverstone,Becketts,Maggots-Becketts-Chapel,0.4895,0.538,0,1,0,1,-,high_speed,med,Default,Default,,False,-,Follow-only.
+silverstone,Stowe,Stowe (end of DRS 2),0.81,0.866,3,2,0,1,drs|slipstream|late_brake,lockup,high,Default,Pressure,0.78,True,-,Main pass spot.
+silverstone,Club,Vale and Club,0.898,0.9425,2,2,0,1,late_brake,lockup|track_limits,high,Default,Default,0.868,False,-,Late-braking chicane.
+singapore,T1,T1-T3,0.045,0.125,2,3,3,3,drs|late_brake,lap1_funnel|wet_patch|wall,high,Default,Default,0.015,True,sgp_2017,2017 wet start crash before T1.
+singapore,T5,T5,0.152,0.205,1,1,1,1,late_brake,wall,med,Default,Default,,False,-,Occasional dive.
+singapore,T7,T7 (end of Raffles Boulevard),0.32,0.363,3,2,1,1,drs|late_brake,lockup|wall,high,Default,Pressure,0.29,True,pf1_overtaking,The one clear pass spot.
+singapore,T10,T8-T10,0.368,0.451,0,2,0,1,-,wall|kerb,med,Disable,Disable,,True,-,Walls; kerb strikes.
+singapore,T14,T14 (end of DRS 2),0.68,0.719,2,2,0,1,drs|late_brake,lockup|wall,high,Default,Default,0.65,True,-,Second pass spot.
+singapore,Bay,Bay section and final corners,0.744,0.97,0,2,0,1,-,wall,med,Disable,Disable,,True,-,Walls everywhere; mistakes caused by fatigue late in the race.
+sochi,T2,T2 (end of the long first straight),0.165,0.212,3,3,3,1,slipstream|drs|late_brake,lap1_funnel|track_limits,high,Default,Pressure,0.135,True,rus_2021,"Longest run to the first braking zone; cars 3-wide, run-off cutting."
+sochi,T4,T4,0.32,0.364,1,1,1,1,late_brake,lockup,high,Default,Default,,False,-,Occasional dive.
+sochi,Middle,T5-T12,0.39,0.627,0,1,0,2,-,wall,low,Default,Default,,False,rus_2021,Follow-only; slippery in rain.
+sochi,T13,T13 (end of DRS 2),0.77,0.8155,3,2,0,2,drs|late_brake,lockup|wet_patch,high,Default,Pressure,0.74,True,rus_2021,Second pass spot; late rain in 2021.
+sochi,Final,T14-T18,0.8155,0.9926,0,1,0,2,-,wall,med,Default,Default,,True,-,Walls; tricky when damp.
+spa_francorchamps,LaSource,La Source hairpin,0.02,0.062,2,3,3,2,drs|late_brake,lap1_funnel|lockup,high,Default,Default,0.99,True,bel_2012|bel_2018,Lap-1 pile-ups: 2012 and 2018 both started here.
+spa_francorchamps,EauRouge,Eau Rouge-Raidillon,0.062,0.122,1,3,2,3,slipstream|outside,blind|high_speed|wet_patch,low,Default,Default,,True,bel_2021|pf1_corners,Blind uphill compression; heavy crashes in the wet.
+spa_francorchamps,LesCombes,Les Combes (end of Kemmel straight),0.305,0.352,3,2,2,2,slipstream|drs|late_brake|outside,lockup|squeeze_outside,high,Default,Pressure,0.275,True,-,Main pass spot.
+spa_francorchamps,Bruxelles,Bruxelles (Rivage),0.3975,0.446,1,1,0,2,late_brake,lockup,med,Default,Default,,False,-,Downhill hairpin.
+spa_francorchamps,Pouhon,Pouhon,0.506,0.559,0,2,0,3,-,high_speed|wet_patch,med,Disable,Disable,,False,-,Fast double-left; wet off-camber.
+spa_francorchamps,Campus,Fagnes and Campus,0.608,0.655,1,1,0,2,late_brake,lockup,med,Default,Default,,False,-,Occasional dive.
+spa_francorchamps,Blanchimont,Blanchimont,0.85,0.89,0,2,0,3,-,high_speed|wet_patch,low,Disable,Disable,,False,-,Flat-out; heavy crashes if a car runs wide.
+spa_francorchamps,BusStop,Bus Stop chicane,0.925,0.9681,2,2,0,2,slipstream|late_brake,lockup|kerb|track_limits,high,Default,Default,0.895,False,-,Second pass spot; chicane cuts.
+suzuka,T1,T1-T2,0.102,0.157,3,2,3,1,drs|slipstream|outside,lap1_funnel|gravel,high,Default,Pressure,0.072,True,pf1_overtaking|jpn_2005,Main pass spot; last-lap outside pass in 2005.
+suzuka,Esses,S-curves (T3-T7),0.165,0.3125,0,1,1,2,-,high_speed|gravel,med,Default,Default,,False,-,Follow-only.
+suzuka,Degner,Degner 1 and 2,0.369,0.432,0,2,0,2,-,gravel|kerb,med,Disable,Disable,,False,-,Gravel immediately on exit.
+suzuka,Hairpin,Hairpin (T11),0.474,0.514,1,2,0,1,late_brake,lockup|gravel,high,Default,Default,,False,pf1_overtaking,Risky dive.
+suzuka,Spoon,Spoon,0.62,0.7,0,1,0,2,-,gravel,med,Default,Default,,False,-,Long double-apex.
+suzuka,130R,130R,0.78,0.81,1,2,0,2,outside,high_speed|squeeze_outside,low,Default,Default,,False,jpn_2005|pf1_corners,Flat-out; outside pass in 2005.
+suzuka,Casio,Casio triangle chicane,0.895,0.941,2,2,0,1,slipstream|late_brake,defending_move|lockup|kerb,high,Default,Default,0.865,False,jpn_1989,Famous collision in 1989; late-braking pass spot.
+texas,T1,T1 uphill hairpin,0.075,0.125,3,3,3,0,drs|late_brake|switchback|outside,lap1_funnel|squeeze_outside,high,Default,Pressure,0.045,True,usa_2021,"Very wide: multiple lines, switchbacks into T2."
+texas,Esses,T3-T9 esses,0.22,0.35,0,1,1,0,-,track_limits,med,Default,Default,,False,-,Follow-only.
+texas,T11,T11 hairpin,0.425,0.48,1,1,0,0,late_brake,lockup,high,Default,Default,,False,-,Sets up the back straight.
+texas,T12,T12 (end of the back straight),0.64,0.695,3,2,0,0,drs|slipstream|late_brake,lockup|defending_move,high,Default,Pressure,0.61,True,usa_2021,Main pass spot.
+texas,Stadium,Stadium T13-T15,0.7,0.788,1,1,0,0,switchback,track_limits,med,Default,Default,,True,-,Switchbacks from T12.
+texas,Final,T19-T20,0.935,0.98,1,1,0,0,late_brake,track_limits,high,Default,Default,,False,-,Positioning for the T1 slipstream.
+zandvoort,T1,Tarzan (T1),0.043,0.093,3,2,3,1,drs|late_brake|outside,lap1_funnel|lockup,high,Default,Pressure,0.013,True,ned_2021,Main pass spot; outside line works too.
+zandvoort,T3,Hugenholtz banked (T3),0.121,0.2,1,1,2,1,outside,squeeze_outside,med,Default,Default,,False,-,Banking allows two lines.
+zandvoort,Middle,Scheivlak and the middle sector,0.323,0.595,0,2,0,2,-,blind|gravel,low,Disable,Disable,,False,-,"Fast, narrow, gravel; follow-only."
+zandvoort,T11,T11 (end of DRS 1),0.6915,0.723,2,1,0,1,drs|late_brake,lockup,high,Default,Default,0.6615,True,-,Second pass spot.
+zandvoort,Final,Arie Luyendyk banked final corner,0.773,0.83,0,1,0,1,-,high_speed,med,Default,Default,,False,-,Flat-out banking onto the DRS straight.
