@@ -5,7 +5,11 @@ Reader/patcher written and self-tested on a simulated memory layout. Not yet run
 
 ## How the game stores them
 - All game parameters (about 1,000 names used directly by the code, plus per-car and per-driver blocks)
-  sit in **one global hash table** that is built in memory from `game.dat` at start-up.
+  sit in **one global hash table** built in memory at start-up from
+  `game_package/gamedatabases/gamedatabases.bin` (decoded by the personalities thread: records keyed by the same
+  FNV-1a 64 hash, values stored as enciphered text; see tools/gamedb/gamedb.py on branch driver-personalities).
+  So stock values can be read offline, and a persistent change can be an on-disk edit of that file (with backup).
+  This live tool stays useful for trying values mid-session without restarting.
 - Lookup function: RVA `0x1E4E160` (`F1_2021_dx12.exe` loads at its fixed base `0x140000000`, no ASLR).
   It hashes the full dotted name with **FNV-1a 64-bit** and searches a robin_hood flat map:
   - table owner pointer at RVA `0x2F34160`; table = `[owner + 0x38]`
@@ -42,7 +46,8 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/race
 `RACECRAFT_RESTORE.bat`.
 
 ## Open questions (need the game running)
-1. Exact element names (`vehicle_N`, `driver_N`) and which vehicle index the F1 2021 cars use.
+1. Which vehicle index the F1 2021 cars use (naming `vehicle_N` / `driver_N` confirmed in gamedatabases.bin:
+   41 vehicles, 120 drivers).
 2. Which values are copied once at session load (change them in the menu before the session) and which are
    read live (can be changed mid-race).
 3. Stock values, to choose sensible presets instead of the first-guess multipliers in `aware_v1.txt`.
@@ -51,5 +56,4 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/race
 ## Next steps
 1. Dump stock values (read only).
 2. Apply `aware_v1` in the menu, run the standard test race with the logger, compare with stock.
-3. Make it persistent: a small loader (for example an ASI/DLL proxy) that applies the preset at start-up,
-   once the in-memory changes are shown to work.
+3. Make it persistent by editing gamedatabases.bin (gamedb.py), once the changes are shown to work in a race.

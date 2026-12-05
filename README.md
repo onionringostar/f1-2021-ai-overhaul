@@ -16,7 +16,7 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
 - **Race logger.** Reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time and retirements.
 
 - **Global racecraft settings (new, experimental).** The ~200 AI settings (awareness, blocking, overtaking,
-  drafting, per-driver behaviour) live in one in-memory table loaded from `game.dat`. `tools/racecraft/f1_racecraft.py`
+  drafting, per-driver behaviour) live in one in-memory table loaded from `gamedatabases.bin`. `tools/racecraft/f1_racecraft.py`
   reads and changes them while the game runs (offline, memory only, nothing on disk changes). Findings and format:
   docs/RACECRAFT_SETTINGS.md. Not yet confirmed against the live game.
 
