@@ -98,9 +98,37 @@ class Logger:
                 'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty')}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
+
+def who_holds(port):
+    """Windows only: list processes bound to the UDP port."""
+    try:
+        import subprocess
+        out=subprocess.run(['netstat','-ano','-p','UDP'],capture_output=True,text=True).stdout
+        pids={l.split()[-1] for l in out.splitlines() if (':%d '%port) in l}
+        names=[]
+        for pid in pids:
+            t=subprocess.run(['tasklist','/FI','PID eq %s'%pid,'/FO','CSV','/NH'],capture_output=True,text=True).stdout.strip()
+            names.append('%s (PID %s)'%(t.split(',')[0].strip('"') if t else '?',pid))
+        return names
+    except Exception: return []
+def open_socket(port):
+    sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+    try:
+        sock.bind(('0.0.0.0',port))
+    except OSError:
+        print()
+        print('Port %d is already in use, so the logger cannot hear the game.'%port)
+        held=who_holds(port)
+        if held: print('It is held by: '+', '.join(held))
+        print('Most likely an older logger window is still open, or another telemetry app (SimHub, Crew Chief, etc.).')
+        print('Close it and run START_RACE_LOGGER.bat again.')
+        print('If you want to keep the other app, set its UDP forward to port 20778 and run the logger with:  set F1_PORT=20778')
+        return None
+    sock.settimeout(1.0); return sock
 def main():
     label=sys.argv[1] if len(sys.argv)>1 else 'run'; port=int(os.environ.get('F1_PORT','20777'))
-    sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); sock.bind(('0.0.0.0',port)); sock.settimeout(1.0)
+    sock=open_socket(port)
+    if sock is None: return
     L=Logger(label); print('listening on UDP',port,'- start the race. Ctrl+C to stop.')
     try:
         while not L.done:
