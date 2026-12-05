@@ -1,2 +1,8 @@
 ai_override_01 -> 0.8672-0.902 {'overtake': 'Default'} : Final chicane braking at the end of the back-straight DRS zone is the main real overtaking spot
 ai_override_03 -> 0.918-0.005  : Allow defending on the last ~200 m of the main straight into turn 1; no weaving earlier on the straight
+removed scripted lock-up zone lockup_zone_01 0.03-0.05
+removed scripted lock-up zone lockup_zone_02 0.262-0.284
+removed scripted lock-up zone lockup_zone_03 0.435-0.459
+removed scripted lock-up zone lockup_zone_04 0.587-0.62
+removed scripted lock-up zone lockup_zone_05 0.875-0.89
+removed scripted lock-up zone lockup_zone_pit 0.275-0.32

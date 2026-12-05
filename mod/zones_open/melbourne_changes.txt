@@ -2,3 +2,9 @@ ai_override_01 0.285-0.365: block Disable -> Default
 ai_override_02 0.67-0.715: block Disable -> Default
 ai_override_03 0.251-0.283: overtake Disable -> Default
 ai_override_04 0.613-0.648: overtake Disable -> Default
+removed scripted lock-up zone lockup_zone_01 0.04-0.062
+removed scripted lock-up zone lockup_zone_02 0.18-0.203
+removed scripted lock-up zone lockup_zone_03 0.338-0.355
+removed scripted lock-up zone lockup_zone_04 0.466-0.484
+removed scripted lock-up zone lockup_zone_05 0.76-0.781
+removed scripted lock-up zone lockup_zone_pit 0.21-0.29

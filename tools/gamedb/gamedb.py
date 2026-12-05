@@ -208,7 +208,7 @@ def new_value(stock_rec, op, arg):
     return fmt_number(x * k if op == "*=" else x + k, typ)
 
 
-LINE_RE = re.compile(r"^\s*(\S+)\s*(\*=|\+=|=)\s*(.*?)\s*$")
+LINE_RE = re.compile(r"^\s*(\S.*?)\s*(\*=|\+=|=)\s*(.*?)\s*$")  # names may contain spaces ("Per-race DNF")
 
 
 def read_preset(path):

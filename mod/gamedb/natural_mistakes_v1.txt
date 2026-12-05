@@ -1,0 +1,198 @@
+# Natural mistakes v1: errors come from racing situations, not from scripts or lap counters.
+# - Scripted AI spin-outs (stock: 0-2 per race on most tracks, never before lap 10) are switched OFF.
+# - Lock-ups instead come from pressure: an AI braking within a few metres of a rival (attacking or
+#   defending) at a braking zone has a chance to lock up and run wide; what happens next (missing the apex,
+#   running off, hitting the car ahead) is left to physics. Unforced random lock-ups are halved.
+# - Lock-up length varies more (0.3-1.4 s instead of 0.5-1 s) so no two incidents look the same.
+# - Per-track factors follow where real F1 drivers lock up: the heaviest stops from top speed
+#   (Monza T1, Montreal hairpin/final chicane, Baku T1/T3, Singapore, Mexico T1, Bahrain T1) and the
+#   tight lap-1 corners (Hungaroring T1, Monza T1, Baku T1, Sochi T2, Austin T1, La Source, Mexico T1).
+# - Wet: corner-exit throttle errors are 25% bigger than in the dry (stock: identical).
+# Mechanical failures (canned_events Failures/Faults) are left at stock.
+# Values are multiplied from STOCK; a later line for the same setting replaces an earlier one.
+
+# 1) No scripted crashes
+canned_events.Per-race DNFs.Per-race DNF_*.Accidents.SpinOut.minimum = 0
+canned_events.Per-race DNFs.Per-race DNF_*.Accidents.SpinOut.maximum = 0
+canned_events.Per-race DNFs.Per-race DNF_*.Accidents.SideSwipe.maximum = 0
+
+# 2) Lock-ups: fewer unforced ones, longer pressure range, more variety in how big they are
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.Random.RaceChance *= 0.5
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.MinDuration = 0.3
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.MaxDuration = 1.4
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.Random.RaceChance *= 0.5
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.MinDuration = 0.3
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.MaxDuration = 1.4
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.Random.RaceChance *= 0.5
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.MinDuration = 0.3
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.MaxDuration = 1.4
+
+# 3) Lock-ups under pressure, per track: base x2, then the track factor
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Dry.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Intermediate.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Wet.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Dry.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{melbourne}.LockUps.Wet.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{sepang}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{shanghai}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Dry.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Intermediate.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Wet.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Dry.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{bahrain}.LockUps.Wet.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{catalunya}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Dry.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Intermediate.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Wet.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Dry.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{monaco}.LockUps.Wet.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Dry.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Intermediate.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Wet.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{montreal}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Dry.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Intermediate.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Wet.Pressure.Chance *= 2.2
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Dry.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{austria}.LockUps.Wet.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Dry.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Intermediate.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Wet.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Dry.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{silverstone}.LockUps.Wet.Pressure.FirstLapChance *= 3.6
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hockenheim}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Dry.Pressure.FirstLapChance *= 4.8
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.8
+canned_events.Per-race DNFs.Per-race DNF_{hungaroring}.LockUps.Wet.Pressure.FirstLapChance *= 4.8
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Dry.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{spa_francorchamps}.LockUps.Wet.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Dry.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Intermediate.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Wet.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Dry.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{monza}.LockUps.Wet.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Dry.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Intermediate.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Wet.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{singapore}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Dry.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Intermediate.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Wet.Pressure.Chance *= 1.6
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{suzuka}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Dry.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Intermediate.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Wet.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{abu_dhabi}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Dry.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Intermediate.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Wet.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Dry.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{texas}.LockUps.Wet.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Dry.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{brazil}.LockUps.Wet.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Dry.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Intermediate.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Wet.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Dry.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{sochi}.LockUps.Wet.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Dry.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Intermediate.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Wet.Pressure.Chance *= 2.6
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Dry.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{mexico}.LockUps.Wet.Pressure.FirstLapChance *= 4.2
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Dry.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Intermediate.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Wet.Pressure.Chance *= 2.8
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Dry.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Intermediate.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{baku}.LockUps.Wet.Pressure.FirstLapChance *= 4.5
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Dry.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Intermediate.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Wet.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{paul_ricard}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{hanoi}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Dry.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Intermediate.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Wet.Pressure.Chance *= 1.8
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{zandvoort}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Dry.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{imola}.LockUps.Wet.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Dry.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Intermediate.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Wet.Pressure.Chance *= 2.0
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Dry.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{portimao}.LockUps.Wet.Pressure.FirstLapChance *= 3.0
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Dry.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Intermediate.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Wet.Pressure.Chance *= 2.4
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Dry.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Intermediate.Pressure.FirstLapChance *= 3.9
+canned_events.Per-race DNFs.Per-race DNF_{jeddah}.LockUps.Wet.Pressure.FirstLapChance *= 3.9
+
+# 4) Wet corner exits less precise than dry
+entrants.vehicles.vehicle_*.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.25

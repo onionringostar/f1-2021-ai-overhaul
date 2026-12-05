@@ -59,10 +59,14 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/game
 3. Make it persistent by editing gamedatabases.bin (gamedb.py), once the changes are shown to work in a race.
 
 ## Wet, blue flag and incident settings (checked 2026-12-05)
-- **Scripted AI accidents:** `canned_events.Accidents.MinimumLapCount = 10`, so a race shorter than 10 laps never has
-  one. Odds `chancesForHighMistakeChar = 1`, `chancesForLowMistakeChar = 500` (by driver mistake rating).
-  Faults and failures have the same 10-lap minimum. Optional preset `mod/gamedb/imperfections_v1.txt` lowers the
-  accident minimum to 3 laps and makes wet corner exits 25% less precise.
+- **Scripted AI accidents and lock-ups are per track:** `canned_events.Per-race DNFs.Per-race DNF_N.*` (27 tracks,
+  `_metadata_` = track id, so presets can write `Per-race DNF_{bahrain}`). Each has `Accidents.SpinOut/SideSwipe.minimum/maximum`
+  (stock 0-2 scripted spin-outs per race, none on Monaco, Singapore, Baku, Jeddah), `LockUps.<Dry|Intermediate|Wet>.Pressure.Chance /
+  FirstLapChance / Distance` (lock-ups when braking within Distance metres of a rival, only in the track's lock-up zones,
+  trackmarkup `canned_event_wheel_lockup` race_type Pressure), `Random.Race/Practice/QualifyingChance`, `Min/MaxDuration`,
+  plus Faults and Failures. Global gates: `canned_events.Accidents/Faults/Failures.MinimumLapCount = 10`.
+  Preset `mod/gamedb/natural_mistakes_v1.txt` turns scripted spin-outs off and moves mistakes to pressure lock-ups with
+  per-track factors (see the file). The person does not want scripted crashes or lap gates.
 - **Wet:** per car type, `exit_fallibility.max_throttle_error_by_grip_wet` is identical to the dry curve;
   `ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_wet = 0` (no weaving in the wet). No separate
   wet awareness or buffer values exist; the global ones apply in all conditions.

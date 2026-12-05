@@ -1,2 +1,5 @@
 ai_override_01 0.718-0.76: block Disable -> Default (zone kept for blue flags)
 added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure
+removed scripted lock-up zone lockup_zone_01 0.25-0.273
+removed scripted lock-up zone lockup_zone_02 0.45-0.47
+removed scripted lock-up zone lockup_zone_03 0.82-0.842

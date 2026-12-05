@@ -12,6 +12,7 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
   - `balanced`: stock restrictions kept in corners, chicanes and street sections; lifted or trimmed only at real
     overtaking/defending spots at the end of straights (Monza Roggia/Ascari, Montreal final chicane and main straight,
     Abu Dhabi back straight, Suzuka turn 1). Rules and reasons: tools/balanced_rules.json
+  - The track's wheel lock-up zones are kept. Their race lock-ups are pressure-based (only when braking near a rival), which the natural-mistakes preset depends on. `--remove-lockups` strips them.
   - `pressure`: experimental, whole-lap `block/overtake=Pressure` copied from the F1 22 Improved AI mod (unconfirmed in F1 2021)
 - **Race logger.** Reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time and retirements.
 
@@ -62,6 +63,7 @@ except the one zone entry.
 ## One-click (Windows, needs only Python)
 - INSTALL_OPEN_ALL_TRACKS.bat / INSTALL_BALANCED_ALL_TRACKS.bat: back up and patch all 24 tracks
 - RESTORE_ORIGINAL_FILES.bat: put every original back
+- INSTALL_FULL_OVERHAUL.bat: aware racecraft + personalities + natural mistakes in one install
 - INSTALL_RACECRAFT_AWARE.bat: back up gamedatabases.bin and install the aware racecraft preset (game closed); RESTORE_GAME_DATABASE.bat puts the original back
 - INSTALL_PERSONALITIES.bat / INSTALL_RACECRAFT_AND_PERSONALITIES.bat: install driver personalities alone or with the aware preset (one install replaces the previous one)
 - RACECRAFT_DUMP.bat / RACECRAFT_APPLY.bat / RACECRAFT_RESTORE.bat: read, change, undo the global AI settings in the running game
