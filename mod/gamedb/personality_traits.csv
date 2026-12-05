@@ -1,30 +1,125 @@
-# Driver personality traits for the 2021 grid, each from -1 to +1 (0 = stock game behaviour).
+# Driver personality traits, each from -1 to +1 (0 = stock game behaviour). v2: every real driver in the game.
 # attack  : overtaking confidence (starts moves from further back, takes smaller openings, uses battery to pass)
-# risk    : how late a move is committed or abandoned in the braking zone
+# risk    : how late a move is committed or abandoned in the braking zone (high = more lunges, more lock-ups and contact)
 # defend  : how far back a threat is defended and how readily battery is spent defending
-# consist : fewer throttle errors on corner exits and a steadier line (negative = more scruffy/erratic)
+# consist : steadier corner exits and line (negative = bigger random throttle errors and more line wander)
 # starts  : launch reaction and how often a start goes wrong
 # ers     : general battery aggressiveness (closing and building gaps)
-# Edit freely, then run: python tools/gamedb/personalities.py mod/gamedb/personality_traits.csv mod/gamedb/personalities_v1.txt
-# Wet confidence and composure under pressure have no per-driver setting in the game files (see docs/DRIVER_PERSONALITIES.md).
-driver,attack,risk,defend,consist,starts,ers,note
-lewis_hamilton,0.4,0.1,0.5,0.8,0.2,0.0,complete racer; patient but decisive; very few errors
-valtteri_bottas,-0.3,-0.3,-0.1,0.5,-0.4,-0.2,clean and tidy; reluctant attacker; starts were a weak spot
-max_verstappen,0.9,0.6,0.9,0.5,0.3,0.3,relentless attacker; uncompromising defender
-sergio_perez,0.5,0.3,0.8,0.0,0.2,0.0,strong racecraft and tyre-saving; tough defender
-charles_leclerc,0.6,0.5,0.3,-0.1,0.1,0.1,brave late braker; occasional error
-carlos_sainz-jr,0.2,0.0,0.2,0.5,0.5,0.0,consistent; strong launches
-lando_norris,0.3,0.0,0.2,0.4,0.2,0.0,measured attacker; consistent
-daniel_ricciardo,0.7,0.6,0.1,0.1,0.4,0.0,famous late-braking lunges
-fernando_alonso,0.6,0.4,1.0,0.6,0.9,0.3,masterful defender; best launches on the grid
-esteban_ocon,0.1,0.0,0.7,0.3,0.0,0.0,stubborn defender
-pierre_gasly,0.4,0.2,0.3,0.4,0.1,0.0,confident and tidy
-yuki_tsunoda,0.4,0.6,-0.2,-0.7,0.0,0.1,rookie: quick and brave but error-prone
-sebastian_vettel,0.1,-0.1,0.2,-0.1,0.1,0.0,experienced; a few spins under pressure
-lance_stroll,0.2,0.2,0.0,-0.2,0.8,0.0,excellent starts; average racecraft
-kimi_raikkonen,-0.1,-0.2,0.3,0.3,0.9,0.0,clean veteran; superb lap-one gains
-antonio_giovinazzi,0.0,0.0,0.1,-0.1,0.0,0.0,neutral
-george_russell,0.3,0.2,0.4,0.4,0.0,0.0,clever racer; makes a slow car hard to pass
-nicholas_latifi,-0.4,-0.3,-0.2,-0.3,-0.2,-0.2,cautious; gives way easily
-mick_schumacher,-0.1,0.0,0.2,-0.2,0.0,0.0,rookie: careful; some errors
-nikita_mazepin,-0.2,0.4,0.1,-0.8,-0.3,0.0,rookie: unpredictable; many errors
+# Nothing here is scripted: the game draws every start, exit error and line offset at random from these ranges,
+# so the same driver behaves differently every race. Sources are listed by number at the end of docs/DRIVER_PERSONALITIES.md.
+# Edit freely, then run INSTALL_PERSONALITIES.bat (it regenerates mod/gamedb/personalities_v1.txt).
+driver,attack,risk,defend,consist,starts,ers,note,sources
+lewis_hamilton,0.4,0.1,0.5,0.7,0.2,0.0,complete racer; patient but decisive; a few errors in 2021 (Imola gravel; Baku brake switch),1;4
+valtteri_bottas,-0.3,-0.3,-0.1,0.4,-0.4,-0.2,tidy but reluctant attacker; poor launches cost him (Imola crash; Hungary T1 pile-up),1;4
+max_verstappen,0.9,0.6,0.9,0.3,0.3,0.3,relentless attacker and uncompromising defender; contact-heavy title fight (Monza; Jeddah),1;4
+sergio_perez,0.5,0.3,0.8,0.0,0.2,0.0,strong racecraft; time-sapping defence vs Hamilton in Abu Dhabi; inconsistent qualifying,1
+charles_leclerc,0.6,0.5,0.3,-0.2,0.1,0.1,brave late braker; Monaco Q3 crash; second-highest crash bill of 2021,1;4
+carlos_sainz-jr,0.2,0.0,0.2,0.4,0.5,0.0,consistent and improving all year; a few mistakes,1
+lando_norris,0.3,0.0,0.2,0.4,0.2,0.0,measured attacker; consistently ahead of team-mate,1
+daniel_ricciardo,0.7,0.6,0.1,0.1,0.4,0.0,late-braking lunges; canny race execution (Monza win from a strong start),1
+fernando_alonso,0.6,0.4,1.0,0.6,0.9,0.3,racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one,1;3;4;5
+esteban_ocon,0.1,0.0,0.7,0.4,0.0,0.0,stubborn defender (Hungary win); lowest crash bill of 2021,1;4
+pierre_gasly,0.4,0.2,0.3,0.3,-0.6,0.0,quick and tidy in races but lost the most places on lap 1 of anyone in 2021 (31),1;2
+yuki_tsunoda,0.4,0.6,-0.2,-0.7,0.0,0.1,rookie: quick and brave but ruined weekends with mistakes (Imola Q1; Baku wall),1;4;7
+sebastian_vettel,0.1,-0.1,0.2,-0.2,0.1,0.0,erratic but with flashes; rear-ended Ocon in Bahrain; Silverstone spin,1
+lance_stroll,0.2,0.2,0.0,-0.2,0.7,0.0,serviceable racer; known for good launches; mid-pack crash bill,1;4
+kimi_raikkonen,-0.1,-0.2,0.3,0.0,1.0,0.0,gained 46 places at starts in 2021 (20 more than anyone); some needless errors and contact,1;2
+antonio_giovinazzi,0.0,0.0,0.1,-0.1,0.0,0.0,strong qualifier; race pace not always convincing,1
+george_russell,0.3,0.2,0.4,0.3,0.0,0.0,clever racer; made a slow car hard to pass,1
+nicholas_latifi,-0.4,-0.3,-0.2,-0.4,-0.2,-0.2,cautious; gives way easily; fourth-highest crash bill (Abu Dhabi crash),1;4
+mick_schumacher,-0.1,0.0,0.2,-0.4,0.0,0.0,rookie: intelligent and professional but highest crash bill of 2021 (Monaco; Jeddah),1;4
+nikita_mazepin,-0.2,0.4,0.1,-0.8,-0.3,0.0,rookie: frequent spins and unpredictable moves,1;4;7
+robert_kubica,-0.2,-0.2,0.1,0.3,0.0,0.0,two stand-in weekends in 2021; decent and tidy,1
+kevin_magnussen,0.5,0.5,0.9,-0.1,0.3,0.1,famously hard (sometimes over the limit) defender; feisty wheel-to-wheel,8
+romain_grosjean,0.3,0.4,0.2,-0.5,-0.5,0.0,fast but crash-prone; notorious first-lap incidents,8
+nico_hulkenberg,0.2,0.0,0.3,0.3,0.0,0.0,consistent; tidy midfield racer,8
+daniil_kvyat,0.4,0.4,0.2,-0.2,0.2,0.0,aggressive lunges and some lap-1 incidents,8
+alexander_albon,0.5,0.4,0.3,0.0,0.0,0.0,strong overtaker around the outside; occasional contact,8
+jolyon_palmer,0.0,0.0,0.0,-0.2,0.0,0.0,neutral; average error rate,8
+marcus_ericsson,-0.1,0.0,0.1,0.0,0.0,0.0,neutral; steady,8
+pascal_wehrlein,0.1,0.1,0.2,0.0,0.0,0.0,neutral,8
+felipe_massa,0.1,0.0,0.4,0.1,0.3,0.0,legend: solid defender,9
+michael_schumacher,0.7,0.6,1.0,0.6,0.4,0.2,legend: ruthless defender and attacker,9
+ayrton_senna,1.0,0.8,0.8,0.4,0.6,0.3,legend: if you no longer go for a gap... the archetypal attacker,9
+alain_prost,0.2,-0.3,0.4,0.9,0.4,0.0,legend: The Professor; smooth; calculated moves,9
+jenson_button,0.3,0.1,0.2,0.8,0.5,0.0,legend: smooth; excellent judgement in mixed conditions; strong lap 1,9
+david_coulthard,0.1,0.0,0.3,0.4,0.2,0.0,legend: steady,9
+nico_rosberg,0.3,0.2,0.7,0.6,0.0,0.0,legend: firm defender (bullying style),9
+oscar_piastri,0.4,0.1,0.3,0.7,0.2,0.0,F2 2021 champion: calm and methodical; stayed out of trouble,10;11
+guanyu_zhou,0.3,0.3,0.1,-0.4,0.0,0.0,F2 2021: fast but inconsistent; spins at Silverstone and Sochi,10;11
+robert_shwartzman,0.3,0.0,0.3,0.6,0.0,0.0,F2 2021: metronomically consistent; strong sprint racer,10;11
+theo_pourchaire,0.5,0.4,0.2,-0.3,0.0,0.0,F2 2021: racecraft beyond his years but often caught in accidents,10;11
+dan_ticktum,0.5,0.5,0.4,-0.4,0.0,0.0,F2 2021: regular podiums but many on-track scrapes,10;11
+liam_lawson,0.7,0.6,0.6,-0.1,0.0,0.1,F2 2021: aggressive and spectacular (Rascasse move on Piastri); overzealous blocks,11
+juri_vips,0.2,0.1,0.2,0.4,0.0,0.0,F2 2021: solid and consistent,10;11
+richard_verschoor,0.3,0.2,0.5,-0.3,0.0,0.0,F2 2021: quick; defends well; consistency missing,11
+ralph_boschung,0.0,0.0,0.2,-0.2,0.0,0.0,F2 2021: kept it off the barriers in Monaco but some self-inflicted errors,11
+jehan_daruvala,0.4,0.2,0.1,0.0,0.0,0.0,F2 2021: strong sprint-race attacks; faded late season,10;11
+felipe_drugovich,0.1,0.0,0.2,0.4,0.0,0.0,F2 2021: consistent points scorer,10
+christian_lundgaard,0.2,0.1,0.2,0.0,0.0,0.0,F2 2021: neutral,10
+marcus_armstrong,0.2,0.1,0.1,0.0,0.0,0.0,F2 2021: neutral,10
+roy_nissany,-0.2,0.1,0.0,-0.5,-0.2,0.0,F2 2021: off the pace; incident-prone,10
+marino_sato,-0.1,0.0,0.0,-0.2,0.0,0.0,F2 2021: neutral-low,10
+guilherme_samaia,-0.2,0.0,0.0,-0.3,0.0,0.0,F2 2021: neutral-low,10
+david_beckmann,0.1,0.1,0.1,0.0,0.0,0.0,F2 2021: neutral,10
+lirim_zendeli,0.1,0.1,0.1,-0.1,0.0,0.0,F2 2021: neutral,10
+alessio_deledda,-0.3,0.0,-0.1,-0.4,0.0,0.0,F2 2021: off the pace,10
+bent_viscaal,0.1,0.1,0.1,-0.1,0.0,0.0,F2 2021: neutral,10
+enzo_fittipaldi,0.1,0.1,0.1,-0.1,0.0,0.0,F2 2021: neutral,10
+arron_barnes,0.0,-0.3,-0.2,0.3,0.3,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+martin_giles,-0.2,0.3,0.1,-0.0,-0.1,-0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+alex_murray,0.2,-0.0,0.3,0.1,0.2,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+lucas_roth,0.0,0.3,-0.1,-0.3,0.1,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+igor_correia,-0.2,-0.1,0.1,0.0,-0.1,-0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+sophie_levasseur,0.2,-0.2,-0.1,0.1,-0.3,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+jonas_schiffer,-0.1,0.2,-0.2,0.0,-0.1,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+alain_forest,-0.0,-0.1,0.0,-0.1,-0.2,-0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+jay_letourneau,0.3,-0.2,0.2,0.1,0.0,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+esto_saari,0.1,-0.2,-0.2,-0.2,0.3,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+yasar_atiyeh,0.2,0.1,-0.1,0.1,-0.3,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+callisto_calabresi,0.3,0.1,-0.1,-0.2,0.0,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+naota_izumi,-0.1,-0.2,-0.2,-0.3,0.2,-0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+howard_clarke,-0.1,0.2,0.1,-0.1,-0.1,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+lars_kaufmann,0.3,0.3,-0.1,-0.2,-0.2,0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+marie_laursen,-0.1,0.3,-0.2,0.1,0.2,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+flavio_nieves,0.1,0.3,-0.1,-0.3,-0.1,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+peter_belousov,0.0,0.3,0.1,0.3,-0.0,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+klimek_michalski,-0.0,-0.1,-0.1,0.0,-0.1,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+santiago_moreno,-0.0,-0.0,-0.3,0.1,0.2,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+benjamin_coppens,0.2,0.2,0.2,-0.1,-0.2,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+noah_visser,-0.0,-0.0,0.3,0.3,-0.2,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+gert_waldmuller,-0.3,0.3,-0.3,-0.1,-0.1,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+julian_quesada,-0.2,-0.1,-0.2,-0.2,-0.2,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+daniel_jones,-0.1,0.2,-0.2,0.0,-0.2,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+artem_markelov,0.2,-0.2,-0.1,0.0,0.0,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+tadasuke_makino,-0.1,-0.1,0.1,-0.2,0.2,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+sean_gelael,0.1,-0.1,-0.3,0.1,-0.2,0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+nyck_de-vries,0.0,0.2,0.2,-0.1,-0.3,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+jack_aitken,0.1,-0.1,-0.1,0.0,-0.2,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+maximilian_gunther,-0.0,-0.2,0.1,0.0,0.1,0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+nirei_fukuzumi,-0.1,0.3,-0.3,0.1,-0.0,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+luca_ghiotto,-0.0,-0.1,0.1,0.3,-0.1,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+sergio_sette-camara,-0.1,-0.2,0.3,0.2,-0.2,0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+louis_deletraz,0.2,0.0,-0.1,-0.2,0.0,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+antonio_fuoco,0.1,0.0,-0.1,0.2,0.0,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+dorian_boccolacci,0.1,-0.0,-0.3,-0.2,-0.2,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+niko_kari,-0.2,-0.3,0.1,-0.2,-0.2,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+roberto_merhi,-0.1,0.2,-0.2,0.3,0.2,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+arjun_maini,-0.1,-0.3,-0.3,-0.3,-0.1,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+alessio_lorandi,-0.1,0.0,0.2,-0.1,-0.2,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+ruben_meijer,0.2,-0.3,-0.3,-0.0,-0.1,0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+rashid_nair,0.0,-0.3,-0.1,0.0,0.0,-0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+jack_tremblay,0.1,-0.1,-0.3,0.1,-0.1,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+devon_butler,0.3,-0.3,0.2,-0.0,0.2,0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+lukas_weber,-0.2,0.1,-0.1,0.0,-0.0,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+nobuharu_matsushita,-0.2,-0.1,-0.0,0.2,-0.3,-0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+callum_ilott,0.2,-0.2,0.2,0.1,0.1,-0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+juan-manuel_correa,-0.2,0.2,0.3,-0.3,0.0,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+jordan_king,0.2,-0.2,0.1,0.2,0.0,-0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+mahaveer_raghunathan,0.3,0.3,-0.0,0.1,0.2,-0.0,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+tatiana_calderon,0.1,-0.3,-0.3,0.1,0.1,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+anthoine_hubert,0.2,0.1,0.1,0.1,-0.2,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+giuliano_alesi,-0.1,0.1,0.2,0.1,0.2,0.3,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+pedro_piquet,-0.2,0.1,-0.1,0.2,-0.2,0.2,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+aiden_jackson,0.3,-0.1,-0.0,-0.2,-0.3,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-
+casper_akkerman,-0.1,-0.3,-0.2,-0.2,-0.0,-0.1,no 2021 source: small fixed traits drawn from the name so the field is not identical,-

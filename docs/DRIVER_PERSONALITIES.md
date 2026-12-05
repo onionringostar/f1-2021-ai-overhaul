@@ -17,7 +17,9 @@ In the stock file **all 120 drivers have identical `ai_driver_config` values**. 
 differences are the ratings (through the characteristic mapping) and the car. That is why the field feels uniform.
 
 ## The personality model
-`mod/gamedb/personality_traits.csv` gives each 2021 driver six traits from -1 to +1 (0 = stock):
+`mod/gamedb/personality_traits.csv` gives every driver in the game six traits from -1 to +1 (0 = stock): the 2021 grid,
+other F1 drivers in the database, the legends and the F2 field (v2, 114 drivers). Fictional career drivers get small
+fixed traits drawn from their name so the field is not identical.
 
 | Trait | Settings moved (stock value) | Max change at +/-1 |
 |---|---|---|
@@ -30,8 +32,21 @@ differences are the ratings (through the characteristic mapping) and the car. Th
 
 `tools/gamedb/personalities.py` turns the table into `mod/gamedb/personalities_v1.txt` (all changes are `*=` on the
 stock value, every factor clamped to 0.6-1.4 so nobody becomes a caricature). Drivers not in the table stay stock.
-The grid choices are a judgement call from 2021 reputations (Alonso's defending and starts, Ricciardo's late lunges,
-Tsunoda's rookie errors, Raikkonen's lap-one gains...); edit the CSV and re-run the install bat to change them.
+Each row cites its sources (numbers below). Examples: Raikkonen gained 46 places at starts in 2021, 20 more than anyone,
+so he has the best `starts`; Gasly lost the most places on lap 1 (31), so his `starts` is negative even though his racecraft
+is good; Mick Schumacher and Leclerc had the highest crash bills, so their `consist` is lower; Alonso and Ocon had the
+lowest, and Alonso's Hungary defence gives him the top `defend`. Edit the CSV and re-run the install bat to change them.
+
+## Organic, not scripted
+Nothing in this preset triggers an event. Every value is a tendency or a range that the game samples at random each time:
+- launch reaction and bad-start size are drawn between the `race_start` lower and upper bounds every start;
+- corner-exit throttle errors are drawn from the `exit_fallibility` graphs every exit;
+- the racing line wanders within `offset_variation` every lap;
+- attack and risk change *when* a driver commits to a move and how late he gives up on it. A late lunge under braking
+  is what produces a lock-up, a missed apex or contact, through the game's normal physics and collision handling.
+So the same driver behaves differently from race to race, and incidents come from situations rather than from a script.
+Note: the per-track zone files contain the game's own canned lock-up zones (see the zone mod); those are scripted
+by the developers and are separate from this preset.
 
 ## Honest limits
 - The names of the settings tell us what they touch, not exactly how the game uses them. The direction of each
@@ -45,6 +60,18 @@ Tsunoda's rookie errors, Raikkonen's lap-one gains...); edit the CSV and re-run 
 - Error rate: `consist` scales the size of corner-exit throttle errors and line wander; the game's lock-ups and
   spins are driven elsewhere (track zones, car-type `lost_control`/`spinning_out`, awareness rating).
 - Pace is untouched: no driver gets faster or slower from this preset.
+
+## Sources
+1. Edd Straw's 2021 F1 season driver ratings, The Race: https://the-race.com/formula-1/edd-straws-2021-f1-season-driver-ratings
+2. RaceFans, 2021 start and lap-1 statistics: https://www.racefans.net/?p=469635
+3. The secrets of Alonso's "second to none" F1 racecraft, The Race: https://the-race.com/formula-1/the-secrets-of-alonsos-second-to-none-f1-racecraft/
+4. Driver crash damage costs 2021 (Sky Germany figures), PlanetF1: https://www.planetf1.com/news/driver-crash-damage-costs-2021
+5. Alonso explains why race starts have been his strongest point for 20 years, Formula1.com: https://www.formula1.com/en/latest/article/alonso-explains-why-race-starts-have-been-his-strongest-point-for-20-years.601gWqraLfU92PYpK5SDLF
+7. Compilation of all crashes and spins in the 2021 season, Sportskeeda: https://sportskeeda.com/f1/news-every-f1-crash-spin-2021-one-place
+8. Drivers not racing in 2021 (Magnussen, Grosjean, Hulkenberg, Kvyat, Albon...): general reputation from earlier seasons, no single source; treat as a starting point.
+9. Legends: general reputation; background reading: Autosport, F1 driving styles compared: https://www.autosport.com/general/news/formula-1-driving-styles-hamilton-vettel-button-and-more-compared-5105026/5105026/ and The Race on Rosberg's style: https://www.the-race.com/formula-1/nico-rosberg-bullying-f1-driving-style-explained/
+10. RaceFans, 2021 F2 season review: https://www.racefans.net/?p=469625
+11. Formula Scout, top 10 Formula 2 drivers of 2021: https://formulascout.com/?p=87692
 
 ## Possible v2 levers
 - Ratings: `DriverStatisticsHolder_N.Statistic_M.evolution` graphs (e.g. a lower awareness for an error-prone
