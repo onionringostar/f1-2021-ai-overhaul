@@ -36,6 +36,11 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
 | tools/gamedb/personalities.py | Turns mod/gamedb/personality_traits.csv into mod/gamedb/personalities_v1.txt |
 | mod/gamedb/personality_*.txt/.csv | Per-driver personalities (docs/DRIVER_PERSONALITIES.md) |
 | mod/gamedb/racecraft_*.txt | Global and car-type racecraft presets (stock values in stock_racecraft_values.txt) |
+| docs/TRACK_RESEARCH.md | Real overtaking, contact and mistake spots for all 24 tracks, with sources |
+| data/track_spots.tsv | Hand-edited track research (spots tied to game zone anchors) |
+| data/track_zones.csv/.json | Same research as numeric lap-fraction zones with suggested block/overtake values |
+| data/stock_track_anchors.json | Lap positions of the stock DRS, braking, corner and AI override zones (numbers only) |
+| tools/build_track_table.py | Rebuilds track_zones.csv/.json and the track tables in docs/TRACK_RESEARCH.md |
 | TESTING.md | Test session guide (scenarios A-J) |
 | RESTORE_ORIGINAL_FILES.bat | Puts every backed-up original back |
 | START_RACE_LOGGER.bat | Starts the logger on Windows |
