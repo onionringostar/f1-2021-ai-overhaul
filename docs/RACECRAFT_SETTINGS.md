@@ -57,3 +57,17 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/game
 1. Dump stock values (read only).
 2. Apply `aware_v1` in the menu, run the standard test race with the logger, compare with stock.
 3. Make it persistent by editing gamedatabases.bin (gamedb.py), once the changes are shown to work in a race.
+
+## Wet, blue flag and incident settings (checked 2026-12-05)
+- **Scripted AI accidents:** `canned_events.Accidents.MinimumLapCount = 10`, so a race shorter than 10 laps never has
+  one. Odds `chancesForHighMistakeChar = 1`, `chancesForLowMistakeChar = 500` (by driver mistake rating).
+  Faults and failures have the same 10-lap minimum. Optional preset `mod/gamedb/imperfections_v1.txt` lowers the
+  accident minimum to 3 laps and makes wet corner exits 25% less precise.
+- **Wet:** per car type, `exit_fallibility.max_throttle_error_by_grip_wet` is identical to the dry curve;
+  `ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_wet = 0` (no weaving in the wet). No separate
+  wet awareness or buffer values exist; the global ones apply in all conditions.
+- **Blue flags:** `rules.flags.ignoring_blue_flag.*` are penalty rules (distance 40 m, raise after 1.2 s delta, AI allowed
+  to pass 3 s after the flag). AI yielding itself is `ai.heat_vision_settings.yielding.*` and the car-type
+  `allow_to_pass.*` block. Left at stock for now.
+- **Incident avoidance:** no separate "avoid crashed car" block found. It is covered by the heat-vision awareness and
+  danger-space values that aware_v1 already raises.
