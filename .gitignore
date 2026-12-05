@@ -1,0 +1,16 @@
+# Game data and anything derived from it stays local
+*.erp
+*.bxml
+*.bin
+*.assetgroup
+*.dds
+*.zip
+*.7z
+*.rar
+Mods/
+backups/
+staging/
+research/*/
+mod/*/*.xml
+logs/
+__pycache__/

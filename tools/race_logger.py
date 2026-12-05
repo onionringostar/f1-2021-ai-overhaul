@@ -1,0 +1,115 @@
+"""F1 2021 race logger for AI behaviour testing. Python 3, standard library only.
+Turn on UDP telemetry in game (Settings > Telemetry Settings: UDP On, Port 20777, Format 2021,
+Send Rate 20Hz or more, Broadcast Off, IP 127.0.0.1). Then run:  python race_logger.py [label]
+It writes logs/<time>_<track>_<label>_events.csv and _summary.json when the race ends (or Ctrl+C).
+
+What it measures (all inferred from telemetry, the game has no collision event in 2021):
+  contact      = a car's wing/floor/sidepod/diffuser damage jumps while another car is within 6 m
+  solo_damage  = damage jump with no car within 6 m (barrier, kerb, debris)
+  overtake     = two cars swap race position on track (neither in the pit lane)
+  side_by_side = seconds two cars spend within 5 m of track distance and 6 m of each other
+  battle       = adjacent cars within 1.0 s for at least one full lap (counted per pair, per stint)
+  retirement   = RTMT event
+"""
+import socket, struct, sys, time, json, csv, os, math
+HDR=struct.Struct('<HBBBBQfIBB'); LAP=struct.Struct('<IIHHfffBBBBBBBBBBBBBBHHB'); DMG=struct.Struct('<4f4B4B15B')
+MOT=struct.Struct('<ffffff6h6f'); PART=struct.Struct('<BBBBBBB48sB')
+TRACKS={0:'melbourne',1:'paul_ricard',2:'shanghai',3:'bahrain',4:'catalunya',5:'monaco',6:'montreal',7:'silverstone',8:'hockenheim',9:'hungaroring',10:'spa',11:'monza',12:'singapore',13:'suzuka',14:'abu_dhabi',15:'texas',16:'brazil',17:'austria',18:'sochi',19:'mexico',20:'baku',21:'sakhir_short',22:'silverstone_short',23:'texas_short',24:'suzuka_short',25:'hanoi',26:'zandvoort',27:'imola',28:'portimao',29:'jeddah'}
+CONTACT_M=6.0; DMG_STEP=4
+class Logger:
+    def __init__(s,label):
+        s.label=label; s.events=[]; s.names={}; s.ai={}; s.pos={}; s.lap={}; s.pit={}; s.dist={}
+        s.xyz={}; s.vel={}; s.dmg={}; s.track='unknown'; s.t=0; s.sbs={}; s.close={}; s.battles={}; s.active=set(); s.done=False
+    def name(s,i): return s.names.get(i,'car%d'%i)
+    def kind(s,a,b):
+        h=[not s.ai.get(x,1) for x in (a,b)]; return 'AI-player' if any(h) else 'AI-AI'
+    def ev(s,typ,a,b=None,info=''):
+        row={'time':round(s.t,2),'lap':s.lap.get(a,0),'type':typ,'car':s.name(a),'other':s.name(b) if b is not None else '','pairing':s.kind(a,b) if b is not None else '','info':info}
+        s.events.append(row); print(row)
+    def nearest(s,i):
+        if i not in s.xyz: return None,1e9
+        best=(None,1e9)
+        for j,p in s.xyz.items():
+            if j==i or j not in s.active: continue
+            d=math.dist(p,s.xyz[i]); best=min(best,(j,d),key=lambda x:x[1])
+        return best
+    def handle(s,data):
+        if len(data)<24: return
+        fmt,maj,minr,ver,pid,uid,st,frame,pc,pc2=HDR.unpack_from(data,0); s.t=st; o=24
+        if fmt!=2021: return
+        if pid==1 and len(data)>=24+11:
+            s.track=TRACKS.get(struct.unpack_from('<b',data,24+7)[0],'unknown'); LAPLEN[s.track]=struct.unpack_from('<H',data,24+4)[0] or 5000
+        elif pid==4:
+            n=data[o]; o+=1
+            for i in range(22):
+                a,drv,net,team,my,num,nat,nm,tel=PART.unpack_from(data,o+i*56); s.ai[i]=a; s.names[i]=nm.split(b'\0')[0].decode('utf-8','replace') or 'car%d'%i
+            s.active={i for i in range(n)}
+        elif pid==0:
+            for i in range(22):
+                v=MOT.unpack_from(data,o+i*60); s.xyz[i]=v[0:3]; s.vel[i]=math.hypot(*v[3:6])
+        elif pid==2:
+            new={}
+            for i in range(22):
+                f=LAP.unpack_from(data,o+i*43)
+                if i not in s.active: continue
+                s.dist[i]=f[5]; new[i]=f[7]; s.lap[i]=f[8]; s.pit[i]=f[9]
+            s.positions(new)
+        elif pid==10:
+            for i in range(22):
+                if i not in s.active: continue
+                f=DMG.unpack_from(data,o+i*39); body=f[12]+f[13]+f[14]+f[15]+f[16]+f[17]
+                prev=s.dmg.get(i)
+                if prev is not None and body-prev>=DMG_STEP:
+                    j,d=s.nearest(i)
+                    if d<=CONTACT_M: s.ev('contact',i,j,'damage +%d, %.1f m'%(body-prev,d))
+                    else: s.ev('solo_damage',i,None,'damage +%d'%(body-prev))
+                s.dmg[i]=body
+        elif pid==3:
+            code=data[o:o+4].decode(errors='replace')
+            if code=='RTMT': s.ev('retirement',data[o+4])
+            elif code=='PENA':
+                pt,inf,veh,oth=data[o+4:o+8]
+                if inf in (3,4): s.ev('collision_penalty',veh,oth if oth<22 else None,'infringement %d'%inf)
+            elif code=='SEND': s.done=True
+    def positions(s,new):
+        for i,p in new.items():
+            old=s.pos.get(i)
+            if old and p<old and not s.pit.get(i):
+                for j,q in new.items():
+                    if j!=i and s.pos.get(j)==p and q==old and not s.pit.get(j): s.ev('overtake',i,j,'P%d->P%d'%(old,p))
+        s.pos.update(new)
+        order=sorted(new,key=lambda i:new[i])
+        for a,b in zip(order,order[1:]):  # a ahead of b
+            if s.pit.get(a) or s.pit.get(b): continue
+            gapm=s.dist.get(a,0)-s.dist.get(b,0); spd=max(s.vel.get(b,1),10)
+            key=(min(a,b),max(a,b))
+            if 0<=gapm and gapm/spd<1.0:
+                st=s.close.setdefault(key,[s.t,s.dist.get(b,0)])
+                if s.dist.get(b,0)-st[1]>=self_lap(s) and key not in s.battles: s.battles[key]=s.t; s.ev('battle_1lap',b,a)
+            else:
+                if key in s.close:
+                    st=s.close.pop(key); s.battles.pop(key,None)
+            if 0<=gapm<5 and a in s.xyz and b in s.xyz and math.dist(s.xyz[a],s.xyz[b])<6:
+                s.sbs[key]=s.sbs.get(key,0)+0.05
+    def summary(s):
+        c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
+        return {'track':s.track,'label':s.label,'race_time_s':round(s.t),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
+                'solo_damage':c('solo_damage'),'overtakes':c('overtake'),'overtakes_AI_AI':c('overtake','AI-AI'),'battles_1lap':c('battle_1lap'),
+                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty')}
+LAPLEN={}
+def self_lap(s): return LAPLEN.get(s.track,5000)
+def main():
+    label=sys.argv[1] if len(sys.argv)>1 else 'run'; port=int(os.environ.get('F1_PORT','20777'))
+    sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); sock.bind(('0.0.0.0',port)); sock.settimeout(1.0)
+    L=Logger(label); print('listening on UDP',port,'- start the race. Ctrl+C to stop.')
+    try:
+        while not L.done:
+            try: L.handle(sock.recv(2048))
+            except socket.timeout: pass
+    except KeyboardInterrupt: pass
+    out=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'logs'); os.makedirs(out,exist_ok=True)
+    base=os.path.join(out,'%s_%s_%s'%(time.strftime('%Y%m%d_%H%M'),L.track,label))
+    with open(base+'_events.csv','w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=['time','lap','type','car','other','pairing','info']); w.writeheader(); w.writerows(L.events)
+    json.dump(L.summary(),open(base+'_summary.json','w'),indent=1); print(json.dumps(L.summary(),indent=1)); print('saved',base)
+if __name__=='__main__': main()

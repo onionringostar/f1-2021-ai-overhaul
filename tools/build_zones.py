@@ -1,0 +1,62 @@
+"""Build modified per-track AI zone files (trackmarkup) for F1 2021.
+usage: python build_zones.py <game dir> <preset> <out dir> [track ...]
+presets:
+  open      - remove stock 'Disable' on block/overtake zones (blue flags untouched)
+  pressure  - experimental: one whole-lap zone block=Pressure, overtake=Pressure (F1 22 Improved AI style)
+Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touches the game dir."""
+import sys,os,subprocess,copy
+here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
+from erp_extract import parse; import bxml
+def load(game,track):
+    for line in open(os.path.join(here,'track_files.tsv')):
+        t,rt,p,n=line.rstrip('\n').split('\t')
+        if t==track and rt=='TM':
+            erp=os.path.join(game,'2021_asset_groups/environment_package/tracks',p); d,res=parse(erp)
+            for name,typ,fr in res:
+                if typ=='TM':
+                    fn,off,size,flags,comp,packed=fr[0]
+                    with open(erp,'rb') as f: f.seek(d+off); raw=f.read(packed)
+                    raw=subprocess.run(['zstd','-dc'],input=raw,capture_output=True,check=True).stdout
+                    return erp,name,raw
+    raise KeyError(track)
+def overrides(root):
+    for me in root.iter():
+        if me.tag=='MarkupElement':
+            for a in me.iter():
+                if a.tag=='Attribute' and a.get('Type')=='ai_override': yield me,a
+def apply(root,preset,log):
+    if preset=='open':
+        for me,a in overrides(root):
+            for p in a.iter():
+                if p.tag=='Property' and p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
+                    p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
+    elif preset=='pressure':
+        ml=root.children[0]; tmpl=None
+        for me,a in list(overrides(root)):
+            props=[p for p in a.iter() if p.tag=='Property']
+            keep=[p for p in props if p.get('Type') not in ('block','overtake') and p.get('Value') not in ('Default','')]
+            if not keep:
+                ml.children.remove(me); log.append('removed %s %s-%s'%(me.get('Name'),me.get('Start'),me.get('End')))
+            else:
+                for p in props:
+                    if p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
+                        p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default (zone kept for blue flags)'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
+        me=bxml.E('MarkupElement',[('Name','ai_override_lap'),('Start','0.00'),('End','0.9999'),('SplineName','maintrack')])
+        at=bxml.E('Attributes'); a=bxml.E('Attribute',[('Type','ai_override')]); ps=bxml.E('Properties')
+        for k,v in (('block','Pressure'),('overtake','Pressure'),('blue_flag','Default')):
+            ps.children.append(bxml.E('Property',[('Type',k),('Value',v)]))
+        a.children.append(ps); at.children.append(a); me.children.append(at); ml.children.append(me)
+        log.append('added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure')
+    else: raise SystemExit('unknown preset '+preset)
+if __name__=='__main__':
+    game,preset,out=sys.argv[1:4]; tracks=sys.argv[4:] or sorted({l.split('\t')[0] for l in open(os.path.join(here,'track_files.tsv'))})
+    os.makedirs(out,exist_ok=True); summary=[]
+    for t in tracks:
+        erp,name,raw=load(game,t); root,tail=bxml.loads(raw); assert bxml.dumps(root,tail)==raw
+        log=[]; apply(root,preset,log); new=bxml.dumps(root,tail)
+        base=os.path.join(out,t+'_common.trackmarkup')
+        open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
+        rel=os.path.relpath(erp,game).replace(os.sep,'/')
+        summary.append('%s\t%s\t%s\t%d changes'%(t,rel,name,len(log)))
+        open(os.path.join(out,t+'_changes.txt'),'w').write('\n'.join(log)+'\n')
+    open(os.path.join(out,'manifest.tsv'),'w').write('\n'.join(summary)+'\n'); print('\n'.join(summary))
