@@ -15,8 +15,10 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
   - `pressure`: experimental, whole-lap `block/overtake=Pressure` copied from the F1 22 Improved AI mod (unconfirmed in F1 2021)
 - **Race logger.** Reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time and retirements.
 
-Not yet reachable: the global AI racecraft settings (awareness, alongside, blocking, collision). They live
-inside the encrypted `game.dat`. Next step is a runtime memory search (docs/MEMORY_SEARCH.md).
+- **Global racecraft settings (new, experimental).** The ~200 AI settings (awareness, blocking, overtaking,
+  drafting, per-driver behaviour) live in one in-memory table loaded from `game.dat`. `tools/racecraft/f1_racecraft.py`
+  reads and changes them while the game runs (offline, memory only, nothing on disk changes). Findings and format:
+  docs/RACECRAFT_SETTINGS.md. Not yet confirmed against the live game.
 
 ## Repository layout
 | Path | What |
@@ -29,6 +31,8 @@ inside the encrypted `game.dat`. Next step is a runtime memory search (docs/MEMO
 | tools/race_logger.py | UDP telemetry logger for test races |
 | tools/track_files.tsv | Which archive holds each track's zone file |
 | mod/zones_*/ | Per-track change lists (`*_changes.txt`, `manifest.tsv`); built binaries are not committed |
+| tools/racecraft/f1_racecraft.py | Read/change the global AI settings in the running game (check, dump, set, apply, restore) |
+| mod/racecraft/*.txt | Racecraft presets for f1_racecraft.py |
 | TESTING.md | Test session guide (scenarios A-J) |
 | RESTORE_ORIGINAL_FILES.bat | Puts every backed-up original back |
 | START_RACE_LOGGER.bat | Starts the logger on Windows |
@@ -50,6 +54,7 @@ except the one zone entry.
 ## One-click (Windows, needs only Python)
 - INSTALL_OPEN_ALL_TRACKS.bat / INSTALL_BALANCED_ALL_TRACKS.bat: back up and patch all 24 tracks
 - RESTORE_ORIGINAL_FILES.bat: put every original back
+- RACECRAFT_DUMP.bat / RACECRAFT_APPLY.bat / RACECRAFT_RESTORE.bat: read, change, undo the global AI settings in the running game
 - START_RACE_LOGGER.bat: log one race; COMPARE_RESULTS.bat: stock vs modded table (logs/comparison.md)
 
 `build_zones.py` writes pre-compressed `.zst` files next to each zone file, so installing does not need zstd.

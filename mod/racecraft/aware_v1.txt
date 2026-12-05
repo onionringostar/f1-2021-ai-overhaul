@@ -1,0 +1,19 @@
+# Racecraft experiment A: "aware but not timid" (first guess, made before stock values were read)
+# Applied by RACECRAFT_APPLY.bat while the game runs. Multipliers (*=) are relative to the stock value,
+# so applying twice does not stack. Restart the game or run RACECRAFT_RESTORE.bat to undo.
+#
+# 1) See other cars earlier and keep a slightly bigger safety bubble (global heat-vision settings)
+ai.heat_vision_settings.vehicle_awareness_time *= 1.25
+ai.heat_vision_settings.vehicle_analysis_buffer *= 1.15
+ai.heat_vision_settings.vehicle_danger_space *= 1.10
+#
+# 2) Leave room when defending, block a bit less late (per car-type AI block)
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.need_to_leave_space_offset *= 1.25
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance *= 1.15
+#
+# 3) Softer sideways moves into a car's path (fewer side swipes), steering heat map only
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.steering_heat_map.max_merge_rate_for_Side_Swipe *= 0.75
+#
+# 4) Keep attacking: start an overtake from a little further back, but abort late dives earlier
+entrants.drivers.driver_*.ai_driver_config.overtake.close_range_car_lengths_to_start_overtake *= 1.15
+entrants.drivers.driver_*.ai_driver_config.overtake.braking_zone_abort_overtake_time *= 1.15

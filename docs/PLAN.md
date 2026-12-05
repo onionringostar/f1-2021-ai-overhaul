@@ -10,7 +10,7 @@ Full write-up (findings, parameter tables, test plan): https://claude.ai/artifac
 | AI pace curves | f1_2021_vehicle_package/ai/<team>/<tier>/vehicle_performance.erp | Editable container, undocumented binary |
 | Slipstream, dirty air, DRS, damage | team .vtf in teams/<team>/wep/<team>.erp | Editable (proven by community mods) |
 | Driver stats (aggression, control, mistakes...) | game_package/gamedatabases/gamedatabases.bin | Editor for F1 2021 not confirmed |
-| Global racecraft settings (~200 keys) | encrypted game.dat | Not reachable yet; runtime memory search next |
+| Global racecraft settings (~200 keys, plus per-car and per-driver blocks) | loaded from game.dat into one in-memory hash table | Found (docs/RACECRAFT_SETTINGS.md); runtime patcher built, live test pending |
 
 ## Phases
 0. Baseline races with the logger (stock)
