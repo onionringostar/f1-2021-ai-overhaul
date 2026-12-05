@@ -10,7 +10,7 @@ for f in glob.glob(os.path.join(logs,'*_summary.json')):
     s=json.load(open(f)); lab=s.get('label','?')
     if lab in ('loadtest','test'): continue
     runs.setdefault(lab,{}).setdefault(s.get('track','?'),[]).append(s)
-labels=sorted(runs,key=lambda l:(l!='stock',l))
+labels=sorted(runs,key=lambda l:('stock' not in l,l))
 if not labels: print('No runs yet in',logs); sys.exit()
 tracks=sorted({t for l in runs for t in runs[l]})
 V2={'battles_1lap','side_by_side_seconds'}  # changed definition in logger v2; older runs left out
