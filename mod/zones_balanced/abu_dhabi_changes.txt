@@ -1,6 +1,1 @@
 ai_override_01 -> 0.512-0.600  : Back straight: allow taking a defensive line in the last ~300 m before the hairpin braking zone (0.660)
-removed scripted lock-up zone lockup_zone_01 0.046-0.061
-removed scripted lock-up zone lockup_zone_02 0.217-0.2305
-removed scripted lock-up zone lockup_zone_03 0.479-0.494
-removed scripted lock-up zone lockup_zone_04 0.66-0.6775
-removed scripted lock-up zone lockup_zone_05 0.813-0.827

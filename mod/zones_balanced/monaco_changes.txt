@@ -1,5 +1,2 @@
-no changes: stock restrictions kept (see balanced_rules.json)
-removed scripted lock-up zone lockup_zone_01 0.035-0.057
-removed scripted lock-up zone lockup_zone_02 0.315-0.332
-removed scripted lock-up zone lockup_zone_03 0.605-0.628
-removed scripted lock-up zone lockup_zone_04 0.783-0.8
+ai_override_03 split: 0.53-0.555 and ai_override_03_b 0.6465-0.71
+ai_override_03 -> 0.53-0.555  : Nouvelle chicane after the tunnel (0.585-0.6465) is Monaco's main passing spot: allow defending from 0.555 through the chicane; blocking stays banned in the tunnel before it and Tabac/Piscine after it

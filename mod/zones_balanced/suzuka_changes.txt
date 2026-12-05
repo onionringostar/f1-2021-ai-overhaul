@@ -1,4 +1,1 @@
 ai_override_01 -> 0.093-0.124 {'overtake': 'Default'} : Main straight into turn 1 (inside the DRS zone, before the 0.122 braking point) is Suzuka's main overtaking spot
-removed scripted lock-up zone lockup_zone_01 0.122-0.137
-removed scripted lock-up zone lockup_zone_02 0.486-0.496
-removed scripted lock-up zone lockup_zone_03 0.91-0.922

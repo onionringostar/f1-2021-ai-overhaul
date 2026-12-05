@@ -1,6 +1,1 @@
 no changes: stock restrictions kept (see balanced_rules.json)
-removed scripted lock-up zone lockup_zone_01 0.127-0.148
-removed scripted lock-up zone lockup_zone_02 0.307-0.327
-removed scripted lock-up zone lockup_zone_03 0.825-0.84
-removed scripted lock-up zone lockup_zone_04 0.913-0.931
-removed scripted lock-up zone lockup_zone_pit 0.16-0.196

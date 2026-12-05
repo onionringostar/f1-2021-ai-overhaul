@@ -1,4 +1,1 @@
 ai_override_01 0.57-0.625: block Disable -> Default
-removed scripted lock-up zone lockup_zone_01 0.04-0.066
-removed scripted lock-up zone lockup_zone_02 0.27-0.294
-removed scripted lock-up zone lockup_zone_pit 0.33-0.365

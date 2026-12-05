@@ -202,25 +202,24 @@ Function roles come from which keys each function reads together. Full per-key d
 
 ---
 
-## 6. Suggested next presets (highest impact first, all organic)
+## 6. Presets checked against this reference (2026-12-05 audit)
 
-1. **Wet and slide skill by control** (`difficulty_wet_v1`): give `wet_weather_ability`, `slide_confidence` and
-   `throttle_confidence` a spread (for example low-control corner 0.9, high-control corner 1.0, at both difficulty
-   ends). Combined with each driver's stock `control` rating, low-control drivers make more wet mistakes and lose more
-   time in the wet. Nothing scripted.
-2. **Driver characteristics from real data** (`characteristics_v1`): the six ratings already differ by driver and
-   drive the four live maps (following gap, side room, braking, corner speed, throttle delay, exit error). Aligning
-   aggression and control with the personalities traits makes personalities show up in following distance and
-   wheel-to-wheel room, not only in the overtake timing keys. Leave `driver_1` (default_driver) at 1.0.
-3. **Race-pace variety pool** (`pace_variety_v1`): remove some of the 9 `no_variation` graphs from the race pool
-   (`available_for_random_race = False`) so more drivers get inconsistent, fuel-saving, bad-day or late-peak shapes.
-   Random per race: no two races the same.
-4. **Awareness pass 2** (refine `racecraft_aware_v1` with confirmed readers): `vehicle_awareness_time` 4 -> 5,
-   `vehicle_danger_space` 0.25 -> 0.3, `vehicle_buffer` x1.15, `pull_out_avoidance_level` 0.5 -> 0.45, and per-car
-   `blocking.safe_blocking_distance` 1.75 -> 2.0 with `need_to_leave_space_offset` 2 -> 2.2. All have confirmed
-   readers except the last two (name+value).
-5. **Mistakes under pressure that create passes**: `overtake.oppertunist_overtake_track_speed_difference` 12 -> 9 and
-   `oppertunist_overtake_time` 0.3 -> 0.45 (more drivers pounce when the car ahead locks up or runs wide), together
-   with the natural lock-up preset. The mistake causes the pass; nothing is gated.
+| Preset | Verdict |
+|---|---|
+| `racecraft_aware_v1.txt` (now v1.1) | Kept awareness, danger space and blocking room. **Removed** `max_merge_rate_for_Side_Swipe` (only used by the scripted side-swipe event, already off) and `collision_assistance.alongsideBufferDist` (contact physics, not AI decisions). **Added** `safe_blocking_distance_at_race_start` x1.15 and `vehicle_buffer` x1.1 (both have confirmed readers). |
+| `natural_mistakes_v1.txt` | OK. Final pressure lock-up chances 0.4-2% per pressure event, lap-1 chance 0.3-0.5%, no value above 1. Spin-outs and side-swipes are 0. Lock-ups have no lap gate (FirstLapChance applies from lap 1). |
+| `personalities_v1.txt` (v3) | OK. Every changed per-driver value stays inside the suggested ranges, `driver_1` (default_driver) is untouched, characteristics stay in 0-1, nothing deleted. Note: `control` also feeds `throttle_on_time` (exit throttle delay), so it is a small pace lever at high difficulty (0 to 0.15). |
+| `variety_v1.txt` | OK. Wet/slide/throttle-confidence spread by control; race pace pool 40 -> 42 shapes with 2 flat ones left. Random per race, no lap gates. |
+| Zone presets | Installed Bahrain/Monza/Hungaroring files match the current build and keep their lock-up zones (needed by natural mistakes). The repo's `*_changes.txt` and manifests were stale (said lock-up zones were removed); now synced from the PC. |
+
+Still to check: `canned_events.Faults/Failures.MinimumLapCount = 10` (stock) means mechanical faults and failures can
+never happen before lap 10, so in 5-lap test races they never happen. That is a stock lap gate; changing it is a
+decision for the person (mechanical failures are random, not scripted crashes).
+
+## 7. Suggested next presets
+
+1. **Awareness pass 2** after the first test results: `pull_out_avoidance_level`, `follow_buffer_*`, `alongside.offset_limiter_to_vehicle_blend_graph` (all confirmed readers).
+2. **Opportunist passes after mistakes**: `overtake.oppertunist_overtake_track_speed_difference` and `oppertunist_overtake_time` (personalities v3 already spreads the first per driver).
+3. **Faults/failures lap gate** (needs the person's decision, see above).
 
 Each needs the usual A/B test against stock (logger, same setup). Values are starting points, not tuned results.

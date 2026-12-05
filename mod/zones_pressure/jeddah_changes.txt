@@ -1,3 +1,1 @@
 added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure
-removed scripted lock-up zone lockup_zone_01 0.065-0.081
-removed scripted lock-up zone lockup_zone_02 0.88-0.9
