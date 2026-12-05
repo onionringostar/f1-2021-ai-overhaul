@@ -1,0 +1,866 @@
+{
+ "ai.heat_vision_settings.not_racing_settings.speed_limit_for_puncture": {
+  "readers": [
+   "0x1401df163"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.limits.max_test_speed": {
+  "readers": [
+   "0x1401dfc10",
+   "0x1401e07c0",
+   "0x1401ef1f0",
+   "0x1401f8860",
+   "0x1401fb8c0",
+   "0x1401fdce9",
+   "0x140232af0",
+   "0x1401df860",
+   "0x1401faea0",
+   "0x1401fdd99",
+   "0x1401fe7a0",
+   "0x1401f7a76",
+   "0x1401fad28",
+   "0x1401fd5c0",
+   "0x14022d1e7"
+  ],
+  "sites": 19,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.time_to_corner_for_start_merge_rate": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.fraction_of_follow_speed_at_race_start": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.blocking_offset_from_car_behind": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.max_blocking_distance_at_race_start": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.end_blocking_time_to_corner_vs_offset": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.max_blocking_distance": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.start_blocking_minimum_time_to_corner": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.time_to_corner_for_end_merge_rate": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.blocking.fraction_of_follow_speed": {
+  "readers": [
+   "0x1401e2819"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.cede_position.ceding_radius": {
+  "readers": [
+   "0x1401ebd20",
+   "0x1401ee632"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.draft_time_before_braking_zone_to_stop_drafting": {
+  "readers": [
+   "0x1401ec970"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.lost_control.angle": {
+  "readers": [
+   "0x1401ecebe"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.pull_out_avoidance_level": {
+  "readers": [
+   "0x1401ecebe",
+   "0x1401f8860",
+   "0x1401f8d87",
+   "0x1401f8b90",
+   "0x1401fd5c0"
+  ],
+  "sites": 5,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.celebration_speed_limit_fade_out_time": {
+  "readers": [
+   "0x1401ee070"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.celebration_lead_time_needed": {
+  "readers": [
+   "0x1401ee070"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.not_racing_settings.speed_limit_for_pre_retirement": {
+  "readers": [
+   "0x1401ef1f0",
+   "0x1401f1cff",
+   "0x1401f7620"
+  ],
+  "sites": 4,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.oppertunist_overtake_track_speed_difference": {
+  "readers": [
+   "0x1401ef1f0"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.close_range_car_lengths_to_start_overtake": {
+  "readers": [
+   "0x1401ef95c"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.oppertunist_overtake_time": {
+  "readers": [
+   "0x1401ef95c"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.close_range_car_lengths_to_continue_overtake": {
+  "readers": [
+   "0x1401ef95c"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.race_start_time": {
+  "readers": [
+   "0x1401f0ba2",
+   "0x1401f0c50"
+  ],
+  "sites": 2,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.spinning_out.slide_angle_component": {
+  "readers": [
+   "0x1401f2e30"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.spinning_out.recovery_speed": {
+  "readers": [
+   "0x1401f2e30"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.spinning_out.stopped_spinning_speed": {
+  "readers": [
+   "0x1401f2e30"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.follow_buffer_speed_percentage": {
+  "readers": [
+   "0x1401fb8c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.maximum_follow_buffer_distance": {
+  "readers": [
+   "0x1401fb8c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.minimum_follow_buffer_distance": {
+  "readers": [
+   "0x1401fb8c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.pull_out_time_to_braking_zone": {
+  "readers": [
+   "0x1401fc740",
+   "0x14022ee56"
+  ],
+  "sites": 3,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_defend_speed_differential": {
+  "readers": [
+   "0x1402281c5",
+   "0x1401f5c20",
+   "0x14022b541"
+  ],
+  "sites": 4,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_build_gap_time_to_car_behind": {
+  "readers": [
+   "0x1402281c5",
+   "0x14022b541"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.gearbox_controller.use_physics_auto_gearbox_downshift_speed": {
+  "readers": [
+   "0x14022c4b0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.alongside.steering_understeer_offset": {
+  "readers": [
+   "0x1402343a0"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.offset_variation.max_offset": {
+  "readers": [
+   "0x14023b39c",
+   "0x14023a8cf"
+  ],
+  "sites": 4,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.time_before_look_for_retirement_gate": {
+  "readers": [
+   "0x1401f2102",
+   "0x1401f1cff"
+  ],
+  "sites": 2,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.yield_pullout_dist": {
+  "readers": [
+   "0x1401f6e47"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.draft_time_before_braking_zone_to_start_drafting": {
+  "readers": [
+   "0x1401eca79"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.draft_time_to_move": {
+  "readers": [
+   "0x1401ecd2a"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.merge_to_racing_line.end_offset": {
+  "readers": [
+   "0x1401ee52b"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.merge_to_racing_line.min_merge_dist": {
+  "readers": [
+   "0x1401ee52b"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.merge_to_racing_line.post_apex_merge_dist": {
+  "readers": [
+   "0x1401ee52b"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.merge_to_racing_line.max_merge_dist": {
+  "readers": [
+   "0x1401ee52b"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.vehicle_awareness_time": {
+  "readers": [
+   "0x1401ef490",
+   "0x1401fd5c0"
+  ],
+  "sites": 2,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.rev_time_min": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.rev_time_max": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.max_reaction_time_lower_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.max_reaction_time_upper_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.min_reaction_time_lower_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.min_reaction_time_upper_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.max_bad_start_lower_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.max_bad_start_upper_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.min_bad_start_lower_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.race_start.min_bad_start_upper_bound": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.max_rpm": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.min_rpm": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.gear_change_speed_multi_high": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.gear_change_speed_multi_low": {
+  "readers": [
+   "0x1401f0c50"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_dry": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_wet": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.swerve_length": {
+  "readers": [
+   "0x1401f30c0",
+   "0x1401fb5e1"
+  ],
+  "sites": 2,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.min_time_between_swerves": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.max_time_between_swerves": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.min_num_of_swerves": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.heat_vision_swerve_settings.max_num_of_swerves": {
+  "readers": [
+   "0x1401f30c0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.not_racing_settings.dist_to_force_side_to_pull_over": {
+  "readers": [
+   "0x1401f39bc"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.too_fast_closing_speed_to_yield": {
+  "readers": [
+   "0x1401f415f"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.time_behind_end": {
+  "readers": [
+   "0x1401f415f",
+   "0x14022ee56"
+  ],
+  "sites": 2,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.vehicle_danger_space": {
+  "readers": [
+   "0x1401fb004"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.vehicle_buffer": {
+  "readers": [
+   "0x1401fbbe0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.regular_overtake_pull_out_time": {
+  "readers": [
+   "0x1401fc8e0",
+   "0x1401ef040"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.regular_overtake_full_heat_time_adjustment": {
+  "readers": [
+   "0x1401fc8e0"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.yielding.slow_down_dist": {
+  "readers": [
+   "0x14020bb43"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.yielding.start_yield_speed": {
+  "readers": [
+   "0x14020bb43"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.yielding.yield_speed": {
+  "readers": [
+   "0x14020bb43"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.switch_from_none_to_medium_in_race_battery_level": {
+  "readers": [
+   "0x14022b320"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.pedal_controller.traction_peak_slip_ratio_scalar": {
+  "readers": [
+   "0x140234891"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.pedal_controller.traction_slide_load_distribution": {
+  "readers": [
+   "0x140234891"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.race_start.poor_traction_max_speed": {
+  "readers": [
+   "0x140234891"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.pedal_controller.traction_spin_load_distribution": {
+  "readers": [
+   "0x140234891"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.cede_position.ignore_ceding_over_speed": {
+  "readers": [
+   "0x1401ec1b3"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_build_gap_battery_level": {
+  "readers": [
+   "0x1401ee632",
+   "0x14022b541"
+  ],
+  "sites": 2,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_close_gap_time_to_car_ahead": {
+  "readers": [
+   "0x1401eec78",
+   "0x1401eed58",
+   "0x1401f5c20",
+   "0x14022b541"
+  ],
+  "sites": 5,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.track_edge_buffer": {
+  "readers": [
+   "0x1401fbc80"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.overtake.dist_from_pit_fork_to_stay_on_correct_side": {
+  "readers": [
+   "0x14022cbe0"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.offset_variation.offset_limit_at_corner_start": {
+  "readers": [
+   "0x14023a8cf"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.offset_variation.offset_limit_blend_distance": {
+  "readers": [
+   "0x14023a8cf"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.blocking.safe_blocking_distance_at_race_start": {
+  "readers": [
+   "0x1401eaddb"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.blocking.radius_for_sharp_corner_blocking": {
+  "readers": [
+   "0x1401eaddb"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.blocking.block_pulled_out_factor": {
+  "readers": [
+   "0x1401eaddb"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.danger_overtake_pull_out_time": {
+  "readers": [
+   "0x1401ef040"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.danger_overtake_initiate_time_adjustment": {
+  "readers": [
+   "0x1401ef040"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.regular_overtake_initiate_time_adjustment": {
+  "readers": [
+   "0x1401ef040"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.regular_overtake_continue_time_adjustment": {
+  "readers": [
+   "0x1401ef040"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.overtake.attacker_close_enough_car_lengths": {
+  "readers": [
+   "0x1401ef040"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.min_look_ahead_dist": {
+  "readers": [
+   "0x1401f353a"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.max_look_ahead_dist": {
+  "readers": [
+   "0x1401f353a"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "ai.heat_vision_settings.not_racing_settings.dist_to_pick_side_to_pull_over": {
+  "readers": [
+   "0x1401f3b73"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.low_urgently_speed_modifier": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.high_urgently_speed_modifier": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.low_urgently_speed_factor": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.high_urgently_speed_factor": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.dist_needed_after_racing_line_yield": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.yield_target_lengths": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.dist_for_max_slow_down_before_pull_out": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.dist_for_min_slow_down_before_pull_out": {
+  "readers": [
+   "0x1401f3d20"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_close_gap_battery_level": {
+  "readers": [
+   "0x1401f5c20",
+   "0x14022b541"
+  ],
+  "sites": 3,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_build_gap_time_to_car_ahead": {
+  "readers": [
+   "0x1401f5c20",
+   "0x14022b541"
+  ],
+  "sites": 3,
+  "conf": "medium"
+ },
+ "ai.heat_vision_settings.alongside.offset_limiter_to_vehicle_blend_graph": {
+  "readers": [
+   "0x1401fcdf4"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_overtake_speed_differential": {
+  "readers": [
+   "0x14022b541"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_overtake_intercept_time_defecit": {
+  "readers": [
+   "0x14022b541"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_overtake_distance_to_corner": {
+  "readers": [
+   "0x14022b541"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_to_defend_battery_level": {
+  "readers": [
+   "0x14022b541"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.ers_use.push_on_in_or_out_lap_battery_level": {
+  "readers": [
+   "0x14022b541"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.cede_position.flying_lap_yield_to_human_track_speed_diff": {
+  "readers": [
+   "0x14022ee56"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.allow_to_pass.time_behind_start": {
+  "readers": [
+   "0x14022ee56"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.vehicles.vehicle_N.ai_vehicle_config.trailbraking.braking_effectiveness_start_radius": {
+  "readers": [
+   "0x14023316b"
+  ],
+  "sites": 1,
+  "conf": "high"
+ },
+ "entrants.drivers.driver_N.ai_driver_config.offset_variation.blend_rate_outside_of_curve": {
+  "readers": [
+   "0x14023a600"
+  ],
+  "sites": 1,
+  "conf": "medium"
+ }
+}

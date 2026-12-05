@@ -75,3 +75,7 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/game
   `allow_to_pass.*` block. Left at stock for now.
 - **Incident avoidance:** no separate "avoid crashed car" block found. It is covered by the heat-vision awareness and
   danger-space values that aware_v1 already raises.
+
+## Full engine reference
+Every AI key's reader, units and suggested range, the per-driver characteristics, difficulty maps and race-pace
+variation tables: see `docs/ENGINE_AI_REFERENCE.md` and `data/engine/ai_key_catalogue.csv` (2026-12-05).
