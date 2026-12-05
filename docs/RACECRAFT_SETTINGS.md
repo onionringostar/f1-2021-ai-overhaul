@@ -42,7 +42,7 @@ dump `research/exe_analysis/aigroups.txt` on the PC.
 - Only floats are changed unless `--as int/float` is given; text values are never touched.
 - Refuses to run if the lookup code is not where build 874931 has it.
 
-One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/racecraft/aware_v1.txt`),
+One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/gamedb/racecraft_aware_v1.txt`),
 `RACECRAFT_RESTORE.bat`.
 
 ## Open questions (need the game running)
@@ -50,7 +50,7 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/race
    41 vehicles, 120 drivers).
 2. Which values are copied once at session load (change them in the menu before the session) and which are
    read live (can be changed mid-race).
-3. Stock values, to choose sensible presets instead of the first-guess multipliers in `aware_v1.txt`.
+3. Stock values, to choose sensible presets instead of the guesses; stock values now in mod/gamedb/stock_racecraft_values.txt.
 4. Whether difficulty or driver ratings scale these values afterwards.
 
 ## Next steps

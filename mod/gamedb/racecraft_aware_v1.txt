@@ -1,0 +1,20 @@
+# Racecraft "aware" v1: global and car-type settings only (per-driver personalities are separate).
+# Aim: fewer avoidable contacts and more room left when defending, WITHOUT lowering aggression.
+# No overtaking, attack timing, ERS or speed values are touched.
+# Format: name *= factor (relative to stock), name = value. Works with tools/gamedb/gamedb.py (on disk)
+# and tools/racecraft/f1_racecraft.py (live, in memory). Stock values: mod/gamedb/stock_racecraft_values.txt
+#
+# 1) Look further ahead for other cars and keep a bigger personal safety bubble (global heat vision)
+ai.heat_vision_settings.vehicle_awareness_time *= 1.25          # 4 s -> 5 s
+ai.heat_vision_settings.vehicle_analysis_buffer *= 1.5          # 0.1 -> 0.15
+ai.heat_vision_settings.vehicle_danger_space *= 1.3             # 0.25 -> 0.325
+#
+# 2) Defending: leave a car's width of room and only block when safely ahead (every car type)
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.need_to_leave_space_offset *= 1.25   # 2 -> 2.5
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance *= 1.15       # 1.75 -> 2.01
+#
+# 3) Gentler sideways moves into another car's line (side swipes), normal steering untouched
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.steering_heat_map.max_merge_rate_for_Side_Swipe *= 0.75  # 3 -> 2.25
+#
+# 4) Collision assistance: slightly wider side-by-side buffer
+collision_assistance.alongsideBufferDist *= 1.4                 # 0.25 -> 0.35

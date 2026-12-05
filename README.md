@@ -32,7 +32,7 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
 | tools/track_files.tsv | Which archive holds each track's zone file |
 | mod/zones_*/ | Per-track change lists (`*_changes.txt`, `manifest.tsv`); built binaries are not committed |
 | tools/racecraft/f1_racecraft.py | Read/change the global AI settings in the running game (check, dump, set, apply, restore) |
-| mod/racecraft/*.txt | Racecraft presets for f1_racecraft.py |
+| mod/gamedb/racecraft_*.txt | Global and car-type racecraft presets (stock values in stock_racecraft_values.txt) |
 | TESTING.md | Test session guide (scenarios A-J) |
 | RESTORE_ORIGINAL_FILES.bat | Puts every backed-up original back |
 | START_RACE_LOGGER.bat | Starts the logger on Windows |
