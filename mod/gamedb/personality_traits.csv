@@ -1,0 +1,30 @@
+# Driver personality traits for the 2021 grid, each from -1 to +1 (0 = stock game behaviour).
+# attack  : overtaking confidence (starts moves from further back, takes smaller openings, uses battery to pass)
+# risk    : how late a move is committed or abandoned in the braking zone
+# defend  : how far back a threat is defended and how readily battery is spent defending
+# consist : fewer throttle errors on corner exits and a steadier line (negative = more scruffy/erratic)
+# starts  : launch reaction and how often a start goes wrong
+# ers     : general battery aggressiveness (closing and building gaps)
+# Edit freely, then run: python tools/gamedb/personalities.py mod/gamedb/personality_traits.csv mod/gamedb/personalities_v1.txt
+# Wet confidence and composure under pressure have no per-driver setting in the game files (see docs/DRIVER_PERSONALITIES.md).
+driver,attack,risk,defend,consist,starts,ers,note
+lewis_hamilton,0.4,0.1,0.5,0.8,0.2,0.0,complete racer; patient but decisive; very few errors
+valtteri_bottas,-0.3,-0.3,-0.1,0.5,-0.4,-0.2,clean and tidy; reluctant attacker; starts were a weak spot
+max_verstappen,0.9,0.6,0.9,0.5,0.3,0.3,relentless attacker; uncompromising defender
+sergio_perez,0.5,0.3,0.8,0.0,0.2,0.0,strong racecraft and tyre-saving; tough defender
+charles_leclerc,0.6,0.5,0.3,-0.1,0.1,0.1,brave late braker; occasional error
+carlos_sainz-jr,0.2,0.0,0.2,0.5,0.5,0.0,consistent; strong launches
+lando_norris,0.3,0.0,0.2,0.4,0.2,0.0,measured attacker; consistent
+daniel_ricciardo,0.7,0.6,0.1,0.1,0.4,0.0,famous late-braking lunges
+fernando_alonso,0.6,0.4,1.0,0.6,0.9,0.3,masterful defender; best launches on the grid
+esteban_ocon,0.1,0.0,0.7,0.3,0.0,0.0,stubborn defender
+pierre_gasly,0.4,0.2,0.3,0.4,0.1,0.0,confident and tidy
+yuki_tsunoda,0.4,0.6,-0.2,-0.7,0.0,0.1,rookie: quick and brave but error-prone
+sebastian_vettel,0.1,-0.1,0.2,-0.1,0.1,0.0,experienced; a few spins under pressure
+lance_stroll,0.2,0.2,0.0,-0.2,0.8,0.0,excellent starts; average racecraft
+kimi_raikkonen,-0.1,-0.2,0.3,0.3,0.9,0.0,clean veteran; superb lap-one gains
+antonio_giovinazzi,0.0,0.0,0.1,-0.1,0.0,0.0,neutral
+george_russell,0.3,0.2,0.4,0.4,0.0,0.0,clever racer; makes a slow car hard to pass
+nicholas_latifi,-0.4,-0.3,-0.2,-0.3,-0.2,-0.2,cautious; gives way easily
+mick_schumacher,-0.1,0.0,0.2,-0.2,0.0,0.0,rookie: careful; some errors
+nikita_mazepin,-0.2,0.4,0.1,-0.8,-0.3,0.0,rookie: unpredictable; many errors

@@ -32,6 +32,9 @@ Full research findings and plan: see docs/PLAN.md and the project doc linked the
 | tools/track_files.tsv | Which archive holds each track's zone file |
 | mod/zones_*/ | Per-track change lists (`*_changes.txt`, `manifest.tsv`); built binaries are not committed |
 | tools/racecraft/f1_racecraft.py | Read/change the global AI settings in the running game (check, dump, set, apply, restore) |
+| tools/gamedb/gamedb.py | Decode, patch, install and restore gamedatabases.bin (all AI and driver data) |
+| tools/gamedb/personalities.py | Turns mod/gamedb/personality_traits.csv into mod/gamedb/personalities_v1.txt |
+| mod/gamedb/personality_*.txt/.csv | Per-driver personalities (docs/DRIVER_PERSONALITIES.md) |
 | mod/gamedb/racecraft_*.txt | Global and car-type racecraft presets (stock values in stock_racecraft_values.txt) |
 | TESTING.md | Test session guide (scenarios A-J) |
 | RESTORE_ORIGINAL_FILES.bat | Puts every backed-up original back |
@@ -55,6 +58,7 @@ except the one zone entry.
 - INSTALL_OPEN_ALL_TRACKS.bat / INSTALL_BALANCED_ALL_TRACKS.bat: back up and patch all 24 tracks
 - RESTORE_ORIGINAL_FILES.bat: put every original back
 - INSTALL_RACECRAFT_AWARE.bat: back up gamedatabases.bin and install the aware racecraft preset (game closed); RESTORE_GAME_DATABASE.bat puts the original back
+- INSTALL_PERSONALITIES.bat / INSTALL_RACECRAFT_AND_PERSONALITIES.bat: install driver personalities alone or with the aware preset (one install replaces the previous one)
 - RACECRAFT_DUMP.bat / RACECRAFT_APPLY.bat / RACECRAFT_RESTORE.bat: read, change, undo the global AI settings in the running game
 - START_RACE_LOGGER.bat: log one race; COMPARE_RESULTS.bat: stock vs modded table (logs/comparison.md)
 
