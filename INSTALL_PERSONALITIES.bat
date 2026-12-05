@@ -8,7 +8,7 @@ if not errorlevel 1 (
   pause
   exit /b 1
 )
-python "%~dp0tools\gamedb\personalities.py" "%~dp0mod\gamedb\personality_traits.csv" "%~dp0mod\gamedb\personalities_v1.txt"
-python "%~dp0tools\gamedb\gamedb.py" install "F:\Games\F1 2021" "%~dp0mod\gamedb\personalities_v1.txt"
+python "%~dp0tools\gamedb\personalities.py" "%~dp0mod\gamedb\personality_traits.csv" "%~dp0mod\gamedb\personalities_v1.txt" "F:\Games\F1 2021"
+python "%~dp0tools\gamedb\gamedb.py" install "F:\Games\F1 2021" "%~dp0mod\gamedb\personalities_v1.txt" "%~dp0mod\gamedb\variety_v1.txt"
 python "%~dp0tools\gamedb\gamedb.py" status "F:\Games\F1 2021"
 pause

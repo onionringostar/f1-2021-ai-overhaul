@@ -1,0 +1,26 @@
+# Variety v1: global switches that let per-driver differences and race-to-race randomness show. Nothing is scripted.
+# Owned by the personalities work; apply together with personalities_v1.txt (the wet spread is driven by each
+# driver's control rating, which personalities_v1.txt sets from the "wet" and "consist" traits).
+#
+# 1) Wet and slide skill. Stock: all four corners are 1.0, so every driver is equally good in the wet.
+#    Now a low-control driver gets less wet ability, slide and throttle confidence; a high-control driver keeps 1.0.
+#    Corners: low/high difficulty x low/high characteristic. The game blends between them (formula in protected code).
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_6.low_difficulty_low_characteristic_mapping = 0.94    # wet_weather_ability
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_6.high_difficulty_low_characteristic_mapping = 0.94
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_7.low_difficulty_low_characteristic_mapping = 0.90    # slide_confidence
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_7.high_difficulty_low_characteristic_mapping = 0.90
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_8.low_difficulty_low_characteristic_mapping = 0.92    # throttle_confidence
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_8.high_difficulty_low_characteristic_mapping = 0.92
+#
+# 2) Race-pace shapes. Each AI driver draws one shape at random every race. Stock race pool: 5 flat "no_variation"
+#    shapes among 39. Take 3 flat ones out (2 stay, so a perfectly flat race still happens) and add 5 shapes the
+#    developers made but left out of races: late peak, mid-race peak, poor start/better end, great start/drop-off,
+#    mid-race slump. More drivers have a good or bad spell somewhere in the race, and it is different every time.
+ai.driver_variation.in_race.graphs.driver_variation_in_race_2.available_for_random_race = False   # no_variation_100_3
+ai.driver_variation.in_race.graphs.driver_variation_in_race_3.available_for_random_race = False   # no_variation_100_4
+ai.driver_variation.in_race.graphs.driver_variation_in_race_4.available_for_random_race = False   # no_variation_100_5
+ai.driver_variation.in_race.graphs.driver_variation_in_race_17.available_for_random_race = True   # end_race_peak_2
+ai.driver_variation.in_race.graphs.driver_variation_in_race_26.available_for_random_race = True   # mid_race_peak_1
+ai.driver_variation.in_race.graphs.driver_variation_in_race_31.available_for_random_race = True   # poor_start_better_end_2
+ai.driver_variation.in_race.graphs.driver_variation_in_race_33.available_for_random_race = True   # great_start_then_drops_off_2
+ai.driver_variation.in_race.graphs.driver_variation_in_race_40.available_for_random_race = True   # mid_race_slump

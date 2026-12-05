@@ -3,7 +3,7 @@
 # Apply with tools/gamedb/gamedb.py build/install together with any other presets.
 
 # lewis_hamilton: complete racer; patient but decisive; a few errors in 2021 (Imola gravel; Baku brake switch)
-#   attack +0.4, risk +0.1, defend +0.5, consist +0.7, starts +0.2, ers +0.0
+#   attack +0.4, risk +0.1, defend +0.5, consist +0.7, starts +0.2, ers +0.0, wet +0.7
 @lewis_hamilton.blocking.max_blocking_distance *= 1.125
 @lewis_hamilton.blocking.max_blocking_distance_at_race_start *= 1.100
 @lewis_hamilton.blocking.start_blocking_maximum_time_to_corner *= 1.100
@@ -28,7 +28,7 @@
 @lewis_hamilton.race_start.min_reaction_time_upper_bound *= 0.950
 
 # valtteri_bottas: tidy but reluctant attacker; poor launches cost him (Imola crash; Hungary T1 pile-up)
-#   attack -0.3, risk -0.3, defend -0.1, consist +0.4, starts -0.4, ers -0.2
+#   attack -0.3, risk -0.3, defend -0.1, consist +0.4, starts -0.4, ers -0.2, wet -0.2
 @valtteri_bottas.blocking.max_blocking_distance *= 0.975
 @valtteri_bottas.blocking.max_blocking_distance_at_race_start *= 0.980
 @valtteri_bottas.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -53,9 +53,11 @@
 @valtteri_bottas.race_start.min_bad_start_upper_bound *= 1.100
 @valtteri_bottas.race_start.min_reaction_time_lower_bound *= 1.100
 @valtteri_bottas.race_start.min_reaction_time_upper_bound *= 1.100
+entrants.drivers.driver_{valtteri_bottas}.driver_characteristics.aggression = 0.672   # stock 0.7
+entrants.drivers.driver_{valtteri_bottas}.driver_characteristics.reaction_speed = 0.768   # stock 0.8
 
 # max_verstappen: relentless attacker and uncompromising defender; contact-heavy title fight (Monza; Jeddah)
-#   attack +0.9, risk +0.6, defend +0.9, consist +0.3, starts +0.3, ers +0.3
+#   attack +0.9, risk +0.6, defend +0.9, consist +0.3, starts +0.3, ers +0.3, wet +0.9
 @max_verstappen.blocking.max_blocking_distance *= 1.225
 @max_verstappen.blocking.max_blocking_distance_at_race_start *= 1.180
 @max_verstappen.blocking.start_blocking_maximum_time_to_corner *= 1.180
@@ -80,9 +82,10 @@
 @max_verstappen.race_start.min_bad_start_upper_bound *= 0.925
 @max_verstappen.race_start.min_reaction_time_lower_bound *= 0.925
 @max_verstappen.race_start.min_reaction_time_upper_bound *= 0.925
+entrants.drivers.driver_{max_verstappen}.driver_characteristics.reaction_speed = 0.874   # stock 0.85
 
 # sergio_perez: strong racecraft; time-sapping defence vs Hamilton in Abu Dhabi; inconsistent qualifying
-#   attack +0.5, risk +0.3, defend +0.8, consist +0.0, starts +0.2, ers +0.0
+#   attack +0.5, risk +0.3, defend +0.8, consist +0.0, starts +0.2, ers +0.0, wet -0.1
 @sergio_perez.blocking.max_blocking_distance *= 1.200
 @sergio_perez.blocking.max_blocking_distance_at_race_start *= 1.160
 @sergio_perez.blocking.start_blocking_maximum_time_to_corner *= 1.160
@@ -102,9 +105,12 @@
 @sergio_perez.race_start.min_bad_start_upper_bound *= 0.950
 @sergio_perez.race_start.min_reaction_time_lower_bound *= 0.950
 @sergio_perez.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{sergio_perez}.driver_characteristics.aggression = 0.872   # stock 0.8
+entrants.drivers.driver_{sergio_perez}.driver_characteristics.control = 0.844   # stock 0.85
+entrants.drivers.driver_{sergio_perez}.driver_characteristics.reaction_speed = 0.816   # stock 0.8
 
 # charles_leclerc: brave late braker; Monaco Q3 crash; second-highest crash bill of 2021
-#   attack +0.6, risk +0.5, defend +0.3, consist -0.2, starts +0.1, ers +0.1
+#   attack +0.6, risk +0.5, defend +0.3, consist -0.2, starts +0.1, ers +0.1, wet +0.5
 @charles_leclerc.blocking.max_blocking_distance *= 1.075
 @charles_leclerc.blocking.max_blocking_distance_at_race_start *= 1.060
 @charles_leclerc.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -129,9 +135,12 @@
 @charles_leclerc.race_start.min_bad_start_upper_bound *= 0.975
 @charles_leclerc.race_start.min_reaction_time_lower_bound *= 0.975
 @charles_leclerc.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{charles_leclerc}.driver_characteristics.aggression = 0.910   # stock 0.85
+entrants.drivers.driver_{charles_leclerc}.driver_characteristics.control = 0.824   # stock 0.8
+entrants.drivers.driver_{charles_leclerc}.driver_characteristics.reaction_speed = 0.808   # stock 0.8
 
 # carlos_sainz-jr: consistent and improving all year; a few mistakes
-#   attack +0.2, risk +0.0, defend +0.2, consist +0.4, starts +0.5, ers +0.0
+#   attack +0.2, risk +0.0, defend +0.2, consist +0.4, starts +0.5, ers +0.0, wet +0.3
 @carlos_sainz-jr.blocking.max_blocking_distance *= 1.050
 @carlos_sainz-jr.blocking.max_blocking_distance_at_race_start *= 1.040
 @carlos_sainz-jr.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -152,9 +161,12 @@
 @carlos_sainz-jr.race_start.min_bad_start_upper_bound *= 0.875
 @carlos_sainz-jr.race_start.min_reaction_time_lower_bound *= 0.875
 @carlos_sainz-jr.race_start.min_reaction_time_upper_bound *= 0.875
+entrants.drivers.driver_{carlos_sainz-jr}.driver_characteristics.aggression = 0.874   # stock 0.85
+entrants.drivers.driver_{carlos_sainz-jr}.driver_characteristics.control = 0.860   # stock 0.83
+entrants.drivers.driver_{carlos_sainz-jr}.driver_characteristics.reaction_speed = 0.940   # stock 0.9
 
 # lando_norris: measured attacker; consistently ahead of team-mate
-#   attack +0.3, risk +0.0, defend +0.2, consist +0.4, starts +0.2, ers +0.0
+#   attack +0.3, risk +0.0, defend +0.2, consist +0.4, starts +0.2, ers +0.0, wet +0.6
 @lando_norris.blocking.max_blocking_distance *= 1.050
 @lando_norris.blocking.max_blocking_distance_at_race_start *= 1.040
 @lando_norris.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -175,9 +187,12 @@
 @lando_norris.race_start.min_bad_start_upper_bound *= 0.950
 @lando_norris.race_start.min_reaction_time_lower_bound *= 0.950
 @lando_norris.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{lando_norris}.driver_characteristics.aggression = 0.782   # stock 0.75
+entrants.drivers.driver_{lando_norris}.driver_characteristics.control = 0.898   # stock 0.85
+entrants.drivers.driver_{lando_norris}.driver_characteristics.reaction_speed = 0.866   # stock 0.85
 
 # daniel_ricciardo: late-braking lunges; canny race execution (Monza win from a strong start)
-#   attack +0.7, risk +0.6, defend +0.1, consist +0.1, starts +0.4, ers +0.0
+#   attack +0.7, risk +0.6, defend +0.1, consist +0.1, starts +0.4, ers +0.0, wet +0.1
 @daniel_ricciardo.blocking.max_blocking_distance *= 1.025
 @daniel_ricciardo.blocking.max_blocking_distance_at_race_start *= 1.020
 @daniel_ricciardo.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -200,9 +215,12 @@
 @daniel_ricciardo.race_start.min_bad_start_upper_bound *= 0.900
 @daniel_ricciardo.race_start.min_reaction_time_lower_bound *= 0.900
 @daniel_ricciardo.race_start.min_reaction_time_upper_bound *= 0.900
+entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.aggression = 1.000   # stock 0.95
+entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.control = 0.879   # stock 0.87
+entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.reaction_speed = 0.942   # stock 0.91
 
 # fernando_alonso: racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one
-#   attack +0.6, risk +0.4, defend +1.0, consist +0.6, starts +0.9, ers +0.3
+#   attack +0.6, risk +0.4, defend +1.0, consist +0.6, starts +0.9, ers +0.3, wet +0.6
 @fernando_alonso.blocking.max_blocking_distance *= 1.250
 @fernando_alonso.blocking.max_blocking_distance_at_race_start *= 1.200
 @fernando_alonso.blocking.start_blocking_maximum_time_to_corner *= 1.200
@@ -227,9 +245,11 @@
 @fernando_alonso.race_start.min_bad_start_upper_bound *= 0.775
 @fernando_alonso.race_start.min_reaction_time_lower_bound *= 0.775
 @fernando_alonso.race_start.min_reaction_time_upper_bound *= 0.775
+entrants.drivers.driver_{fernando_alonso}.driver_characteristics.aggression = 1.000   # stock 0.93
+entrants.drivers.driver_{fernando_alonso}.driver_characteristics.control = 1.000   # stock 0.97
 
 # esteban_ocon: stubborn defender (Hungary win); lowest crash bill of 2021
-#   attack +0.1, risk +0.0, defend +0.7, consist +0.4, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.0, defend +0.7, consist +0.4, starts +0.0, ers +0.0, wet +0.4
 @esteban_ocon.blocking.max_blocking_distance *= 1.175
 @esteban_ocon.blocking.max_blocking_distance_at_race_start *= 1.140
 @esteban_ocon.blocking.start_blocking_maximum_time_to_corner *= 1.140
@@ -242,9 +262,11 @@
 @esteban_ocon.overtake.attacker_close_enough_car_lengths *= 1.015
 @esteban_ocon.overtake.close_range_car_lengths_to_start_overtake *= 1.025
 @esteban_ocon.overtake.oppertunist_overtake_track_speed_difference *= 0.975
+entrants.drivers.driver_{esteban_ocon}.driver_characteristics.aggression = 0.886   # stock 0.85
+entrants.drivers.driver_{esteban_ocon}.driver_characteristics.control = 0.816   # stock 0.78
 
 # pierre_gasly: quick and tidy in races but lost the most places on lap 1 of anyone in 2021 (31)
-#   attack +0.4, risk +0.2, defend +0.3, consist +0.3, starts -0.6, ers +0.0
+#   attack +0.4, risk +0.2, defend +0.3, consist +0.3, starts -0.6, ers +0.0, wet +0.3
 @pierre_gasly.blocking.max_blocking_distance *= 1.075
 @pierre_gasly.blocking.max_blocking_distance_at_race_start *= 1.060
 @pierre_gasly.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -267,9 +289,12 @@
 @pierre_gasly.race_start.min_bad_start_upper_bound *= 1.150
 @pierre_gasly.race_start.min_reaction_time_lower_bound *= 1.150
 @pierre_gasly.race_start.min_reaction_time_upper_bound *= 1.150
+entrants.drivers.driver_{pierre_gasly}.driver_characteristics.aggression = 0.894   # stock 0.85
+entrants.drivers.driver_{pierre_gasly}.driver_characteristics.control = 0.797   # stock 0.77
+entrants.drivers.driver_{pierre_gasly}.driver_characteristics.reaction_speed = 0.602   # stock 0.65
 
 # yuki_tsunoda: rookie: quick and brave but ruined weekends with mistakes (Imola Q1; Baku wall)
-#   attack +0.4, risk +0.6, defend -0.2, consist -0.7, starts +0.0, ers +0.1
+#   attack +0.4, risk +0.6, defend -0.2, consist -0.7, starts +0.0, ers +0.1, wet -0.3
 @yuki_tsunoda.blocking.max_blocking_distance *= 0.950
 @yuki_tsunoda.blocking.max_blocking_distance_at_race_start *= 0.960
 @yuki_tsunoda.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -286,9 +311,10 @@
 @yuki_tsunoda.overtake.close_range_car_lengths_to_continue_overtake *= 1.120
 @yuki_tsunoda.overtake.close_range_car_lengths_to_start_overtake *= 1.100
 @yuki_tsunoda.overtake.oppertunist_overtake_track_speed_difference *= 0.900
+entrants.drivers.driver_{yuki_tsunoda}.driver_characteristics.control = 0.961   # stock 1.0
 
 # sebastian_vettel: erratic but with flashes; rear-ended Ocon in Bahrain; Silverstone spin
-#   attack +0.1, risk -0.1, defend +0.2, consist -0.2, starts +0.1, ers +0.0
+#   attack +0.1, risk -0.1, defend +0.2, consist -0.2, starts +0.1, ers +0.0, wet +0.5
 @sebastian_vettel.blocking.max_blocking_distance *= 1.050
 @sebastian_vettel.blocking.max_blocking_distance_at_race_start *= 1.040
 @sebastian_vettel.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -311,9 +337,10 @@
 @sebastian_vettel.race_start.min_bad_start_upper_bound *= 0.975
 @sebastian_vettel.race_start.min_reaction_time_lower_bound *= 0.975
 @sebastian_vettel.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{sebastian_vettel}.driver_characteristics.control = 1.000   # stock 0.98
 
 # lance_stroll: serviceable racer; known for good launches; mid-pack crash bill
-#   attack +0.2, risk +0.2, defend +0.0, consist -0.2, starts +0.7, ers +0.0
+#   attack +0.2, risk +0.2, defend +0.0, consist -0.2, starts +0.7, ers +0.0, wet +0.3
 @lance_stroll.ers_use.push_to_overtake_battery_level *= 0.940
 @lance_stroll.ers_use.push_to_overtake_speed_differential *= 0.960
 @lance_stroll.exit_fallibility.throttle_error_practice *= 1.060
@@ -332,9 +359,12 @@
 @lance_stroll.race_start.min_bad_start_upper_bound *= 0.825
 @lance_stroll.race_start.min_reaction_time_lower_bound *= 0.825
 @lance_stroll.race_start.min_reaction_time_upper_bound *= 0.825
+entrants.drivers.driver_{lance_stroll}.driver_characteristics.aggression = 0.516   # stock 0.5
+entrants.drivers.driver_{lance_stroll}.driver_characteristics.control = 0.632   # stock 0.62
+entrants.drivers.driver_{lance_stroll}.driver_characteristics.reaction_speed = 0.656   # stock 0.6
 
 # kimi_raikkonen: gained 46 places at starts in 2021 (20 more than anyone); some needless errors and contact
-#   attack -0.1, risk -0.2, defend +0.3, consist +0.0, starts +1.0, ers +0.0
+#   attack -0.1, risk -0.2, defend +0.3, consist +0.0, starts +1.0, ers +0.0, wet +0.2
 @kimi_raikkonen.blocking.max_blocking_distance *= 1.075
 @kimi_raikkonen.blocking.max_blocking_distance_at_race_start *= 1.060
 @kimi_raikkonen.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -354,9 +384,11 @@
 @kimi_raikkonen.race_start.min_bad_start_upper_bound *= 0.750
 @kimi_raikkonen.race_start.min_reaction_time_lower_bound *= 0.750
 @kimi_raikkonen.race_start.min_reaction_time_upper_bound *= 0.750
+entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.control = 0.802   # stock 0.79
+entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.reaction_speed = 0.780   # stock 0.7
 
 # antonio_giovinazzi: strong qualifier; race pace not always convincing
-#   attack +0.0, risk +0.0, defend +0.1, consist -0.1, starts +0.0, ers +0.0
+#   attack +0.0, risk +0.0, defend +0.1, consist -0.1, starts +0.0, ers +0.0, wet -0.1
 @antonio_giovinazzi.blocking.max_blocking_distance *= 1.025
 @antonio_giovinazzi.blocking.max_blocking_distance_at_race_start *= 1.020
 @antonio_giovinazzi.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -364,9 +396,10 @@
 @antonio_giovinazzi.exit_fallibility.throttle_error_practice *= 1.030
 @antonio_giovinazzi.exit_fallibility.throttle_error_qualifying_race *= 1.030
 @antonio_giovinazzi.offset_variation.max_offset *= 1.015
+entrants.drivers.driver_{antonio_giovinazzi}.driver_characteristics.control = 0.591   # stock 0.6
 
 # george_russell: clever racer; made a slow car hard to pass
-#   attack +0.3, risk +0.2, defend +0.4, consist +0.3, starts +0.0, ers +0.0
+#   attack +0.3, risk +0.2, defend +0.4, consist +0.3, starts +0.0, ers +0.0, wet +0.6
 @george_russell.blocking.max_blocking_distance *= 1.100
 @george_russell.blocking.max_blocking_distance_at_race_start *= 1.080
 @george_russell.blocking.start_blocking_maximum_time_to_corner *= 1.080
@@ -381,9 +414,11 @@
 @george_russell.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @george_russell.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @george_russell.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{george_russell}.driver_characteristics.aggression = 0.790   # stock 0.75
+entrants.drivers.driver_{george_russell}.driver_characteristics.control = 0.845   # stock 0.8
 
 # nicholas_latifi: cautious; gives way easily; fourth-highest crash bill (Abu Dhabi crash)
-#   attack -0.4, risk -0.3, defend -0.2, consist -0.4, starts -0.2, ers -0.2
+#   attack -0.4, risk -0.3, defend -0.2, consist -0.4, starts -0.2, ers -0.2, wet -0.4
 @nicholas_latifi.blocking.max_blocking_distance *= 0.950
 @nicholas_latifi.blocking.max_blocking_distance_at_race_start *= 0.960
 @nicholas_latifi.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -408,9 +443,12 @@
 @nicholas_latifi.race_start.min_bad_start_upper_bound *= 1.050
 @nicholas_latifi.race_start.min_reaction_time_lower_bound *= 1.050
 @nicholas_latifi.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{nicholas_latifi}.driver_characteristics.aggression = 0.660   # stock 0.7
+entrants.drivers.driver_{nicholas_latifi}.driver_characteristics.control = 0.564   # stock 0.6
+entrants.drivers.driver_{nicholas_latifi}.driver_characteristics.reaction_speed = 0.684   # stock 0.7
 
 # mick_schumacher: rookie: intelligent and professional but highest crash bill of 2021 (Monaco; Jeddah)
-#   attack -0.1, risk +0.0, defend +0.2, consist -0.4, starts +0.0, ers +0.0
+#   attack -0.1, risk +0.0, defend +0.2, consist -0.4, starts +0.0, ers +0.0, wet -0.3
 @mick_schumacher.blocking.max_blocking_distance *= 1.050
 @mick_schumacher.blocking.max_blocking_distance_at_race_start *= 1.040
 @mick_schumacher.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -423,9 +461,10 @@
 @mick_schumacher.overtake.attacker_close_enough_car_lengths *= 0.985
 @mick_schumacher.overtake.close_range_car_lengths_to_start_overtake *= 0.975
 @mick_schumacher.overtake.oppertunist_overtake_track_speed_difference *= 1.025
+entrants.drivers.driver_{mick_schumacher}.driver_characteristics.control = 0.470   # stock 0.5
 
 # nikita_mazepin: rookie: frequent spins and unpredictable moves
-#   attack -0.2, risk +0.4, defend +0.1, consist -0.8, starts -0.3, ers +0.0
+#   attack -0.2, risk +0.4, defend +0.1, consist -0.8, starts -0.3, ers +0.0, wet -0.6
 @nikita_mazepin.blocking.max_blocking_distance *= 1.025
 @nikita_mazepin.blocking.max_blocking_distance_at_race_start *= 1.020
 @nikita_mazepin.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -448,9 +487,12 @@
 @nikita_mazepin.race_start.min_bad_start_upper_bound *= 1.075
 @nikita_mazepin.race_start.min_reaction_time_lower_bound *= 1.075
 @nikita_mazepin.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.aggression = 0.488   # stock 0.5
+entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.control = 0.440   # stock 0.5
+entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.reaction_speed = 0.476   # stock 0.5
 
 # robert_kubica: two stand-in weekends in 2021; decent and tidy
-#   attack -0.2, risk -0.2, defend +0.1, consist +0.3, starts +0.0, ers +0.0
+#   attack -0.2, risk -0.2, defend +0.1, consist +0.3, starts +0.0, ers +0.0, wet +0.2
 @robert_kubica.blocking.max_blocking_distance *= 1.025
 @robert_kubica.blocking.max_blocking_distance_at_race_start *= 1.020
 @robert_kubica.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -465,9 +507,11 @@
 @robert_kubica.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @robert_kubica.overtake.close_range_car_lengths_to_start_overtake *= 0.950
 @robert_kubica.overtake.oppertunist_overtake_track_speed_difference *= 1.050
+entrants.drivers.driver_{robert_kubica}.driver_characteristics.aggression = 0.638   # stock 0.65
+entrants.drivers.driver_{robert_kubica}.driver_characteristics.control = 0.701   # stock 0.68
 
 # kevin_magnussen: famously hard (sometimes over the limit) defender; feisty wheel-to-wheel
-#   attack +0.5, risk +0.5, defend +0.9, consist -0.1, starts +0.3, ers +0.1
+#   attack +0.5, risk +0.5, defend +0.9, consist -0.1, starts +0.3, ers +0.1, wet +0.0
 @kevin_magnussen.blocking.max_blocking_distance *= 1.225
 @kevin_magnussen.blocking.max_blocking_distance_at_race_start *= 1.180
 @kevin_magnussen.blocking.start_blocking_maximum_time_to_corner *= 1.180
@@ -492,9 +536,11 @@
 @kevin_magnussen.race_start.min_bad_start_upper_bound *= 0.925
 @kevin_magnussen.race_start.min_reaction_time_lower_bound *= 0.925
 @kevin_magnussen.race_start.min_reaction_time_upper_bound *= 0.925
+entrants.drivers.driver_{kevin_magnussen}.driver_characteristics.aggression = 0.936   # stock 0.86
+entrants.drivers.driver_{kevin_magnussen}.driver_characteristics.reaction_speed = 0.724   # stock 0.7
 
 # romain_grosjean: fast but crash-prone; notorious first-lap incidents
-#   attack +0.3, risk +0.4, defend +0.2, consist -0.5, starts -0.5, ers +0.0
+#   attack +0.3, risk +0.4, defend +0.2, consist -0.5, starts -0.5, ers +0.0, wet -0.2
 @romain_grosjean.blocking.max_blocking_distance *= 1.050
 @romain_grosjean.blocking.max_blocking_distance_at_race_start *= 1.040
 @romain_grosjean.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -517,9 +563,12 @@
 @romain_grosjean.race_start.min_bad_start_upper_bound *= 1.125
 @romain_grosjean.race_start.min_reaction_time_lower_bound *= 1.125
 @romain_grosjean.race_start.min_reaction_time_upper_bound *= 1.125
+entrants.drivers.driver_{romain_grosjean}.driver_characteristics.aggression = 1.000   # stock 0.97
+entrants.drivers.driver_{romain_grosjean}.driver_characteristics.control = 0.673   # stock 0.7
+entrants.drivers.driver_{romain_grosjean}.driver_characteristics.reaction_speed = 0.560   # stock 0.6
 
 # nico_hulkenberg: consistent; tidy midfield racer
-#   attack +0.2, risk +0.0, defend +0.3, consist +0.3, starts +0.0, ers +0.0
+#   attack +0.2, risk +0.0, defend +0.3, consist +0.3, starts +0.0, ers +0.0, wet +0.1
 @nico_hulkenberg.blocking.max_blocking_distance *= 1.075
 @nico_hulkenberg.blocking.max_blocking_distance_at_race_start *= 1.060
 @nico_hulkenberg.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -532,9 +581,11 @@
 @nico_hulkenberg.overtake.attacker_close_enough_car_lengths *= 1.030
 @nico_hulkenberg.overtake.close_range_car_lengths_to_start_overtake *= 1.050
 @nico_hulkenberg.overtake.oppertunist_overtake_track_speed_difference *= 0.950
+entrants.drivers.driver_{nico_hulkenberg}.driver_characteristics.aggression = 0.828   # stock 0.8
+entrants.drivers.driver_{nico_hulkenberg}.driver_characteristics.control = 0.855   # stock 0.84
 
 # daniil_kvyat: aggressive lunges and some lap-1 incidents
-#   attack +0.4, risk +0.4, defend +0.2, consist -0.2, starts +0.2, ers +0.0
+#   attack +0.4, risk +0.4, defend +0.2, consist -0.2, starts +0.2, ers +0.0, wet +0.3
 @daniil_kvyat.blocking.max_blocking_distance *= 1.050
 @daniil_kvyat.blocking.max_blocking_distance_at_race_start *= 1.040
 @daniil_kvyat.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -557,9 +608,12 @@
 @daniil_kvyat.race_start.min_bad_start_upper_bound *= 0.950
 @daniil_kvyat.race_start.min_reaction_time_lower_bound *= 0.950
 @daniil_kvyat.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{daniil_kvyat}.driver_characteristics.aggression = 0.840   # stock 0.8
+entrants.drivers.driver_{daniil_kvyat}.driver_characteristics.control = 0.712   # stock 0.7
+entrants.drivers.driver_{daniil_kvyat}.driver_characteristics.reaction_speed = 0.616   # stock 0.6
 
 # alexander_albon: strong overtaker around the outside; occasional contact
-#   attack +0.5, risk +0.4, defend +0.3, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.5, risk +0.4, defend +0.3, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @alexander_albon.blocking.max_blocking_distance *= 1.075
 @alexander_albon.blocking.max_blocking_distance_at_race_start *= 1.060
 @alexander_albon.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -571,15 +625,17 @@
 @alexander_albon.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @alexander_albon.overtake.close_range_car_lengths_to_start_overtake *= 1.125
 @alexander_albon.overtake.oppertunist_overtake_track_speed_difference *= 0.875
+entrants.drivers.driver_{alexander_albon}.driver_characteristics.aggression = 0.752   # stock 0.7
 
 # jolyon_palmer: neutral; average error rate
-#   attack +0.0, risk +0.0, defend +0.0, consist -0.2, starts +0.0, ers +0.0
+#   attack +0.0, risk +0.0, defend +0.0, consist -0.2, starts +0.0, ers +0.0, wet +0.0
 @jolyon_palmer.exit_fallibility.throttle_error_practice *= 1.060
 @jolyon_palmer.exit_fallibility.throttle_error_qualifying_race *= 1.060
 @jolyon_palmer.offset_variation.max_offset *= 1.030
+entrants.drivers.driver_{jolyon_palmer}.driver_characteristics.control = 0.694   # stock 0.7
 
 # marcus_ericsson: neutral; steady
-#   attack -0.1, risk +0.0, defend +0.1, consist +0.0, starts +0.0, ers +0.0
+#   attack -0.1, risk +0.0, defend +0.1, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @marcus_ericsson.blocking.max_blocking_distance *= 1.025
 @marcus_ericsson.blocking.max_blocking_distance_at_race_start *= 1.020
 @marcus_ericsson.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -591,7 +647,7 @@
 @marcus_ericsson.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 
 # pascal_wehrlein: neutral
-#   attack +0.1, risk +0.1, defend +0.2, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.1, defend +0.2, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @pascal_wehrlein.blocking.max_blocking_distance *= 1.050
 @pascal_wehrlein.blocking.max_blocking_distance_at_race_start *= 1.040
 @pascal_wehrlein.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -603,9 +659,10 @@
 @pascal_wehrlein.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @pascal_wehrlein.overtake.close_range_car_lengths_to_start_overtake *= 1.025
 @pascal_wehrlein.overtake.oppertunist_overtake_track_speed_difference *= 0.975
+entrants.drivers.driver_{pascal_wehrlein}.driver_characteristics.aggression = 0.716   # stock 0.7
 
 # felipe_massa: legend: solid defender
-#   attack +0.1, risk +0.0, defend +0.4, consist +0.1, starts +0.3, ers +0.0
+#   attack +0.1, risk +0.0, defend +0.4, consist +0.1, starts +0.3, ers +0.0, wet +0.3
 @felipe_massa.blocking.max_blocking_distance *= 1.100
 @felipe_massa.blocking.max_blocking_distance_at_race_start *= 1.080
 @felipe_massa.blocking.start_blocking_maximum_time_to_corner *= 1.080
@@ -626,9 +683,12 @@
 @felipe_massa.race_start.min_bad_start_upper_bound *= 0.925
 @felipe_massa.race_start.min_reaction_time_lower_bound *= 0.925
 @felipe_massa.race_start.min_reaction_time_upper_bound *= 0.925
+entrants.drivers.driver_{felipe_massa}.driver_characteristics.aggression = 0.724   # stock 0.7
+entrants.drivers.driver_{felipe_massa}.driver_characteristics.control = 0.721   # stock 0.7
+entrants.drivers.driver_{felipe_massa}.driver_characteristics.reaction_speed = 0.724   # stock 0.7
 
 # michael_schumacher: legend: ruthless defender and attacker
-#   attack +0.7, risk +0.6, defend +1.0, consist +0.6, starts +0.4, ers +0.2
+#   attack +0.7, risk +0.6, defend +1.0, consist +0.6, starts +0.4, ers +0.2, wet +1.0
 @michael_schumacher.blocking.max_blocking_distance *= 1.250
 @michael_schumacher.blocking.max_blocking_distance_at_race_start *= 1.200
 @michael_schumacher.blocking.start_blocking_maximum_time_to_corner *= 1.200
@@ -653,9 +713,10 @@
 @michael_schumacher.race_start.min_bad_start_upper_bound *= 0.900
 @michael_schumacher.race_start.min_reaction_time_lower_bound *= 0.900
 @michael_schumacher.race_start.min_reaction_time_upper_bound *= 0.900
+entrants.drivers.driver_{michael_schumacher}.driver_characteristics.aggression = 0.946   # stock 0.85
 
 # ayrton_senna: legend: if you no longer go for a gap... the archetypal attacker
-#   attack +1.0, risk +0.8, defend +0.8, consist +0.4, starts +0.6, ers +0.3
+#   attack +1.0, risk +0.8, defend +0.8, consist +0.4, starts +0.6, ers +0.3, wet +1.0
 @ayrton_senna.blocking.max_blocking_distance *= 1.200
 @ayrton_senna.blocking.max_blocking_distance_at_race_start *= 1.160
 @ayrton_senna.blocking.start_blocking_maximum_time_to_corner *= 1.160
@@ -682,7 +743,7 @@
 @ayrton_senna.race_start.min_reaction_time_upper_bound *= 0.850
 
 # alain_prost: legend: The Professor; smooth; calculated moves
-#   attack +0.2, risk -0.3, defend +0.4, consist +0.9, starts +0.4, ers +0.0
+#   attack +0.2, risk -0.3, defend +0.4, consist +0.9, starts +0.4, ers +0.0, wet -0.3
 @alain_prost.blocking.max_blocking_distance *= 1.100
 @alain_prost.blocking.max_blocking_distance_at_race_start *= 1.080
 @alain_prost.blocking.start_blocking_maximum_time_to_corner *= 1.080
@@ -705,9 +766,10 @@
 @alain_prost.race_start.min_bad_start_upper_bound *= 0.900
 @alain_prost.race_start.min_reaction_time_lower_bound *= 0.900
 @alain_prost.race_start.min_reaction_time_upper_bound *= 0.900
+entrants.drivers.driver_{alain_prost}.driver_characteristics.aggression = 0.882   # stock 0.85
 
 # jenson_button: legend: smooth; excellent judgement in mixed conditions; strong lap 1
-#   attack +0.3, risk +0.1, defend +0.2, consist +0.8, starts +0.5, ers +0.0
+#   attack +0.3, risk +0.1, defend +0.2, consist +0.8, starts +0.5, ers +0.0, wet +0.8
 @jenson_button.blocking.max_blocking_distance *= 1.050
 @jenson_button.blocking.max_blocking_distance_at_race_start *= 1.040
 @jenson_button.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -730,9 +792,10 @@
 @jenson_button.race_start.min_bad_start_upper_bound *= 0.875
 @jenson_button.race_start.min_reaction_time_lower_bound *= 0.875
 @jenson_button.race_start.min_reaction_time_upper_bound *= 0.875
+entrants.drivers.driver_{jenson_button}.driver_characteristics.aggression = 0.882   # stock 0.85
 
 # david_coulthard: legend: steady
-#   attack +0.1, risk +0.0, defend +0.3, consist +0.4, starts +0.2, ers +0.0
+#   attack +0.1, risk +0.0, defend +0.3, consist +0.4, starts +0.2, ers +0.0, wet +0.1
 @david_coulthard.blocking.max_blocking_distance *= 1.075
 @david_coulthard.blocking.max_blocking_distance_at_race_start *= 1.060
 @david_coulthard.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -753,9 +816,10 @@
 @david_coulthard.race_start.min_bad_start_upper_bound *= 0.950
 @david_coulthard.race_start.min_reaction_time_lower_bound *= 0.950
 @david_coulthard.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{david_coulthard}.driver_characteristics.aggression = 0.870   # stock 0.85
 
 # nico_rosberg: legend: firm defender (bullying style)
-#   attack +0.3, risk +0.2, defend +0.7, consist +0.6, starts +0.0, ers +0.0
+#   attack +0.3, risk +0.2, defend +0.7, consist +0.6, starts +0.0, ers +0.0, wet +0.0
 @nico_rosberg.blocking.max_blocking_distance *= 1.175
 @nico_rosberg.blocking.max_blocking_distance_at_race_start *= 1.140
 @nico_rosberg.blocking.start_blocking_maximum_time_to_corner *= 1.140
@@ -770,9 +834,10 @@
 @nico_rosberg.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @nico_rosberg.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @nico_rosberg.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{nico_rosberg}.driver_characteristics.aggression = 0.902   # stock 0.85
 
 # oscar_piastri: F2 2021 champion: calm and methodical; stayed out of trouble
-#   attack +0.4, risk +0.1, defend +0.3, consist +0.7, starts +0.2, ers +0.0
+#   attack +0.4, risk +0.1, defend +0.3, consist +0.7, starts +0.2, ers +0.0, wet +0.0
 @oscar_piastri.blocking.max_blocking_distance *= 1.075
 @oscar_piastri.blocking.max_blocking_distance_at_race_start *= 1.060
 @oscar_piastri.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -797,7 +862,7 @@
 @oscar_piastri.race_start.min_reaction_time_upper_bound *= 0.950
 
 # guanyu_zhou: F2 2021: fast but inconsistent; spins at Silverstone and Sochi
-#   attack +0.3, risk +0.3, defend +0.1, consist -0.4, starts +0.0, ers +0.0
+#   attack +0.3, risk +0.3, defend +0.1, consist -0.4, starts +0.0, ers +0.0, wet +0.0
 @guanyu_zhou.blocking.max_blocking_distance *= 1.025
 @guanyu_zhou.blocking.max_blocking_distance_at_race_start *= 1.020
 @guanyu_zhou.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -812,9 +877,11 @@
 @guanyu_zhou.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
 @guanyu_zhou.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @guanyu_zhou.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.aggression = 0.528   # stock 0.5
+entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.control = 0.488   # stock 0.5
 
 # robert_shwartzman: F2 2021: metronomically consistent; strong sprint racer
-#   attack +0.3, risk +0.0, defend +0.3, consist +0.6, starts +0.0, ers +0.0
+#   attack +0.3, risk +0.0, defend +0.3, consist +0.6, starts +0.0, ers +0.0, wet +0.0
 @robert_shwartzman.blocking.max_blocking_distance *= 1.075
 @robert_shwartzman.blocking.max_blocking_distance_at_race_start *= 1.060
 @robert_shwartzman.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -829,7 +896,7 @@
 @robert_shwartzman.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 
 # theo_pourchaire: F2 2021: racecraft beyond his years but often caught in accidents
-#   attack +0.5, risk +0.4, defend +0.2, consist -0.3, starts +0.0, ers +0.0
+#   attack +0.5, risk +0.4, defend +0.2, consist -0.3, starts +0.0, ers +0.0, wet +0.0
 @theo_pourchaire.blocking.max_blocking_distance *= 1.050
 @theo_pourchaire.blocking.max_blocking_distance_at_race_start *= 1.040
 @theo_pourchaire.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -844,9 +911,10 @@
 @theo_pourchaire.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @theo_pourchaire.overtake.close_range_car_lengths_to_start_overtake *= 1.125
 @theo_pourchaire.overtake.oppertunist_overtake_track_speed_difference *= 0.875
+entrants.drivers.driver_{theo_pourchaire}.driver_characteristics.control = 0.991   # stock 1.0
 
 # dan_ticktum: F2 2021: regular podiums but many on-track scrapes
-#   attack +0.5, risk +0.5, defend +0.4, consist -0.4, starts +0.0, ers +0.0
+#   attack +0.5, risk +0.5, defend +0.4, consist -0.4, starts +0.0, ers +0.0, wet +0.0
 @dan_ticktum.blocking.max_blocking_distance *= 1.100
 @dan_ticktum.blocking.max_blocking_distance_at_race_start *= 1.080
 @dan_ticktum.blocking.start_blocking_maximum_time_to_corner *= 1.080
@@ -861,9 +929,10 @@
 @dan_ticktum.overtake.close_range_car_lengths_to_continue_overtake *= 1.100
 @dan_ticktum.overtake.close_range_car_lengths_to_start_overtake *= 1.125
 @dan_ticktum.overtake.oppertunist_overtake_track_speed_difference *= 0.875
+entrants.drivers.driver_{dan_ticktum}.driver_characteristics.control = 0.988   # stock 1.0
 
 # liam_lawson: F2 2021: aggressive and spectacular (Rascasse move on Piastri); overzealous blocks
-#   attack +0.7, risk +0.6, defend +0.6, consist -0.1, starts +0.0, ers +0.1
+#   attack +0.7, risk +0.6, defend +0.6, consist -0.1, starts +0.0, ers +0.1, wet +0.0
 @liam_lawson.blocking.max_blocking_distance *= 1.150
 @liam_lawson.blocking.max_blocking_distance_at_race_start *= 1.120
 @liam_lawson.blocking.start_blocking_maximum_time_to_corner *= 1.120
@@ -882,7 +951,7 @@
 @liam_lawson.overtake.oppertunist_overtake_track_speed_difference *= 0.825
 
 # juri_vips: F2 2021: solid and consistent
-#   attack +0.2, risk +0.1, defend +0.2, consist +0.4, starts +0.0, ers +0.0
+#   attack +0.2, risk +0.1, defend +0.2, consist +0.4, starts +0.0, ers +0.0, wet +0.0
 @juri_vips.blocking.max_blocking_distance *= 1.050
 @juri_vips.blocking.max_blocking_distance_at_race_start *= 1.040
 @juri_vips.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -899,7 +968,7 @@
 @juri_vips.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # richard_verschoor: F2 2021: quick; defends well; consistency missing
-#   attack +0.3, risk +0.2, defend +0.5, consist -0.3, starts +0.0, ers +0.0
+#   attack +0.3, risk +0.2, defend +0.5, consist -0.3, starts +0.0, ers +0.0, wet +0.0
 @richard_verschoor.blocking.max_blocking_distance *= 1.125
 @richard_verschoor.blocking.max_blocking_distance_at_race_start *= 1.100
 @richard_verschoor.blocking.start_blocking_maximum_time_to_corner *= 1.100
@@ -914,9 +983,10 @@
 @richard_verschoor.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @richard_verschoor.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @richard_verschoor.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{richard_verschoor}.driver_characteristics.control = 0.991   # stock 1.0
 
 # ralph_boschung: F2 2021: kept it off the barriers in Monaco but some self-inflicted errors
-#   attack +0.0, risk +0.0, defend +0.2, consist -0.2, starts +0.0, ers +0.0
+#   attack +0.0, risk +0.0, defend +0.2, consist -0.2, starts +0.0, ers +0.0, wet +0.0
 @ralph_boschung.blocking.max_blocking_distance *= 1.050
 @ralph_boschung.blocking.max_blocking_distance_at_race_start *= 1.040
 @ralph_boschung.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -924,9 +994,11 @@
 @ralph_boschung.exit_fallibility.throttle_error_practice *= 1.060
 @ralph_boschung.exit_fallibility.throttle_error_qualifying_race *= 1.060
 @ralph_boschung.offset_variation.max_offset *= 1.030
+entrants.drivers.driver_{ralph_boschung}.driver_characteristics.aggression = 0.508   # stock 0.5
+entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494   # stock 0.5
 
 # jehan_daruvala: F2 2021: strong sprint-race attacks; faded late season
-#   attack +0.4, risk +0.2, defend +0.1, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.4, risk +0.2, defend +0.1, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @jehan_daruvala.blocking.max_blocking_distance *= 1.025
 @jehan_daruvala.blocking.max_blocking_distance_at_race_start *= 1.020
 @jehan_daruvala.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -940,7 +1012,7 @@
 @jehan_daruvala.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 
 # felipe_drugovich: F2 2021: consistent points scorer
-#   attack +0.1, risk +0.0, defend +0.2, consist +0.4, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.0, defend +0.2, consist +0.4, starts +0.0, ers +0.0, wet +0.0
 @felipe_drugovich.blocking.max_blocking_distance *= 1.050
 @felipe_drugovich.blocking.max_blocking_distance_at_race_start *= 1.040
 @felipe_drugovich.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -955,7 +1027,7 @@
 @felipe_drugovich.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # christian_lundgaard: F2 2021: neutral
-#   attack +0.2, risk +0.1, defend +0.2, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.2, risk +0.1, defend +0.2, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @christian_lundgaard.blocking.max_blocking_distance *= 1.050
 @christian_lundgaard.blocking.max_blocking_distance_at_race_start *= 1.040
 @christian_lundgaard.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -969,7 +1041,7 @@
 @christian_lundgaard.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # marcus_armstrong: F2 2021: neutral
-#   attack +0.2, risk +0.1, defend +0.1, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.2, risk +0.1, defend +0.1, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @marcus_armstrong.blocking.max_blocking_distance *= 1.025
 @marcus_armstrong.blocking.max_blocking_distance_at_race_start *= 1.020
 @marcus_armstrong.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -983,7 +1055,7 @@
 @marcus_armstrong.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # roy_nissany: F2 2021: off the pace; incident-prone
-#   attack -0.2, risk +0.1, defend +0.0, consist -0.5, starts -0.2, ers +0.0
+#   attack -0.2, risk +0.1, defend +0.0, consist -0.5, starts -0.2, ers +0.0, wet +0.0
 @roy_nissany.ers_use.push_to_overtake_battery_level *= 1.060
 @roy_nissany.ers_use.push_to_overtake_speed_differential *= 1.040
 @roy_nissany.exit_fallibility.throttle_error_practice *= 1.150
@@ -1002,9 +1074,12 @@
 @roy_nissany.race_start.min_bad_start_upper_bound *= 1.050
 @roy_nissany.race_start.min_reaction_time_lower_bound *= 1.050
 @roy_nissany.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{roy_nissany}.driver_characteristics.aggression = 0.984   # stock 1.0
+entrants.drivers.driver_{roy_nissany}.driver_characteristics.control = 0.985   # stock 1.0
+entrants.drivers.driver_{roy_nissany}.driver_characteristics.reaction_speed = 0.984   # stock 1.0
 
 # marino_sato: F2 2021: neutral-low
-#   attack -0.1, risk +0.0, defend +0.0, consist -0.2, starts +0.0, ers +0.0
+#   attack -0.1, risk +0.0, defend +0.0, consist -0.2, starts +0.0, ers +0.0, wet +0.0
 @marino_sato.ers_use.push_to_overtake_battery_level *= 1.030
 @marino_sato.ers_use.push_to_overtake_speed_differential *= 1.020
 @marino_sato.exit_fallibility.throttle_error_practice *= 1.060
@@ -1013,9 +1088,11 @@
 @marino_sato.overtake.attacker_close_enough_car_lengths *= 0.985
 @marino_sato.overtake.close_range_car_lengths_to_start_overtake *= 0.975
 @marino_sato.overtake.oppertunist_overtake_track_speed_difference *= 1.025
+entrants.drivers.driver_{marino_sato}.driver_characteristics.aggression = 0.992   # stock 1.0
+entrants.drivers.driver_{marino_sato}.driver_characteristics.control = 0.994   # stock 1.0
 
 # guilherme_samaia: F2 2021: neutral-low
-#   attack -0.2, risk +0.0, defend +0.0, consist -0.3, starts +0.0, ers +0.0
+#   attack -0.2, risk +0.0, defend +0.0, consist -0.3, starts +0.0, ers +0.0, wet +0.0
 @guilherme_samaia.ers_use.push_to_overtake_battery_level *= 1.060
 @guilherme_samaia.ers_use.push_to_overtake_speed_differential *= 1.040
 @guilherme_samaia.exit_fallibility.throttle_error_practice *= 1.090
@@ -1024,9 +1101,11 @@
 @guilherme_samaia.overtake.attacker_close_enough_car_lengths *= 0.970
 @guilherme_samaia.overtake.close_range_car_lengths_to_start_overtake *= 0.950
 @guilherme_samaia.overtake.oppertunist_overtake_track_speed_difference *= 1.050
+entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.aggression = 0.984   # stock 1.0
+entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.control = 0.991   # stock 1.0
 
 # david_beckmann: F2 2021: neutral
-#   attack +0.1, risk +0.1, defend +0.1, consist +0.0, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.1, defend +0.1, consist +0.0, starts +0.0, ers +0.0, wet +0.0
 @david_beckmann.blocking.max_blocking_distance *= 1.025
 @david_beckmann.blocking.max_blocking_distance_at_race_start *= 1.020
 @david_beckmann.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1040,7 +1119,7 @@
 @david_beckmann.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # lirim_zendeli: F2 2021: neutral
-#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0, wet +0.0
 @lirim_zendeli.blocking.max_blocking_distance *= 1.025
 @lirim_zendeli.blocking.max_blocking_distance_at_race_start *= 1.020
 @lirim_zendeli.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1057,7 +1136,7 @@
 @lirim_zendeli.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # alessio_deledda: F2 2021: off the pace
-#   attack -0.3, risk +0.0, defend -0.1, consist -0.4, starts +0.0, ers +0.0
+#   attack -0.3, risk +0.0, defend -0.1, consist -0.4, starts +0.0, ers +0.0, wet +0.0
 @alessio_deledda.blocking.max_blocking_distance *= 0.975
 @alessio_deledda.blocking.max_blocking_distance_at_race_start *= 0.980
 @alessio_deledda.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1070,9 +1149,11 @@
 @alessio_deledda.overtake.attacker_close_enough_car_lengths *= 0.955
 @alessio_deledda.overtake.close_range_car_lengths_to_start_overtake *= 0.925
 @alessio_deledda.overtake.oppertunist_overtake_track_speed_difference *= 1.075
+entrants.drivers.driver_{alessio_deledda}.driver_characteristics.aggression = 0.972   # stock 1.0
+entrants.drivers.driver_{alessio_deledda}.driver_characteristics.control = 0.988   # stock 1.0
 
 # bent_viscaal: F2 2021: neutral
-#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0, wet +0.0
 @bent_viscaal.blocking.max_blocking_distance *= 1.025
 @bent_viscaal.blocking.max_blocking_distance_at_race_start *= 1.020
 @bent_viscaal.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1089,7 +1170,7 @@
 @bent_viscaal.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # enzo_fittipaldi: F2 2021: neutral
-#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0
+#   attack +0.1, risk +0.1, defend +0.1, consist -0.1, starts +0.0, ers +0.0, wet +0.0
 @enzo_fittipaldi.blocking.max_blocking_distance *= 1.025
 @enzo_fittipaldi.blocking.max_blocking_distance_at_race_start *= 1.020
 @enzo_fittipaldi.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1106,7 +1187,7 @@
 @enzo_fittipaldi.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # arron_barnes: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.0, risk -0.3, defend -0.2, consist +0.3, starts +0.3, ers -0.1
+#   attack +0.0, risk -0.3, defend -0.2, consist +0.3, starts +0.3, ers -0.1, wet +0.0
 @arron_barnes.blocking.max_blocking_distance *= 0.950
 @arron_barnes.blocking.max_blocking_distance_at_race_start *= 0.960
 @arron_barnes.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1126,9 +1207,12 @@
 @arron_barnes.race_start.min_bad_start_upper_bound *= 0.925
 @arron_barnes.race_start.min_reaction_time_lower_bound *= 0.925
 @arron_barnes.race_start.min_reaction_time_upper_bound *= 0.925
+entrants.drivers.driver_{arron_barnes}.driver_characteristics.aggression = 0.692   # stock 0.7
+entrants.drivers.driver_{arron_barnes}.driver_characteristics.control = 0.300   # stock 0.2
+entrants.drivers.driver_{arron_barnes}.driver_characteristics.reaction_speed = 0.724   # stock 0.7
 
 # martin_giles: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk +0.3, defend +0.1, consist -0.0, starts -0.1, ers -0.3
+#   attack -0.2, risk +0.3, defend +0.1, consist -0.0, starts -0.1, ers -0.3, wet +0.0
 @martin_giles.blocking.max_blocking_distance *= 1.025
 @martin_giles.blocking.max_blocking_distance_at_race_start *= 1.020
 @martin_giles.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1150,9 +1234,11 @@
 @martin_giles.race_start.min_bad_start_upper_bound *= 1.025
 @martin_giles.race_start.min_reaction_time_lower_bound *= 1.025
 @martin_giles.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{martin_giles}.driver_characteristics.aggression = 0.688   # stock 0.7
+entrants.drivers.driver_{martin_giles}.driver_characteristics.reaction_speed = 0.892   # stock 0.9
 
 # alex_murray: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.0, defend +0.3, consist +0.1, starts +0.2, ers -0.0
+#   attack +0.2, risk -0.0, defend +0.3, consist +0.1, starts +0.2, ers -0.0, wet +0.0
 @alex_murray.blocking.max_blocking_distance *= 1.075
 @alex_murray.blocking.max_blocking_distance_at_race_start *= 1.060
 @alex_murray.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -1173,9 +1259,11 @@
 @alex_murray.race_start.min_bad_start_upper_bound *= 0.950
 @alex_murray.race_start.min_reaction_time_lower_bound *= 0.950
 @alex_murray.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{alex_murray}.driver_characteristics.aggression = 0.828   # stock 0.8
+entrants.drivers.driver_{alex_murray}.driver_characteristics.reaction_speed = 0.816   # stock 0.8
 
 # lucas_roth: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.0, risk +0.3, defend -0.1, consist -0.3, starts +0.1, ers +0.3
+#   attack +0.0, risk +0.3, defend -0.1, consist -0.3, starts +0.1, ers +0.3, wet +0.0
 @lucas_roth.blocking.max_blocking_distance *= 0.975
 @lucas_roth.blocking.max_blocking_distance_at_race_start *= 0.980
 @lucas_roth.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1195,9 +1283,11 @@
 @lucas_roth.race_start.min_bad_start_upper_bound *= 0.975
 @lucas_roth.race_start.min_reaction_time_lower_bound *= 0.975
 @lucas_roth.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{lucas_roth}.driver_characteristics.control = 0.891   # stock 0.9
+entrants.drivers.driver_{lucas_roth}.driver_characteristics.reaction_speed = 0.908   # stock 0.9
 
 # igor_correia: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk -0.1, defend +0.1, consist +0.0, starts -0.1, ers -0.2
+#   attack -0.2, risk -0.1, defend +0.1, consist +0.0, starts -0.1, ers -0.2, wet +0.0
 @igor_correia.blocking.max_blocking_distance *= 1.025
 @igor_correia.blocking.max_blocking_distance_at_race_start *= 1.020
 @igor_correia.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1219,9 +1309,11 @@
 @igor_correia.race_start.min_bad_start_upper_bound *= 1.025
 @igor_correia.race_start.min_reaction_time_lower_bound *= 1.025
 @igor_correia.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{igor_correia}.driver_characteristics.aggression = 0.688   # stock 0.7
+entrants.drivers.driver_{igor_correia}.driver_characteristics.reaction_speed = 0.592   # stock 0.6
 
 # sophie_levasseur: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.2, defend -0.1, consist +0.1, starts -0.3, ers +0.3
+#   attack +0.2, risk -0.2, defend -0.1, consist +0.1, starts -0.3, ers +0.3, wet +0.0
 @sophie_levasseur.blocking.max_blocking_distance *= 0.975
 @sophie_levasseur.blocking.max_blocking_distance_at_race_start *= 0.980
 @sophie_levasseur.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1246,9 +1338,11 @@
 @sophie_levasseur.race_start.min_bad_start_upper_bound *= 1.075
 @sophie_levasseur.race_start.min_reaction_time_lower_bound *= 1.075
 @sophie_levasseur.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{sophie_levasseur}.driver_characteristics.aggression = 0.712   # stock 0.7
+entrants.drivers.driver_{sophie_levasseur}.driver_characteristics.reaction_speed = 0.676   # stock 0.7
 
 # jonas_schiffer: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.2, defend -0.2, consist +0.0, starts -0.1, ers -0.1
+#   attack -0.1, risk +0.2, defend -0.2, consist +0.0, starts -0.1, ers -0.1, wet +0.0
 @jonas_schiffer.blocking.max_blocking_distance *= 0.950
 @jonas_schiffer.blocking.max_blocking_distance_at_race_start *= 0.960
 @jonas_schiffer.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1270,9 +1364,11 @@
 @jonas_schiffer.race_start.min_bad_start_upper_bound *= 1.025
 @jonas_schiffer.race_start.min_reaction_time_lower_bound *= 1.025
 @jonas_schiffer.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{jonas_schiffer}.driver_characteristics.aggression = 0.784   # stock 0.8
+entrants.drivers.driver_{jonas_schiffer}.driver_characteristics.reaction_speed = 0.592   # stock 0.6
 
 # alain_forest: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.1, defend +0.0, consist -0.1, starts -0.2, ers -0.3
+#   attack -0.0, risk -0.1, defend +0.0, consist -0.1, starts -0.2, ers -0.3, wet +0.0
 @alain_forest.ers_use.push_to_build_gap_battery_level *= 1.060
 @alain_forest.ers_use.push_to_close_gap_battery_level *= 1.060
 @alain_forest.exit_fallibility.throttle_error_practice *= 1.030
@@ -1288,9 +1384,10 @@
 @alain_forest.race_start.min_bad_start_upper_bound *= 1.050
 @alain_forest.race_start.min_reaction_time_lower_bound *= 1.050
 @alain_forest.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{alain_forest}.driver_characteristics.reaction_speed = 0.984   # stock 1.0
 
 # jay_letourneau: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk -0.2, defend +0.2, consist +0.1, starts +0.0, ers -0.1
+#   attack +0.3, risk -0.2, defend +0.2, consist +0.1, starts +0.0, ers -0.1, wet +0.0
 @jay_letourneau.blocking.max_blocking_distance *= 1.050
 @jay_letourneau.blocking.max_blocking_distance_at_race_start *= 1.040
 @jay_letourneau.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -1307,9 +1404,10 @@
 @jay_letourneau.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @jay_letourneau.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @jay_letourneau.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{jay_letourneau}.driver_characteristics.aggression = 0.632   # stock 0.6
 
 # esto_saari: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.2, defend -0.2, consist -0.2, starts +0.3, ers +0.2
+#   attack +0.1, risk -0.2, defend -0.2, consist -0.2, starts +0.3, ers +0.2, wet +0.0
 @esto_saari.blocking.max_blocking_distance *= 0.950
 @esto_saari.blocking.max_blocking_distance_at_race_start *= 0.960
 @esto_saari.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1334,9 +1432,10 @@
 @esto_saari.race_start.min_bad_start_upper_bound *= 0.925
 @esto_saari.race_start.min_reaction_time_lower_bound *= 0.925
 @esto_saari.race_start.min_reaction_time_upper_bound *= 0.925
+entrants.drivers.driver_{esto_saari}.driver_characteristics.control = 0.864   # stock 0.87
 
 # yasar_atiyeh: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk +0.1, defend -0.1, consist +0.1, starts -0.3, ers -0.0
+#   attack +0.2, risk +0.1, defend -0.1, consist +0.1, starts -0.3, ers -0.0, wet +0.0
 @yasar_atiyeh.blocking.max_blocking_distance *= 0.975
 @yasar_atiyeh.blocking.max_blocking_distance_at_race_start *= 0.980
 @yasar_atiyeh.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1359,9 +1458,11 @@
 @yasar_atiyeh.race_start.min_bad_start_upper_bound *= 1.075
 @yasar_atiyeh.race_start.min_reaction_time_lower_bound *= 1.075
 @yasar_atiyeh.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{yasar_atiyeh}.driver_characteristics.aggression = 0.712   # stock 0.7
+entrants.drivers.driver_{yasar_atiyeh}.driver_characteristics.reaction_speed = 0.776   # stock 0.8
 
 # callisto_calabresi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk +0.1, defend -0.1, consist -0.2, starts +0.0, ers +0.2
+#   attack +0.3, risk +0.1, defend -0.1, consist -0.2, starts +0.0, ers +0.2, wet +0.0
 @callisto_calabresi.blocking.max_blocking_distance *= 0.975
 @callisto_calabresi.blocking.max_blocking_distance_at_race_start *= 0.980
 @callisto_calabresi.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1378,9 +1479,11 @@
 @callisto_calabresi.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @callisto_calabresi.overtake.close_range_car_lengths_to_start_overtake *= 1.075
 @callisto_calabresi.overtake.oppertunist_overtake_track_speed_difference *= 0.925
+entrants.drivers.driver_{callisto_calabresi}.driver_characteristics.aggression = 0.820   # stock 0.8
+entrants.drivers.driver_{callisto_calabresi}.driver_characteristics.control = 0.394   # stock 0.4
 
 # naota_izumi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk -0.2, defend -0.2, consist -0.3, starts +0.2, ers -0.3
+#   attack -0.1, risk -0.2, defend -0.2, consist -0.3, starts +0.2, ers -0.3, wet +0.0
 @naota_izumi.blocking.max_blocking_distance *= 0.950
 @naota_izumi.blocking.max_blocking_distance_at_race_start *= 0.960
 @naota_izumi.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1405,9 +1508,11 @@
 @naota_izumi.race_start.min_bad_start_upper_bound *= 0.950
 @naota_izumi.race_start.min_reaction_time_lower_bound *= 0.950
 @naota_izumi.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{naota_izumi}.driver_characteristics.aggression = 0.300   # stock 0.2
+entrants.drivers.driver_{naota_izumi}.driver_characteristics.reaction_speed = 0.916   # stock 0.9
 
 # howard_clarke: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.2, defend +0.1, consist -0.1, starts -0.1, ers +0.3
+#   attack -0.1, risk +0.2, defend +0.1, consist -0.1, starts -0.1, ers +0.3, wet +0.0
 @howard_clarke.blocking.max_blocking_distance *= 1.025
 @howard_clarke.blocking.max_blocking_distance_at_race_start *= 1.020
 @howard_clarke.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1432,9 +1537,10 @@
 @howard_clarke.race_start.min_bad_start_upper_bound *= 1.025
 @howard_clarke.race_start.min_reaction_time_lower_bound *= 1.025
 @howard_clarke.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{howard_clarke}.driver_characteristics.reaction_speed = 0.692   # stock 0.7
 
 # lars_kaufmann: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk +0.3, defend -0.1, consist -0.2, starts -0.2, ers +0.0
+#   attack +0.3, risk +0.3, defend -0.1, consist -0.2, starts -0.2, ers +0.0, wet +0.0
 @lars_kaufmann.blocking.max_blocking_distance *= 0.975
 @lars_kaufmann.blocking.max_blocking_distance_at_race_start *= 0.980
 @lars_kaufmann.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1457,9 +1563,12 @@
 @lars_kaufmann.race_start.min_bad_start_upper_bound *= 1.050
 @lars_kaufmann.race_start.min_reaction_time_lower_bound *= 1.050
 @lars_kaufmann.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{lars_kaufmann}.driver_characteristics.aggression = 0.720   # stock 0.7
+entrants.drivers.driver_{lars_kaufmann}.driver_characteristics.control = 0.594   # stock 0.6
+entrants.drivers.driver_{lars_kaufmann}.driver_characteristics.reaction_speed = 0.684   # stock 0.7
 
 # marie_laursen: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.3, defend -0.2, consist +0.1, starts +0.2, ers +0.2
+#   attack -0.1, risk +0.3, defend -0.2, consist +0.1, starts +0.2, ers +0.2, wet +0.0
 @marie_laursen.blocking.max_blocking_distance *= 0.950
 @marie_laursen.blocking.max_blocking_distance_at_race_start *= 0.960
 @marie_laursen.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1484,9 +1593,10 @@
 @marie_laursen.race_start.min_bad_start_upper_bound *= 0.950
 @marie_laursen.race_start.min_reaction_time_lower_bound *= 0.950
 @marie_laursen.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{marie_laursen}.driver_characteristics.aggression = 0.984   # stock 1
 
 # flavio_nieves: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk +0.3, defend -0.1, consist -0.3, starts -0.1, ers -0.1
+#   attack +0.1, risk +0.3, defend -0.1, consist -0.3, starts -0.1, ers -0.1, wet +0.0
 @flavio_nieves.blocking.max_blocking_distance *= 0.975
 @flavio_nieves.blocking.max_blocking_distance_at_race_start *= 0.980
 @flavio_nieves.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1511,9 +1621,11 @@
 @flavio_nieves.race_start.min_bad_start_upper_bound *= 1.025
 @flavio_nieves.race_start.min_reaction_time_lower_bound *= 1.025
 @flavio_nieves.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{flavio_nieves}.driver_characteristics.control = 0.691   # stock 0.7
+entrants.drivers.driver_{flavio_nieves}.driver_characteristics.reaction_speed = 0.692   # stock 0.7
 
 # peter_belousov: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.0, risk +0.3, defend +0.1, consist +0.3, starts -0.0, ers -0.0
+#   attack +0.0, risk +0.3, defend +0.1, consist +0.3, starts -0.0, ers -0.0, wet +0.0
 @peter_belousov.blocking.max_blocking_distance *= 1.025
 @peter_belousov.blocking.max_blocking_distance_at_race_start *= 1.020
 @peter_belousov.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1523,9 +1635,10 @@
 @peter_belousov.offset_variation.max_offset *= 0.955
 @peter_belousov.overtake.braking_zone_abort_overtake_time *= 0.895
 @peter_belousov.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
+entrants.drivers.driver_{peter_belousov}.driver_characteristics.control = 0.309   # stock 0.3
 
 # klimek_michalski: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.1, defend -0.1, consist +0.0, starts -0.1, ers +0.2
+#   attack -0.0, risk -0.1, defend -0.1, consist +0.0, starts -0.1, ers +0.2, wet +0.0
 @klimek_michalski.blocking.max_blocking_distance *= 0.975
 @klimek_michalski.blocking.max_blocking_distance_at_race_start *= 0.980
 @klimek_michalski.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1542,9 +1655,10 @@
 @klimek_michalski.race_start.min_bad_start_upper_bound *= 1.025
 @klimek_michalski.race_start.min_reaction_time_lower_bound *= 1.025
 @klimek_michalski.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{klimek_michalski}.driver_characteristics.reaction_speed = 0.842   # stock 0.85
 
 # santiago_moreno: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.0, defend -0.3, consist +0.1, starts +0.2, ers +0.3
+#   attack -0.0, risk -0.0, defend -0.3, consist +0.1, starts +0.2, ers +0.3, wet +0.0
 @santiago_moreno.blocking.max_blocking_distance *= 0.925
 @santiago_moreno.blocking.max_blocking_distance_at_race_start *= 0.940
 @santiago_moreno.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -1562,9 +1676,11 @@
 @santiago_moreno.race_start.min_bad_start_upper_bound *= 0.950
 @santiago_moreno.race_start.min_reaction_time_lower_bound *= 0.950
 @santiago_moreno.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{santiago_moreno}.driver_characteristics.aggression = 0.788   # stock 0.8
+entrants.drivers.driver_{santiago_moreno}.driver_characteristics.reaction_speed = 0.816   # stock 0.8
 
 # benjamin_coppens: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk +0.2, defend +0.2, consist -0.1, starts -0.2, ers -0.0
+#   attack +0.2, risk +0.2, defend +0.2, consist -0.1, starts -0.2, ers -0.0, wet +0.0
 @benjamin_coppens.blocking.max_blocking_distance *= 1.050
 @benjamin_coppens.blocking.max_blocking_distance_at_race_start *= 1.040
 @benjamin_coppens.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -1587,9 +1703,11 @@
 @benjamin_coppens.race_start.min_bad_start_upper_bound *= 1.050
 @benjamin_coppens.race_start.min_reaction_time_lower_bound *= 1.050
 @benjamin_coppens.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{benjamin_coppens}.driver_characteristics.aggression = 0.824   # stock 0.8
+entrants.drivers.driver_{benjamin_coppens}.driver_characteristics.reaction_speed = 0.884   # stock 0.9
 
 # noah_visser: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.0, defend +0.3, consist +0.3, starts -0.2, ers -0.1
+#   attack -0.0, risk -0.0, defend +0.3, consist +0.3, starts -0.2, ers -0.1, wet +0.0
 @noah_visser.blocking.max_blocking_distance *= 1.075
 @noah_visser.blocking.max_blocking_distance_at_race_start *= 1.060
 @noah_visser.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -1607,9 +1725,11 @@
 @noah_visser.race_start.min_bad_start_upper_bound *= 1.050
 @noah_visser.race_start.min_reaction_time_lower_bound *= 1.050
 @noah_visser.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{noah_visser}.driver_characteristics.control = 0.509   # stock 0.5
+entrants.drivers.driver_{noah_visser}.driver_characteristics.reaction_speed = 0.484   # stock 0.5
 
 # gert_waldmuller: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.3, risk +0.3, defend -0.3, consist -0.1, starts -0.1, ers +0.2
+#   attack -0.3, risk +0.3, defend -0.3, consist -0.1, starts -0.1, ers +0.2, wet +0.0
 @gert_waldmuller.blocking.max_blocking_distance *= 0.925
 @gert_waldmuller.blocking.max_blocking_distance_at_race_start *= 0.940
 @gert_waldmuller.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -1634,9 +1754,11 @@
 @gert_waldmuller.race_start.min_bad_start_upper_bound *= 1.025
 @gert_waldmuller.race_start.min_reaction_time_lower_bound *= 1.025
 @gert_waldmuller.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{gert_waldmuller}.driver_characteristics.aggression = 0.964   # stock 1.0
+entrants.drivers.driver_{gert_waldmuller}.driver_characteristics.reaction_speed = 0.492   # stock 0.5
 
 # julian_quesada: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk -0.1, defend -0.2, consist -0.2, starts -0.2, ers -0.1
+#   attack -0.2, risk -0.1, defend -0.2, consist -0.2, starts -0.2, ers -0.1, wet +0.0
 @julian_quesada.blocking.max_blocking_distance *= 0.950
 @julian_quesada.blocking.max_blocking_distance_at_race_start *= 0.960
 @julian_quesada.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1661,9 +1783,12 @@
 @julian_quesada.race_start.min_bad_start_upper_bound *= 1.050
 @julian_quesada.race_start.min_reaction_time_lower_bound *= 1.050
 @julian_quesada.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{julian_quesada}.driver_characteristics.aggression = 0.976   # stock 1.0
+entrants.drivers.driver_{julian_quesada}.driver_characteristics.control = 0.494   # stock 0.5
+entrants.drivers.driver_{julian_quesada}.driver_characteristics.reaction_speed = 0.484   # stock 0.5
 
 # daniel_jones: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.2, defend -0.2, consist +0.0, starts -0.2, ers +0.2
+#   attack -0.1, risk +0.2, defend -0.2, consist +0.0, starts -0.2, ers +0.2, wet +0.0
 @daniel_jones.blocking.max_blocking_distance *= 0.950
 @daniel_jones.blocking.max_blocking_distance_at_race_start *= 0.960
 @daniel_jones.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1685,9 +1810,11 @@
 @daniel_jones.race_start.min_bad_start_upper_bound *= 1.050
 @daniel_jones.race_start.min_reaction_time_lower_bound *= 1.050
 @daniel_jones.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{daniel_jones}.driver_characteristics.aggression = 0.834   # stock 0.85
+entrants.drivers.driver_{daniel_jones}.driver_characteristics.reaction_speed = 0.984   # stock 1.0
 
 # artem_markelov: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.2, defend -0.1, consist +0.0, starts +0.0, ers +0.3
+#   attack +0.2, risk -0.2, defend -0.1, consist +0.0, starts +0.0, ers +0.3, wet +0.0
 @artem_markelov.blocking.max_blocking_distance *= 0.975
 @artem_markelov.blocking.max_blocking_distance_at_race_start *= 0.980
 @artem_markelov.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1701,9 +1828,10 @@
 @artem_markelov.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @artem_markelov.overtake.close_range_car_lengths_to_start_overtake *= 1.050
 @artem_markelov.overtake.oppertunist_overtake_track_speed_difference *= 0.950
+entrants.drivers.driver_{artem_markelov}.driver_characteristics.aggression = 0.692   # stock 0.68
 
 # tadasuke_makino: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk -0.1, defend +0.1, consist -0.2, starts +0.2, ers +0.2
+#   attack -0.1, risk -0.1, defend +0.1, consist -0.2, starts +0.2, ers +0.2, wet +0.0
 @tadasuke_makino.blocking.max_blocking_distance *= 1.025
 @tadasuke_makino.blocking.max_blocking_distance_at_race_start *= 1.020
 @tadasuke_makino.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1728,9 +1856,11 @@
 @tadasuke_makino.race_start.min_bad_start_upper_bound *= 0.950
 @tadasuke_makino.race_start.min_reaction_time_lower_bound *= 0.950
 @tadasuke_makino.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{tadasuke_makino}.driver_characteristics.control = 0.544   # stock 0.55
+entrants.drivers.driver_{tadasuke_makino}.driver_characteristics.reaction_speed = 0.566   # stock 0.55
 
 # sean_gelael: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.1, defend -0.3, consist +0.1, starts -0.2, ers +0.1
+#   attack +0.1, risk -0.1, defend -0.3, consist +0.1, starts -0.2, ers +0.1, wet +0.0
 @sean_gelael.blocking.max_blocking_distance *= 0.925
 @sean_gelael.blocking.max_blocking_distance_at_race_start *= 0.940
 @sean_gelael.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -1755,9 +1885,10 @@
 @sean_gelael.race_start.min_bad_start_upper_bound *= 1.050
 @sean_gelael.race_start.min_reaction_time_lower_bound *= 1.050
 @sean_gelael.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{sean_gelael}.driver_characteristics.reaction_speed = 0.384   # stock 0.4
 
 # nyck_de-vries: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.0, risk +0.2, defend +0.2, consist -0.1, starts -0.3, ers -0.1
+#   attack +0.0, risk +0.2, defend +0.2, consist -0.1, starts -0.3, ers -0.1, wet +0.0
 @nyck_de-vries.blocking.max_blocking_distance *= 1.050
 @nyck_de-vries.blocking.max_blocking_distance_at_race_start *= 1.040
 @nyck_de-vries.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -1777,9 +1908,11 @@
 @nyck_de-vries.race_start.min_bad_start_upper_bound *= 1.075
 @nyck_de-vries.race_start.min_reaction_time_lower_bound *= 1.075
 @nyck_de-vries.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{nyck_de-vries}.driver_characteristics.aggression = 0.718   # stock 0.71
+entrants.drivers.driver_{nyck_de-vries}.driver_characteristics.reaction_speed = 0.676   # stock 0.7
 
 # jack_aitken: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.1, defend -0.1, consist +0.0, starts -0.2, ers -0.1
+#   attack +0.1, risk -0.1, defend -0.1, consist +0.0, starts -0.2, ers -0.1, wet +0.0
 @jack_aitken.blocking.max_blocking_distance *= 0.975
 @jack_aitken.blocking.max_blocking_distance_at_race_start *= 0.980
 @jack_aitken.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1801,9 +1934,10 @@
 @jack_aitken.race_start.min_bad_start_upper_bound *= 1.050
 @jack_aitken.race_start.min_reaction_time_lower_bound *= 1.050
 @jack_aitken.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{jack_aitken}.driver_characteristics.reaction_speed = 0.584   # stock 0.6
 
 # maximilian_gunther: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.2, defend +0.1, consist +0.0, starts +0.1, ers +0.1
+#   attack -0.0, risk -0.2, defend +0.1, consist +0.0, starts +0.1, ers +0.1, wet +0.0
 @maximilian_gunther.blocking.max_blocking_distance *= 1.025
 @maximilian_gunther.blocking.max_blocking_distance_at_race_start *= 1.020
 @maximilian_gunther.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1820,9 +1954,10 @@
 @maximilian_gunther.race_start.min_bad_start_upper_bound *= 0.975
 @maximilian_gunther.race_start.min_reaction_time_lower_bound *= 0.975
 @maximilian_gunther.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{maximilian_gunther}.driver_characteristics.reaction_speed = 0.608   # stock 0.6
 
 # nirei_fukuzumi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.3, defend -0.3, consist +0.1, starts -0.0, ers -0.0
+#   attack -0.1, risk +0.3, defend -0.3, consist +0.1, starts -0.0, ers -0.0, wet +0.0
 @nirei_fukuzumi.blocking.max_blocking_distance *= 0.925
 @nirei_fukuzumi.blocking.max_blocking_distance_at_race_start *= 0.940
 @nirei_fukuzumi.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -1837,9 +1972,10 @@
 @nirei_fukuzumi.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
 @nirei_fukuzumi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
 @nirei_fukuzumi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
+entrants.drivers.driver_{nirei_fukuzumi}.driver_characteristics.aggression = 0.530   # stock 0.55
 
 # luca_ghiotto: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.0, risk -0.1, defend +0.1, consist +0.3, starts -0.1, ers +0.3
+#   attack -0.0, risk -0.1, defend +0.1, consist +0.3, starts -0.1, ers +0.3, wet +0.0
 @luca_ghiotto.blocking.max_blocking_distance *= 1.025
 @luca_ghiotto.blocking.max_blocking_distance_at_race_start *= 1.020
 @luca_ghiotto.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1859,9 +1995,11 @@
 @luca_ghiotto.race_start.min_bad_start_upper_bound *= 1.025
 @luca_ghiotto.race_start.min_reaction_time_lower_bound *= 1.025
 @luca_ghiotto.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{luca_ghiotto}.driver_characteristics.control = 0.719   # stock 0.71
+entrants.drivers.driver_{luca_ghiotto}.driver_characteristics.reaction_speed = 0.692   # stock 0.7
 
 # sergio_sette-camara: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk -0.2, defend +0.3, consist +0.2, starts -0.2, ers +0.1
+#   attack -0.1, risk -0.2, defend +0.3, consist +0.2, starts -0.2, ers +0.1, wet +0.0
 @sergio_sette-camara.blocking.max_blocking_distance *= 1.075
 @sergio_sette-camara.blocking.max_blocking_distance_at_race_start *= 1.060
 @sergio_sette-camara.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -1886,9 +2024,11 @@
 @sergio_sette-camara.race_start.min_bad_start_upper_bound *= 1.050
 @sergio_sette-camara.race_start.min_reaction_time_lower_bound *= 1.050
 @sergio_sette-camara.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{sergio_sette-camara}.driver_characteristics.control = 0.736   # stock 0.73
+entrants.drivers.driver_{sergio_sette-camara}.driver_characteristics.reaction_speed = 0.684   # stock 0.7
 
 # louis_deletraz: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk +0.0, defend -0.1, consist -0.2, starts +0.0, ers +0.3
+#   attack +0.2, risk +0.0, defend -0.1, consist -0.2, starts +0.0, ers +0.3, wet +0.0
 @louis_deletraz.blocking.max_blocking_distance *= 0.975
 @louis_deletraz.blocking.max_blocking_distance_at_race_start *= 0.980
 @louis_deletraz.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1903,9 +2043,11 @@
 @louis_deletraz.overtake.attacker_close_enough_car_lengths *= 1.030
 @louis_deletraz.overtake.close_range_car_lengths_to_start_overtake *= 1.050
 @louis_deletraz.overtake.oppertunist_overtake_track_speed_difference *= 0.950
+entrants.drivers.driver_{louis_deletraz}.driver_characteristics.aggression = 0.612   # stock 0.6
+entrants.drivers.driver_{louis_deletraz}.driver_characteristics.control = 0.594   # stock 0.6
 
 # antonio_fuoco: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk +0.0, defend -0.1, consist +0.2, starts +0.0, ers -0.0
+#   attack +0.1, risk +0.0, defend -0.1, consist +0.2, starts +0.0, ers -0.0, wet +0.0
 @antonio_fuoco.blocking.max_blocking_distance *= 0.975
 @antonio_fuoco.blocking.max_blocking_distance_at_race_start *= 0.980
 @antonio_fuoco.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -1918,9 +2060,10 @@
 @antonio_fuoco.overtake.attacker_close_enough_car_lengths *= 1.015
 @antonio_fuoco.overtake.close_range_car_lengths_to_start_overtake *= 1.025
 @antonio_fuoco.overtake.oppertunist_overtake_track_speed_difference *= 0.975
+entrants.drivers.driver_{antonio_fuoco}.driver_characteristics.control = 0.656   # stock 0.65
 
 # dorian_boccolacci: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.0, defend -0.3, consist -0.2, starts -0.2, ers +0.2
+#   attack +0.1, risk -0.0, defend -0.3, consist -0.2, starts -0.2, ers +0.2, wet +0.0
 @dorian_boccolacci.blocking.max_blocking_distance *= 0.925
 @dorian_boccolacci.blocking.max_blocking_distance_at_race_start *= 0.940
 @dorian_boccolacci.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -1943,9 +2086,11 @@
 @dorian_boccolacci.race_start.min_bad_start_upper_bound *= 1.050
 @dorian_boccolacci.race_start.min_reaction_time_lower_bound *= 1.050
 @dorian_boccolacci.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{dorian_boccolacci}.driver_characteristics.control = 0.424   # stock 0.43
+entrants.drivers.driver_{dorian_boccolacci}.driver_characteristics.reaction_speed = 0.434   # stock 0.45
 
 # niko_kari: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk -0.3, defend +0.1, consist -0.2, starts -0.2, ers -0.1
+#   attack -0.2, risk -0.3, defend +0.1, consist -0.2, starts -0.2, ers -0.1, wet +0.0
 @niko_kari.blocking.max_blocking_distance *= 1.025
 @niko_kari.blocking.max_blocking_distance_at_race_start *= 1.020
 @niko_kari.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -1972,7 +2117,7 @@
 @niko_kari.race_start.min_reaction_time_upper_bound *= 1.050
 
 # roberto_merhi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.2, defend -0.2, consist +0.3, starts +0.2, ers -0.0
+#   attack -0.1, risk +0.2, defend -0.2, consist +0.3, starts +0.2, ers -0.0, wet +0.0
 @roberto_merhi.blocking.max_blocking_distance *= 0.950
 @roberto_merhi.blocking.max_blocking_distance_at_race_start *= 0.960
 @roberto_merhi.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -1995,9 +2140,12 @@
 @roberto_merhi.race_start.min_bad_start_upper_bound *= 0.950
 @roberto_merhi.race_start.min_reaction_time_lower_bound *= 0.950
 @roberto_merhi.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{roberto_merhi}.driver_characteristics.aggression = 0.514   # stock 0.53
+entrants.drivers.driver_{roberto_merhi}.driver_characteristics.control = 0.659   # stock 0.65
+entrants.drivers.driver_{roberto_merhi}.driver_characteristics.reaction_speed = 0.616   # stock 0.6
 
 # arjun_maini: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk -0.3, defend -0.3, consist -0.3, starts -0.1, ers -0.1
+#   attack -0.1, risk -0.3, defend -0.3, consist -0.3, starts -0.1, ers -0.1, wet +0.0
 @arjun_maini.blocking.max_blocking_distance *= 0.925
 @arjun_maini.blocking.max_blocking_distance_at_race_start *= 0.940
 @arjun_maini.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -2022,9 +2170,12 @@
 @arjun_maini.race_start.min_bad_start_upper_bound *= 1.025
 @arjun_maini.race_start.min_reaction_time_lower_bound *= 1.025
 @arjun_maini.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{arjun_maini}.driver_characteristics.aggression = 0.480   # stock 0.5
+entrants.drivers.driver_{arjun_maini}.driver_characteristics.control = 0.491   # stock 0.5
+entrants.drivers.driver_{arjun_maini}.driver_characteristics.reaction_speed = 0.492   # stock 0.5
 
 # alessio_lorandi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.0, defend +0.2, consist -0.1, starts -0.2, ers -0.1
+#   attack -0.1, risk +0.0, defend +0.2, consist -0.1, starts -0.2, ers -0.1, wet +0.0
 @alessio_lorandi.blocking.max_blocking_distance *= 1.050
 @alessio_lorandi.blocking.max_blocking_distance_at_race_start *= 1.040
 @alessio_lorandi.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -2047,9 +2198,10 @@
 @alessio_lorandi.race_start.min_bad_start_upper_bound *= 1.050
 @alessio_lorandi.race_start.min_reaction_time_lower_bound *= 1.050
 @alessio_lorandi.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{alessio_lorandi}.driver_characteristics.reaction_speed = 0.484   # stock 0.5
 
 # ruben_meijer: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.3, defend -0.3, consist -0.0, starts -0.1, ers +0.1
+#   attack +0.2, risk -0.3, defend -0.3, consist -0.0, starts -0.1, ers +0.1, wet +0.0
 @ruben_meijer.blocking.max_blocking_distance *= 0.925
 @ruben_meijer.blocking.max_blocking_distance_at_race_start *= 0.940
 @ruben_meijer.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -2071,9 +2223,10 @@
 @ruben_meijer.race_start.min_bad_start_upper_bound *= 1.025
 @ruben_meijer.race_start.min_reaction_time_lower_bound *= 1.025
 @ruben_meijer.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{ruben_meijer}.driver_characteristics.reaction_speed = 0.538   # stock 0.546
 
 # rashid_nair: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.0, risk -0.3, defend -0.1, consist +0.0, starts +0.0, ers -0.3
+#   attack +0.0, risk -0.3, defend -0.1, consist +0.0, starts +0.0, ers -0.3, wet +0.0
 @rashid_nair.blocking.max_blocking_distance *= 0.975
 @rashid_nair.blocking.max_blocking_distance_at_race_start *= 0.980
 @rashid_nair.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -2084,7 +2237,7 @@
 @rashid_nair.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 
 # jack_tremblay: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.1, defend -0.3, consist +0.1, starts -0.1, ers +0.3
+#   attack +0.1, risk -0.1, defend -0.3, consist +0.1, starts -0.1, ers +0.3, wet +0.0
 @jack_tremblay.blocking.max_blocking_distance *= 0.925
 @jack_tremblay.blocking.max_blocking_distance_at_race_start *= 0.940
 @jack_tremblay.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -2109,9 +2262,10 @@
 @jack_tremblay.race_start.min_bad_start_upper_bound *= 1.025
 @jack_tremblay.race_start.min_reaction_time_lower_bound *= 1.025
 @jack_tremblay.race_start.min_reaction_time_upper_bound *= 1.025
+entrants.drivers.driver_{jack_tremblay}.driver_characteristics.reaction_speed = 0.812   # stock 0.8200001
 
 # devon_butler: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk -0.3, defend +0.2, consist -0.0, starts +0.2, ers +0.0
+#   attack +0.3, risk -0.3, defend +0.2, consist -0.0, starts +0.2, ers +0.0, wet +0.0
 @devon_butler.blocking.max_blocking_distance *= 1.050
 @devon_butler.blocking.max_blocking_distance_at_race_start *= 1.040
 @devon_butler.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -2131,9 +2285,10 @@
 @devon_butler.race_start.min_bad_start_upper_bound *= 0.950
 @devon_butler.race_start.min_reaction_time_lower_bound *= 0.950
 @devon_butler.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{devon_butler}.driver_characteristics.reaction_speed = 0.866   # stock 0.85
 
 # lukas_weber: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk +0.1, defend -0.1, consist +0.0, starts -0.0, ers +0.2
+#   attack -0.2, risk +0.1, defend -0.1, consist +0.0, starts -0.0, ers +0.2, wet +0.0
 @lukas_weber.blocking.max_blocking_distance *= 0.975
 @lukas_weber.blocking.max_blocking_distance_at_race_start *= 0.980
 @lukas_weber.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -2147,9 +2302,10 @@
 @lukas_weber.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @lukas_weber.overtake.close_range_car_lengths_to_start_overtake *= 0.950
 @lukas_weber.overtake.oppertunist_overtake_track_speed_difference *= 1.050
+entrants.drivers.driver_{lukas_weber}.driver_characteristics.aggression = 0.980   # stock 1
 
 # nobuharu_matsushita: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk -0.1, defend -0.0, consist +0.2, starts -0.3, ers -0.3
+#   attack -0.2, risk -0.1, defend -0.0, consist +0.2, starts -0.3, ers -0.3, wet +0.0
 @nobuharu_matsushita.ers_use.push_to_build_gap_battery_level *= 1.060
 @nobuharu_matsushita.ers_use.push_to_close_gap_battery_level *= 1.060
 @nobuharu_matsushita.ers_use.push_to_overtake_battery_level *= 1.060
@@ -2170,9 +2326,12 @@
 @nobuharu_matsushita.race_start.min_bad_start_upper_bound *= 1.075
 @nobuharu_matsushita.race_start.min_reaction_time_lower_bound *= 1.075
 @nobuharu_matsushita.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{nobuharu_matsushita}.driver_characteristics.aggression = 0.484   # stock 0.5
+entrants.drivers.driver_{nobuharu_matsushita}.driver_characteristics.control = 0.506   # stock 0.5
+entrants.drivers.driver_{nobuharu_matsushita}.driver_characteristics.reaction_speed = 0.476   # stock 0.5
 
 # callum_ilott: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.2, defend +0.2, consist +0.1, starts +0.1, ers -0.2
+#   attack +0.2, risk -0.2, defend +0.2, consist +0.1, starts +0.1, ers -0.2, wet +0.0
 @callum_ilott.blocking.max_blocking_distance *= 1.050
 @callum_ilott.blocking.max_blocking_distance_at_race_start *= 1.040
 @callum_ilott.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -2197,9 +2356,11 @@
 @callum_ilott.race_start.min_bad_start_upper_bound *= 0.975
 @callum_ilott.race_start.min_reaction_time_lower_bound *= 0.975
 @callum_ilott.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{callum_ilott}.driver_characteristics.aggression = 0.524   # stock 0.5
+entrants.drivers.driver_{callum_ilott}.driver_characteristics.reaction_speed = 0.508   # stock 0.5
 
 # juan-manuel_correa: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk +0.2, defend +0.3, consist -0.3, starts +0.0, ers -0.1
+#   attack -0.2, risk +0.2, defend +0.3, consist -0.3, starts +0.0, ers -0.1, wet +0.0
 @juan-manuel_correa.blocking.max_blocking_distance *= 1.075
 @juan-manuel_correa.blocking.max_blocking_distance_at_race_start *= 1.060
 @juan-manuel_correa.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -2216,9 +2377,10 @@
 @juan-manuel_correa.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @juan-manuel_correa.overtake.close_range_car_lengths_to_start_overtake *= 0.950
 @juan-manuel_correa.overtake.oppertunist_overtake_track_speed_difference *= 1.050
+entrants.drivers.driver_{juan-manuel_correa}.driver_characteristics.control = 0.491   # stock 0.5
 
 # jordan_king: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk -0.2, defend +0.1, consist +0.2, starts +0.0, ers -0.2
+#   attack +0.2, risk -0.2, defend +0.1, consist +0.2, starts +0.0, ers -0.2, wet +0.0
 @jordan_king.blocking.max_blocking_distance *= 1.025
 @jordan_king.blocking.max_blocking_distance_at_race_start *= 1.020
 @jordan_king.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -2235,9 +2397,11 @@
 @jordan_king.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @jordan_king.overtake.close_range_car_lengths_to_start_overtake *= 1.050
 @jordan_king.overtake.oppertunist_overtake_track_speed_difference *= 0.950
+entrants.drivers.driver_{jordan_king}.driver_characteristics.aggression = 0.520   # stock 0.5
+entrants.drivers.driver_{jordan_king}.driver_characteristics.control = 0.506   # stock 0.5
 
 # mahaveer_raghunathan: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk +0.3, defend -0.0, consist +0.1, starts +0.2, ers -0.0
+#   attack +0.3, risk +0.3, defend -0.0, consist +0.1, starts +0.2, ers -0.0, wet +0.0
 @mahaveer_raghunathan.ers_use.push_to_overtake_battery_level *= 0.910
 @mahaveer_raghunathan.ers_use.push_to_overtake_speed_differential *= 0.940
 @mahaveer_raghunathan.exit_fallibility.throttle_error_practice *= 0.970
@@ -2256,9 +2420,11 @@
 @mahaveer_raghunathan.race_start.min_bad_start_upper_bound *= 0.950
 @mahaveer_raghunathan.race_start.min_reaction_time_lower_bound *= 0.950
 @mahaveer_raghunathan.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{mahaveer_raghunathan}.driver_characteristics.aggression = 0.524   # stock 0.5
+entrants.drivers.driver_{mahaveer_raghunathan}.driver_characteristics.reaction_speed = 0.516   # stock 0.5
 
 # tatiana_calderon: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.1, risk -0.3, defend -0.3, consist +0.1, starts +0.1, ers -0.1
+#   attack +0.1, risk -0.3, defend -0.3, consist +0.1, starts +0.1, ers -0.1, wet +0.0
 @tatiana_calderon.blocking.max_blocking_distance *= 0.925
 @tatiana_calderon.blocking.max_blocking_distance_at_race_start *= 0.940
 @tatiana_calderon.blocking.start_blocking_maximum_time_to_corner *= 0.940
@@ -2283,9 +2449,10 @@
 @tatiana_calderon.race_start.min_bad_start_upper_bound *= 0.975
 @tatiana_calderon.race_start.min_reaction_time_lower_bound *= 0.975
 @tatiana_calderon.race_start.min_reaction_time_upper_bound *= 0.975
+entrants.drivers.driver_{tatiana_calderon}.driver_characteristics.reaction_speed = 0.508   # stock 0.5
 
 # anthoine_hubert: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.2, risk +0.1, defend +0.1, consist +0.1, starts -0.2, ers +0.3
+#   attack +0.2, risk +0.1, defend +0.1, consist +0.1, starts -0.2, ers +0.3, wet +0.0
 @anthoine_hubert.blocking.max_blocking_distance *= 1.025
 @anthoine_hubert.blocking.max_blocking_distance_at_race_start *= 1.020
 @anthoine_hubert.blocking.start_blocking_maximum_time_to_corner *= 1.020
@@ -2310,9 +2477,11 @@
 @anthoine_hubert.race_start.min_bad_start_upper_bound *= 1.050
 @anthoine_hubert.race_start.min_reaction_time_lower_bound *= 1.050
 @anthoine_hubert.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{anthoine_hubert}.driver_characteristics.aggression = 0.520   # stock 0.5
+entrants.drivers.driver_{anthoine_hubert}.driver_characteristics.reaction_speed = 0.484   # stock 0.5
 
 # giuliano_alesi: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk +0.1, defend +0.2, consist +0.1, starts +0.2, ers +0.3
+#   attack -0.1, risk +0.1, defend +0.2, consist +0.1, starts +0.2, ers +0.3, wet +0.0
 @giuliano_alesi.blocking.max_blocking_distance *= 1.050
 @giuliano_alesi.blocking.max_blocking_distance_at_race_start *= 1.040
 @giuliano_alesi.blocking.start_blocking_maximum_time_to_corner *= 1.040
@@ -2337,9 +2506,10 @@
 @giuliano_alesi.race_start.min_bad_start_upper_bound *= 0.950
 @giuliano_alesi.race_start.min_reaction_time_lower_bound *= 0.950
 @giuliano_alesi.race_start.min_reaction_time_upper_bound *= 0.950
+entrants.drivers.driver_{giuliano_alesi}.driver_characteristics.reaction_speed = 0.516   # stock 0.5
 
 # pedro_piquet: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.2, risk +0.1, defend -0.1, consist +0.2, starts -0.2, ers +0.2
+#   attack -0.2, risk +0.1, defend -0.1, consist +0.2, starts -0.2, ers +0.2, wet +0.0
 @pedro_piquet.blocking.max_blocking_distance *= 0.975
 @pedro_piquet.blocking.max_blocking_distance_at_race_start *= 0.980
 @pedro_piquet.blocking.start_blocking_maximum_time_to_corner *= 0.980
@@ -2364,9 +2534,11 @@
 @pedro_piquet.race_start.min_bad_start_upper_bound *= 1.050
 @pedro_piquet.race_start.min_reaction_time_lower_bound *= 1.050
 @pedro_piquet.race_start.min_reaction_time_upper_bound *= 1.050
+entrants.drivers.driver_{pedro_piquet}.driver_characteristics.aggression = 0.980   # stock 1.0
+entrants.drivers.driver_{pedro_piquet}.driver_characteristics.reaction_speed = 0.984   # stock 1.0
 
 # aiden_jackson: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack +0.3, risk -0.1, defend -0.0, consist -0.2, starts -0.3, ers -0.1
+#   attack +0.3, risk -0.1, defend -0.0, consist -0.2, starts -0.3, ers -0.1, wet +0.0
 @aiden_jackson.ers_use.push_to_build_gap_battery_level *= 1.020
 @aiden_jackson.ers_use.push_to_close_gap_battery_level *= 1.020
 @aiden_jackson.ers_use.push_to_overtake_battery_level *= 0.910
@@ -2387,9 +2559,11 @@
 @aiden_jackson.race_start.min_bad_start_upper_bound *= 1.075
 @aiden_jackson.race_start.min_reaction_time_lower_bound *= 1.075
 @aiden_jackson.race_start.min_reaction_time_upper_bound *= 1.075
+entrants.drivers.driver_{aiden_jackson}.driver_characteristics.control = 0.994   # stock 1
+entrants.drivers.driver_{aiden_jackson}.driver_characteristics.reaction_speed = 0.976   # stock 1
 
 # casper_akkerman: no 2021 source: small fixed traits drawn from the name so the field is not identical
-#   attack -0.1, risk -0.3, defend -0.2, consist -0.2, starts -0.0, ers -0.1
+#   attack -0.1, risk -0.3, defend -0.2, consist -0.2, starts -0.0, ers -0.1, wet +0.0
 @casper_akkerman.blocking.max_blocking_distance *= 0.950
 @casper_akkerman.blocking.max_blocking_distance_at_race_start *= 0.960
 @casper_akkerman.blocking.start_blocking_maximum_time_to_corner *= 0.960
@@ -2406,3 +2580,5 @@
 @casper_akkerman.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @casper_akkerman.overtake.close_range_car_lengths_to_start_overtake *= 0.975
 @casper_akkerman.overtake.oppertunist_overtake_track_speed_difference *= 1.025
+entrants.drivers.driver_{casper_akkerman}.driver_characteristics.aggression = 0.984   # stock 1
+entrants.drivers.driver_{casper_akkerman}.driver_characteristics.control = 0.994   # stock 1
