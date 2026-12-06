@@ -4,7 +4,10 @@ import json,glob,os,sys
 here=os.path.dirname(os.path.abspath(__file__)); logs=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(here),'logs')
 M=[('contacts_AI_AI','AI-AI contacts (damage)'),('contacts_AI_player','AI-you contacts (damage)'),('collision_penalties_AI_AI','AI-AI collision penalties'),
    ('collision_penalties','All collision penalties'),('overtakes_after_lap1','Overtakes after lap 1'),('overtakes_AI_AI','AI-AI overtakes'),
-   ('battles_1lap','Battles lasting a lap'),('side_by_side_seconds','Side-by-side seconds'),('solo_damage','Solo damage (walls, kerbs)'),('retirements','Retirements')]
+   ('battles_1lap','Battles lasting a lap'),('side_by_side_seconds','Side-by-side seconds'),('solo_damage','Solo damage (walls, kerbs)'),('retirements','Retirements'),
+   # logger v3: AI-only versions (anything involving the player car left out) and flashback count
+   ('overtakes_after_lap1_AI_AI','AI-AI overtakes after lap 1'),('battles_1lap_AI_AI','AI-AI battles lasting a lap'),
+   ('side_by_side_seconds_AI_AI','AI-AI side-by-side seconds'),('solo_damage_AI','AI solo damage'),('flashbacks','Flashbacks (player)')]
 runs={}
 for f in glob.glob(os.path.join(logs,'*_summary.json')):
     s=json.load(open(f)); lab=s.get('label','?')

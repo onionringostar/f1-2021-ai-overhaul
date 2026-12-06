@@ -11,7 +11,7 @@ Everything lands in  <project>\\collected\\ . Safe to stop (Ctrl+C or close the 
   python tools/collect_data.py --dry-run  print what it would do, change nothing
   python tools/collect_data.py --status   show progress only
 """
-import os, sys, json, glob, time, shutil, hashlib, subprocess, datetime
+import os, sys, json, glob, time, shutil, hashlib, signal, subprocess, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -139,7 +139,10 @@ def apply_setup(dbp, zones, state):
         run([PY, 'tools/gamedb/gamedb.py', 'restore', GAME])
     else:
         if dbp in ('aware_pers', 'full'):
-            run([PY, 'tools/gamedb/personalities.py', P('personality_traits.csv'), P('personalities_v1.txt'), GAME])
+            # relative paths (cwd is the project folder) keep the generated file's header identical to the committed one
+            rc, _ = run([PY, 'tools/gamedb/personalities.py', 'mod/gamedb/personality_traits.csv', 'mod/gamedb/personalities_v1.txt', GAME])
+            if rc != 0:
+                return False
         rc, _ = run([PY, 'tools/gamedb/gamedb.py', 'install', GAME] + DB_PRESETS[dbp])
         if rc != 0:
             return False
@@ -190,7 +193,7 @@ def save_state(st):
     if DRY:
         return
     os.makedirs(OUT, exist_ok=True)
-    json.dump(st, open(state_path(), 'w', indent=1), indent=1)
+    json.dump(st, open(state_path(), 'w', encoding='utf-8'), indent=1)
 
 
 def note(text):
@@ -226,14 +229,15 @@ def run_logger(label):
         return before, set(), 0
     t0 = time.time()
     p = subprocess.Popen([PY, os.path.join(HERE, 'race_logger.py'), label], cwd=ROOT)
+    # Ctrl+C in this window reaches both processes. The logger saves and exits on it; this process ignores it
+    # meanwhile, so it always waits for the logger and then files the race (on Windows a KeyboardInterrupt
+    # here can land after the wait has returned and would skip the filing).
+    old = signal.signal(signal.SIGINT, signal.SIG_IGN)
     try:
-        p.wait()
-    except KeyboardInterrupt:
-        say('\nStopping the logger and saving...')
-        try:
-            p.wait(timeout=30)
-        except Exception:
-            p.kill()
+        while p.poll() is None:
+            time.sleep(0.5)
+    finally:
+        signal.signal(signal.SIGINT, old)
     new = set(glob.glob(os.path.join(LOGS, '*'))) - before
     return before, new, time.time() - t0
 
@@ -327,6 +331,8 @@ def do_step(step, state):
 
 def finish(state):
     say('\nAll steps are done. Building the comparison...')
+    if DRY:
+        return
     if os.path.isdir(os.path.join(OUT, 'logs')):
         run([PY, os.path.join(HERE, 'compare_runs.py'), os.path.join(OUT, 'logs')], check=False)
         if os.path.exists(os.path.join(OUT, 'logs', 'comparison.md')):

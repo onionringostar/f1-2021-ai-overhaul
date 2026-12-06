@@ -38,8 +38,12 @@ class Logger:
         return best
     def handle(s,data):
         if len(data)<24: return
-        fmt,maj,minr,ver,pid,uid,st,frame,pc,pc2=HDR.unpack_from(data,0); s.t=st; s.tmax=max(getattr(s,'tmax',0),st); o=24
+        fmt,maj,minr,ver,pid,uid,st,frame,pc,pc2=HDR.unpack_from(data,0); o=24
         if fmt!=2021: return
+        if st<1.0 and s.t>5: return  # post-race/podium packets restart session time at 0: not a flashback, ignore
+        if st<s.t-1.0 and s.t>5: s.rewind(st)
+        s.t=st; s.tmax=max(getattr(s,'tmax',0),st)
+        if st-getattr(s,'sbs_snap_t',-9)>=1.0: s.sbs_snap_t=st; s.sbs_hist=[h for h in getattr(s,'sbs_hist',[]) if h[0]<=st]+[(st,dict(s.sbs))]
         if pid==1 and len(data)>=24+11:
             s.track=TRACKS.get(struct.unpack_from('<b',data,24+7)[0],'unknown'); LAPLEN[s.track]=struct.unpack_from('<H',data,24+4)[0] or 5000
         elif pid==4:
@@ -74,6 +78,21 @@ class Logger:
                 pt,inf,veh,oth=data[o+4:o+8]
                 if inf in (3,4): s.ev('collision_penalty',veh,oth if oth<22 else None,'infringement %d'%inf)
             elif code=='SEND': s.done=True
+    def rewind(s,st):
+        """A flashback (or restart) moved session time back: everything logged after st no longer happened."""
+        dropped=[e for e in s.events if e['time']>st]
+        s.events=[e for e in s.events if e['time']<=st]
+        s.dropped_events=getattr(s,'dropped_events',[])+[dict(e,info='%s [dropped by rewind %.1f->%.1f]'%(e.get('info') or '',s.t,st)) for e in dropped]
+        s.flashbacks=getattr(s,'flashbacks',0)+1
+        snap=[h for h in getattr(s,'sbs_hist',[]) if h[0]<=st]
+        s.sbs=dict(snap[-1][1]) if snap else {}
+        s.sbs_hist=snap
+        s.close={k:v for k,v in s.close.items() if v[0]<=st}
+        s.battles={k:v for k,v in s.battles.items() if v<=st}
+        s.pos={}; s.dmg={}; s.last_lap_t=st
+        print('  flashback: session time %.1f -> %.1f, dropped %d events'%(s.t,st,len(dropped)))
+        s.rewinds=getattr(s,'rewinds',[])+[{'from':round(s.t,1),'to':round(st,1),'dropped':len(dropped)}]
+    def human(s,i): return i is not None and not s.ai.get(i,1)
     def positions(s,new):
         for i,p in new.items():
             old=s.pos.get(i)
@@ -102,7 +121,14 @@ class Logger:
         c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
         return {'track':s.track,'label':s.label,'race_time_s':round(getattr(s,'tmax',s.t)),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
                 'solo_damage':c('solo_damage'),'overtakes':c('overtake'),'overtakes_after_lap1':sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1),'overtakes_AI_AI':c('overtake','AI-AI'),'battles_1lap':c('battle_1lap'),
-                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0]),'logger_version':2}
+                'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0]),
+                # AI-only versions (anything involving the player car left out) and player-involved counts
+                'overtakes_after_lap1_AI_AI':sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1 and e['pairing']=='AI-AI'),
+                'battles_1lap_AI_AI':c('battle_1lap','AI-AI'),
+                'side_by_side_seconds_AI_AI':round(sum(v for k,v in s.sbs.items() if not (s.human(k[0]) or s.human(k[1]))),1),
+                'solo_damage_AI':sum(1 for e in s.events if e['type']=='solo_damage' and e['car'] not in {s.name(i) for i in s.ai if s.human(i)}),
+                'player_involved':{t:c(t,'AI-player') for t in ('overtake','contact','collision_penalty','battle_1lap')},
+                'flashbacks':getattr(s,'flashbacks',0),'rewinds':getattr(s,'rewinds',[]),'logger_version':3}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
 
@@ -146,5 +172,8 @@ def main():
     base=os.path.join(out,'%s_%s_%s'%(time.strftime('%Y%m%d_%H%M'),L.track,label))
     with open(base+'_events.csv','w',newline='',encoding='utf-8-sig') as f:
         w=csv.DictWriter(f,fieldnames=['time','lap','type','car','other','pairing','info']); w.writeheader(); w.writerows(L.events)
+    if getattr(L,'dropped_events',None):  # events removed by flashbacks, kept for checking (same base name, so the kit copies it)
+        with open(base+'_dropped_events.csv','w',newline='',encoding='utf-8-sig') as f:
+            w=csv.DictWriter(f,fieldnames=['time','lap','type','car','other','pairing','info']); w.writeheader(); w.writerows(L.dropped_events)
     json.dump(L.summary(),open(base+'_summary.json','w'),indent=1); print(json.dumps(L.summary(),indent=1)); print('saved',base)
 if __name__=='__main__': main()
