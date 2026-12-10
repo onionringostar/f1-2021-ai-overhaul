@@ -67,6 +67,7 @@ except the one zone entry.
 - INSTALL_RACECRAFT_AWARE.bat: back up gamedatabases.bin and install the aware racecraft preset (game closed); RESTORE_GAME_DATABASE.bat puts the original back
 - INSTALL_PERSONALITIES.bat / INSTALL_RACECRAFT_AND_PERSONALITIES.bat: install driver personalities alone or with the aware preset (one install replaces the previous one)
 - RACECRAFT_DUMP.bat / RACECRAFT_APPLY.bat / RACECRAFT_RESTORE.bat: read, change, undo the global AI settings in the running game
+- COLLECT_DIFFICULTY.bat: AI Difficulty slider test (v2 overhaul at 60/80/100 on Bahrain, plus a stock control), see docs/DIFFICULTY_SLIDER.md
 - START_RACE_LOGGER.bat: log one race; COMPARE_RESULTS.bat: stock vs modded table (logs/comparison.md)
 
 `build_zones.py` writes pre-compressed `.zst` files next to each zone file, so installing does not need zstd.

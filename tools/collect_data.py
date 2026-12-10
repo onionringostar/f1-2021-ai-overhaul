@@ -10,13 +10,16 @@ Everything lands in  <project>\\collected\\ . Safe to stop (Ctrl+C or close the 
   python tools/collect_data.py            normal run
   python tools/collect_data.py --dry-run  print what it would do, change nothing
   python tools/collect_data.py --status   show progress only
+  python tools/collect_data.py --difficulty   the AI Difficulty slider campaign (v2 overhaul at 60/80/100 on Bahrain),
+                                              results in collected_difficulty/ ; add --status / --dry-run as above
 """
 import os, sys, json, glob, time, shutil, hashlib, signal, subprocess, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GAME = os.environ.get('F1_GAME', r'F:\Games\F1 2021')
-OUT = os.environ.get('F1_COLLECT', os.path.join(ROOT, 'collected'))
+DIFF = '--difficulty' in sys.argv
+OUT = os.environ.get('F1_COLLECT', os.path.join(ROOT, 'collected_difficulty' if DIFF else 'collected'))
 LOGS = os.path.join(ROOT, 'logs')
 EXE = 'F1_2021_dx12.exe'
 STOCK_SHA = 'f14e5178'
@@ -29,6 +32,8 @@ DB_PRESETS = {
     'aware': [P('racecraft_aware_v1.txt')],
     'aware_pers': [P('racecraft_aware_v1.txt'), P('personalities_v1.txt'), P('variety_v1.txt')],
     'full': [P('racecraft_aware_v1.txt'), P('personalities_v1.txt'), P('variety_v1.txt'), P('natural_mistakes_v1.txt')],
+    # the v2 refinement, same as INSTALL_FULL_OVERHAUL_V2.bat (personalities_v2.txt is generated first, see apply_setup)
+    'full_v2': [P('racecraft_aware_v2.txt'), P('personalities_v2.txt'), P('variety_v1.txt'), P('natural_mistakes_v1.txt')],
 }
 ZONE_TRACKS = ['bahrain', 'monza', 'hungaroring']
 # (step id, label used for comparison, database preset, zones ('stock'/'open'), track, runs)
@@ -43,8 +48,31 @@ STEPS = [
     ('08_open_monza',         'open',       'stock',      'open',  'monza',      1),
     ('09_open_hungaroring',   'open',       'stock',      'open',  'hungaroring', 1),
 ]
+# AI Difficulty campaign (--difficulty). Same track, team, grid slot and laps in every race; only the AI Difficulty slider changes.
+# The stock row is a control: it shows what the slider does without the mod, so the mod's own effect can be separated out.
+# Slider values 60 / 80 / 100 are about the game's Medium (59), Hard (79) and Legend (100) levels (difficulty.slider_to_level_conversion).
+# The label carries the slider value (zero padded so it sorts), the logger files each race under it and compare_runs groups by it.
+DIFF_LEVELS = {'D1_v2_d060': 60, 'D2_v2_d080': 80, 'D3_v2_d100': 100, 'D4_stock_d080': 80}
+DIFF_STEPS = [
+    ('D1_v2_d060',    'v2_d060',    'full_v2', 'stock', 'bahrain', 2),
+    ('D2_v2_d080',    'v2_d080',    'full_v2', 'stock', 'bahrain', 2),
+    ('D3_v2_d100',    'v2_d100',    'full_v2', 'stock', 'bahrain', 2),
+    ('D4_stock_d080', 'stock_d080', 'stock',   'stock', 'bahrain', 1),
+]
+if DIFF:
+    STEPS = DIFF_STEPS
 RACE_SETUP = ("Grand Prix, the track named above, the same team every race, Damage Simulation on, Clear weather, "
               "start P10, 5 laps. Use exactly the same assists and settings in every race.")
+DIFF_QUESTIONS = """# Notes for Claude: AI Difficulty slider test (fill in when you are done, a few words each is plenty)
+
+1. Did the AI feel faster / more aggressive as the slider went up? Where did you notice it (start, braking zones, corner exits, defending)?
+2. Did the mod's behaviour (room when passing, defending, natural mistakes) change with the slider, or feel the same?
+3. At which slider value did the race feel best, and at which did it feel too easy or too hard for your pace?
+4. Anything odd at a particular level (cars stopping, queuing, ignoring blue flags, huge gaps opening up)?
+5. Did the game crash or fail to load? Which race?
+
+# Per-race notes (added automatically as you go)
+"""
 QUESTIONS = """# Notes for Claude (fill in when you are done, a few words each is plenty)
 
 1. Which race felt most natural, and which felt worst? (use the step names below)
@@ -138,6 +166,11 @@ def apply_setup(dbp, zones, state):
     if dbp == 'stock':
         run([PY, 'tools/gamedb/gamedb.py', 'restore', GAME])
     else:
+        if dbp == 'full_v2':
+            rc, _ = run([PY, 'tools/gamedb/personalities.py', 'mod/gamedb/personality_traits.csv', 'mod/gamedb/personalities_v2.txt', GAME,
+                         '--bias', 'risk=-0.2', '--bias', 'defend=0.3'])
+            if rc != 0:
+                return False
         if dbp in ('aware_pers', 'full'):
             # relative paths (cwd is the project folder) keep the generated file's header identical to the committed one
             rc, _ = run([PY, 'tools/gamedb/personalities.py', 'mod/gamedb/personality_traits.csv', 'mod/gamedb/personalities_v1.txt', GAME])
@@ -202,7 +235,7 @@ def note(text):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'NOTES.md')
     if not os.path.exists(p):
-        open(p, 'w', encoding='utf-8').write(QUESTIONS)
+        open(p, 'w', encoding='utf-8').write(DIFF_QUESTIONS if DIFF else QUESTIONS)
     with open(p, 'a', encoding='utf-8') as f:
         f.write(text + '\n')
 
@@ -242,7 +275,7 @@ def run_logger(label):
     return before, new, time.time() - t0
 
 
-def file_run(sid, label, dbp, zn, track, runno, new_files, secs):
+def file_run(sid, label, dbp, zn, track, runno, new_files, secs, level=None):
     """Copy this race's logs into collected/logs and write its metadata. Returns (status, summary)."""
     os.makedirs(os.path.join(OUT, 'logs'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'meta'), exist_ok=True)
@@ -275,6 +308,8 @@ def file_run(sid, label, dbp, zn, track, runno, new_files, secs):
             'database_sha256_prefix': sha_prefix(db_path())[:12], 'game_dir': GAME,
             'finished_at': datetime.datetime.now().isoformat(timespec='seconds'), 'logger_seconds': round(secs),
             'files': copied, 'problems': problems, 'summary': summ}
+    if level is not None:
+        meta['ai_difficulty_slider'] = level
     json.dump(meta, open(os.path.join(OUT, 'meta', tag + '.json'), 'w', encoding='utf-8'), indent=1)
     return ('ok' if not problems else 'suspect'), summ, problems, tag
 
@@ -294,14 +329,32 @@ def do_step(step, state):
         say('\nNow, in the game:')
         say('  1. Open F1 2021 (Settings > Telemetry: UDP On, port 20777, format 2021, rate 20 Hz, broadcast Off, IP 127.0.0.1).')
         say('  2. Start: ' + RACE_SETUP)
+        level = None
+        if DIFF and sid in DIFF_LEVELS:
+            level = DIFF_LEVELS[sid]
+            say('     AI Difficulty slider: set it to %d for this race (Grand Prix race setup, or Game Options > Settings > Game Settings)' % level)
+            say('     and double-check it on screen before the lights go out. Leave every other setting as in the earlier races.')
         say('  3. Race the whole 5 laps at your normal pace. Flashbacks are fine.')
         say('  4. At the final classification, wait for the logger to say "saved", then close the game.')
         ask('\nPress Enter here when the game is open and you are ready to race...')
+        if level is not None:
+            # the value you actually set is what counts: it names the race in the results (v2_d060 = slider 60)
+            while True:
+                got = ask('AI Difficulty slider value you set in the game [%d]: ' % level, str(level)) or str(level)
+                if got.isdigit() and 0 <= int(got) <= 110:
+                    break
+                say('  Please type a whole number from 0 to 110.')
+            level = int(got)
+            label = '%s_d%03d' % (label.rsplit('_d', 1)[0], level)
+            say('  Recording this race as "%s".' % label)
         _, new, secs = run_logger(label)
         if DRY:
             state['done'].setdefault(sid, []).append({'run': runno, 'status': 'dry'})
             continue
-        status, summ, problems, tag = file_run(sid, label, dbp, zn, track, runno, new, secs)
+        status, summ, problems, tag = file_run(sid, label, dbp, zn, track, runno, new, secs, level)
+        if DIFF and summ and summ.get('ai_lap_median_s') is None:
+            problems.append('no AI lap times recorded (needs the v4 logger and a race with at least 3 completed laps)')
+            status = 'suspect'
         say('\nResult: %s' % status.upper())
         if summ:
             say('  laps %s | overtakes after lap 1: %s | AI-AI contacts: %s | retirements: %s' % (
@@ -320,8 +373,10 @@ def do_step(step, state):
                 save_state(state)
                 return True
             continue
+        if summ and summ.get('ai_lap_median_s') is not None:
+            say('  AI median lap %.2f s | AI pace spread %s s' % (summ['ai_lap_median_s'], summ.get('ai_driver_median_spread_s')))
         imp = ask('Anything you noticed in this race? One line, or Enter to skip: ')
-        note('- %s run %d (%s, %s): %s%s' % (sid, runno, label, track, imp or '(no comment)', ' [auto-check: ' + '; '.join(problems) + ']' if problems else ''))
+        note('- %s run %d (%s, %s%s): %s%s' % (sid, runno, label, track, ', slider %d' % level if level is not None else '', imp or '(no comment)', ' [auto-check: ' + '; '.join(problems) + ']' if problems else ''))
         state['done'].setdefault(sid, []).append({'run': runno, 'status': status, 'tag': tag})
         save_state(state)
         say('Saved. Close the game now if it is still open.')
@@ -342,9 +397,10 @@ def finish(state):
         'meta/    one JSON per race: which preset, zones, database checksum, auto-checks, summary numbers\n'
         'logs/    race logger output per race (events csv + summary json), comparison.md = averages per setup\n'
         'NOTES.md the person\'s impressions and questions (answer the questions at the top)\n'
-        'state.json progress. Labels: stock, aware, aware_pers, full (database presets, Bahrain) and open (track zones) vs stock.\n'
+        'state.json progress. ' + ('Labels: v2_dNNN = v2 full overhaul at AI Difficulty slider NNN, stock_dNNN = original game at slider NNN (Bahrain).\n'
+                                  if DIFF else 'Labels: stock, aware, aware_pers, full (database presets, Bahrain) and open (track zones) vs stock.\n')
         % datetime.date.today())
-    say('Please open  %s\\NOTES.md  and answer the six questions at the top (a few words each).' % OUT)
+    say('Please open  %s\\NOTES.md  and answer the questions at the top (a few words each).' % OUT)
 
 
 def main():
@@ -360,7 +416,7 @@ def main():
     if not DRY:
         os.makedirs(OUT, exist_ok=True)
         if not os.path.exists(os.path.join(OUT, 'NOTES.md')):
-            open(os.path.join(OUT, 'NOTES.md'), 'w', encoding='utf-8').write(QUESTIONS)
+            open(os.path.join(OUT, 'NOTES.md'), 'w', encoding='utf-8').write(DIFF_QUESTIONS if DIFF else QUESTIONS)
     try:
         wait_game_closed('I start by putting the original files back')
         if not DRY:
