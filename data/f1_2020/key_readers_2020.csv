@@ -1,0 +1,212 @@
+key,group,in_2021_catalogue,loader_2020,block,block_offset,ai_car_slot_offset,readers_2020,read_sites_2020,candidate_readers_2020_unverified,reader_status,readers_2021
+allow_to_pass.dist_for_max_slow_down_before_pull_out,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x68,,0x1401a4250,0x1401a4423,,read (traced),0x1401f3d20
+allow_to_pass.dist_for_min_slow_down_before_pull_out,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x70,,,,,no static reader found,0x1401f3d20
+allow_to_pass.dist_needed_after_racing_line_yield,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x48,,0x1401a4250,0x1401a43ed,,read (traced),0x1401f3d20
+allow_to_pass.high_urgently_speed_factor,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x38,,0x1401a4250,0x1401a43cd,,read (traced),0x1401f3d20
+allow_to_pass.high_urgently_speed_modifier,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x28,,0x1401a4250,0x1401a438d,,read (traced),0x1401f3d20
+allow_to_pass.low_urgently_speed_factor,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x40,,0x1401a4250,0x1401a43ad,,read (traced),0x1401f3d20
+allow_to_pass.low_urgently_speed_modifier,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x30,,0x1401a4250,0x1401a436d,,read (traced),0x1401f3d20
+allow_to_pass.max_look_ahead_dist,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x20,,0x1401a3aba,0x1401a3bd6,,read (traced),0x1401f353a
+allow_to_pass.min_look_ahead_dist,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x18,,0x1401a3aba,0x1401a3b42,,read (traced),0x1401f353a
+allow_to_pass.pull_out_time_to_braking_zone,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x0,,0x1401c3440 0x1401ef645,0x1401c34ac 0x1401c35a4 0x1401ef7fc,,read (traced),0x1401fc740 0x14022ee56
+allow_to_pass.time_behind_end,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x8,,0x1401a4685 0x1401ef645,0x1401a496e 0x1401ef7cd,,read (traced),0x1401f415f 0x14022ee56
+allow_to_pass.time_behind_start,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x10,,,,,no static reader found,0x14022ee56
+allow_to_pass.yield_dist_to_corner_mult,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x50,,,,,no static reader found,
+allow_to_pass.yield_pullout_dist,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x58,,0x1401bdc7d,0x1401bdd49,0x1405e0da9 0x14069a2f6 0x1406da763 0x14071864e 0x14071f585 0x140787380 0x14082cc47 0x1408f7890 0x1409eb8e0 0x140a17580 0x140a1a7d0 0x140a457b0 0x140a9034a 0x140ac85c3 0x140dfb5b5 0x140f9da90 0x141744,read (traced),0x1401f6e47
+allow_to_pass.yield_target_lengths,car,yes,0x1401d2fa0,AI car +0x198 -> car config block (vehicle +0x230),0x60,,0x1401a4250,0x1401a4403,,read (traced),0x1401f3d20
+blocking.block_pulled_out_factor,car,yes,0x1401d34b0,AI car +0x198 -> car config block (vehicle +0x230),0x78,,0x14019ca93,0x14019d233,,read (traced),0x1401eaddb
+blocking.need_to_leave_space_offset,car,yes,0x1401d34b0,AI car +0x198 -> car config block (vehicle +0x230),0x98,,,,,no static reader found,
+blocking.radius_for_sharp_corner_blocking,car,yes,0x1401d34b0,AI car +0x198 -> car config block (vehicle +0x230),0x80,,,,,no static reader found,0x1401eaddb
+blocking.safe_blocking_distance,car,yes,0x1401d34b0,AI car +0x198 -> car config block (vehicle +0x230),0x88,,,,,no static reader found,
+blocking.safe_blocking_distance_at_race_start,car,yes,0x1401d34b0,AI car +0x198 -> car config block (vehicle +0x230),0x90,,,,,no static reader found,0x1401eaddb
+damage_settings.aero_brake_distance_increase_factor,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xa0,,,,,no static reader found,
+damage_settings.aero_radius_modifier,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xa8,,,,,no static reader found,
+damage_settings.aero_speed_reduction_factor,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xb0,,,,,no static reader found,
+damage_settings.burst_brake_distance_increase_factor,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xb8,,,,,no static reader found,
+damage_settings.burst_radius_modifier,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xc0,,,,,no static reader found,
+damage_settings.burst_speed_reduction_factor,car,yes,0x1401d37a0,AI car +0x198 -> car config block (vehicle +0x230),0xc8,,,,,no static reader found,
+downforce_loss.aero_reduction_scalar,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x140,,0x140193059,0x1401930ef,,read (traced),
+downforce_loss.speed_removal_percentage,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x148,,,,,no static reader found,
+drafting.drafting_a_human.draft_approach_speed_needed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xf8,,,,,no static reader found,
+drafting.drafting_a_human.draft_end_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xd0,,,,,no static reader found,
+drafting.drafting_a_human.draft_max_correction,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xd8,,,,,no static reader found,
+drafting.drafting_a_human.draft_offset_mult,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xf0,,,,,no static reader found,
+drafting.drafting_a_human.draft_potential_speed_gain_needed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x100,,,,,no static reader found,
+drafting.drafting_a_human.draft_start_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xe0,,,,,no static reader found,
+drafting.drafting_a_human.drafting_a_drafter_start_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0xe8,,,,,no static reader found,
+drafting.drafting_an_ai.draft_approach_speed_needed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x130,,,,,no static reader found,
+drafting.drafting_an_ai.draft_end_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x108,,,,,no static reader found,
+drafting.drafting_an_ai.draft_max_correction,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x110,,,,,no static reader found,
+drafting.drafting_an_ai.draft_offset_mult,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x128,,,,,no static reader found,
+drafting.drafting_an_ai.draft_potential_speed_gain_needed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x138,,,,,no static reader found,
+drafting.drafting_an_ai.draft_start_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x118,,,,,no static reader found,
+drafting.drafting_an_ai.drafting_a_drafter_start_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x120,,,,,no static reader found,
+exit_fallibility.max_throttle_error_by_grip_dry,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x158,,,,,no static reader found,
+exit_fallibility.max_throttle_error_by_grip_wet,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x160,,,,,no static reader found,
+exit_fallibility.max_throttle_error_by_mass,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x150,,,,,no static reader found,
+gearbox_controller.aggressive_downshift_grip_to_slip_angle_for_dry_tyres,car,yes,0x1401d3b10,AI car +0x198 -> car config block (vehicle +0x230),0x168,,,,,no static reader found,
+gearbox_controller.aggressive_downshift_grip_to_slip_angle_for_wet_tyres,car,yes,0x1401d3b10,AI car +0x198 -> car config block (vehicle +0x230),0x170,,,,,no static reader found,
+gearbox_controller.normal_downshift_grip_to_slip_angle_for_dry_tyres,car,yes,0x1401d3b10,AI car +0x198 -> car config block (vehicle +0x230),0x178,,,,,no static reader found,
+gearbox_controller.normal_downshift_grip_to_slip_angle_for_wet_tyres,car,yes,0x1401d3b10,AI car +0x198 -> car config block (vehicle +0x230),0x180,,,,,no static reader found,
+gearbox_controller.use_physics_auto_gearbox_downshift_speed,car,yes,0x1401d3b10,AI car +0x198 -> car config block (vehicle +0x230),0x188,,0x1401ece50,0x1401ece64,,read (traced),0x14022c4b0
+limits.max_test_speed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x190,,0x140192230 0x1401925d0 0x140193200 0x14019fba0 0x1401be879 0x1401bf390 0x1401c1a7c 0x1401c1c20 0x1401c2720 0x1401c421f 0x1401c4977 0x1401c49f9 0x1401c547d 0x1401edadf 0x1401f37f0,0x1401bf64f 0x1401c1c85 0x1401c29c7 0x1401ee319 0x140192686 0x14019fbf1 0x1401c1aa7 0x1401c1b8f,,read (traced),0x1401dfc10 0x1401e07c0 0x1401ef1f0 0x1401f8860 0x1401fb8c0 0x1401fdce9 0x140232af0 0x1401df860 0x1401faea0 0x1401fdd99 0x1401fe7a0 0x1401f7a76 0x1401fad28 0x1401fd5c0 0x14022d1e7
+lost_control.angle,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x198,,0x14019e10e,0x14019e2d6,,read (traced),0x1401ecebe
+lost_control.recovery_time,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x1a0,,,,,no static reader found,
+merge_rates.corner_radius_merge_rage_graph,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1a8,,,,,no static reader found,
+merge_rates.near_corner_merge_rate_graph,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1b0,,,,,no static reader found,
+merge_rates.steering_heat_map.blocking_ending_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1c8,,0x140194c40,0x1401953ec,,read (traced),
+merge_rates.steering_heat_map.blocking_starting_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1c0,,0x140194c40,0x140195405,,read (traced),
+merge_rates.steering_heat_map.max_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1e0,,0x140194c40,0x1401950ca 0x1401950f2 0x14019515e 0x140195186,,read (traced),
+merge_rates.steering_heat_map.max_merge_rate_for_drafting_ai,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1d8,,0x140194c40,0x1401952e3 0x14019530b,,read (traced),
+merge_rates.steering_heat_map.max_merge_rate_for_drafting_human,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1d0,,0x140194c40,0x140195213 0x14019523f,,read (traced),
+merge_rates.track_edge_proximity_merge_rate_graph,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1b8,,,,,no static reader found,
+merge_rates.vehicle_heat_map.blocking_ending_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1f0,,0x140194c40,0x14019533a,,read (traced),
+merge_rates.vehicle_heat_map.blocking_starting_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1e8,,0x140194c40,0x140195353,,read (traced),
+merge_rates.vehicle_heat_map.max_merge_rate,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x208,,0x140194c40,0x140195084 0x1401950ad 0x140195118 0x140195141,,read (traced),
+merge_rates.vehicle_heat_map.max_merge_rate_for_drafting_ai,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x200,,0x140194c40,0x14019527e 0x1401952a7,,read (traced),
+merge_rates.vehicle_heat_map.max_merge_rate_for_drafting_human,car,yes,0x1401d3e00,AI car +0x198 -> car config block (vehicle +0x230),0x1f8,,0x140194c40,0x1401951cd 0x1401951f6,,read (traced),
+merge_to_racing_line.end_offset,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x210,,0x14019ee7d,0x14019eeb9,,read (traced),0x1401ee52b
+merge_to_racing_line.inside_start_offset,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x218,,,,,no static reader found,
+merge_to_racing_line.max_merge_dist,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x238,,0x14019ee7d,0x14019ef42,,read (traced),0x1401ee52b
+merge_to_racing_line.min_merge_dist,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x228,,0x14019ee7d,0x14019eedd,,read (traced),0x1401ee52b
+merge_to_racing_line.outside_start_offset,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x220,,,,,no static reader found,
+merge_to_racing_line.post_apex_merge_dist,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x230,,0x14019ee7d,0x14019ef06,,read (traced),0x1401ee52b
+merge_to_racing_line.rate_of_merge_in_cornor,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x250,,,,,no static reader found,
+merge_to_racing_line.safty_car_pull_out_merge_dist,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x248,,,,,no static reader found,
+merge_to_racing_line.safty_car_pull_out_time,car,yes,0x1401d40e0,AI car +0x198 -> car config block (vehicle +0x230),0x240,,0x14019ee7d,0x14019ef6b,,read (traced),
+overtake.dist_from_pit_fork_to_stay_on_correct_side,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x260,,0x1401ed590,0x1401ed663,,read (traced),0x14022cbe0
+overtake.divebomb_turned_in_radius,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x258,,,,,no static reader found,
+overtake.side_switch_time_requirement_graph,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x268,,0x14019f631 0x14019f7c5,0x14019f838 0x14019f70c,,read (traced),
+race_start.max_rpm,car,yes,0x1401da0a0,AI car +0x198 -> car config block (vehicle +0x230),0x270,,0x1401a1380,0x1401a176b,,read (traced),0x1401f0c50
+race_start.min_rpm,car,yes,0x1401da0a0,AI car +0x198 -> car config block (vehicle +0x230),0x278,,0x1401a1380,0x1401a1784,,read (traced),0x1401f0c50
+race_start.rev_time_max,car,yes,0x1401da0a0,AI car +0x198 -> car config block (vehicle +0x230),0x288,,0x1401a1380,0x1401a148c,,read (traced),0x1401f0c50
+race_start.rev_time_min,car,yes,0x1401da0a0,AI car +0x198 -> car config block (vehicle +0x230),0x280,,0x1401a1380,0x1401a1473,,read (traced),0x1401f0c50
+spinning_out.recovery_speed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2b0,,0x1401a33c0,0x1401a34d5,,read (traced),0x1401f2e30
+spinning_out.slide_angle_component,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2b8,,0x1401a33c0,0x1401a34aa,,read (traced),0x1401f2e30
+spinning_out.stopped_spinning_speed,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2c0,,0x1401a33c0,0x1401a3535,,read (traced),0x1401f2e30
+traction_control.grip_atc_strength,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2c8,,,,,no static reader found,
+traction_control.peak_slip_factor,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2d0,,0x140194c40 0x1401998bb,0x140199aa0 0x14019556b,,read (traced),
+traction_control.radius_atc_strength_scalar,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2d8,,,,,no static reader found,
+trailbraking.braking_effectiveness_start_radius,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2e0,,0x1401f4086,0x1401f417c,,read (traced),0x14023316b
+under_safety_car.large_follow_gap,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2e8,,0x1401edadf,0x1401ee16c,,read (traced),
+under_safety_car.small_follow_gap,car,yes,0x1401d9970,AI car +0x198 -> car config block (vehicle +0x230),0x2f0,,0x1401edadf,0x1401ee115,,read (traced),
+alongside.off_target_angle_interpolation,driver,yes,0x1401bc200,AI car +0x1a0 (copy of driver record +0xc310),0x0,0x1a0,,,0x140192a37,candidate only,
+alongside.steering_understeer_offset,driver,yes,0x1401bc200,AI car +0x1a0 (copy of driver record +0xc310),0x8,0x1a8,,,0x1401f51ee,candidate only,0x1402343a0
+alongside.steering_understeer_slip_max_throttle,driver,yes,0x1401bc200,AI car +0x1a0 (copy of driver record +0xc310),0x10,0x1b0,,,0x1401f5614,candidate only,
+alongside.trailbrake_speed_reduction_scalar,driver,yes,0x1401bc200,AI car +0x1a0 (copy of driver record +0xc310),0x18,0x1b8,,,0x1402000b3,candidate only,
+blocking.avoidance_decrease_rate,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x90,0x230,,,,no static reader found,
+blocking.blocking_offset_from_car_behind,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x50,0x1f0,,,,no static reader found,0x1401e2819
+blocking.blocking_speed_differential,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x58,0x1f8,,,,no static reader found,
+blocking.blocking_threat_time_modifier,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x60,0x200,,,,no static reader found,
+blocking.blocking_variable_offset_fraction,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x68,0x208,,,,no static reader found,
+blocking.end_blocking_time_to_corner_vs_offset,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x48,0x1e8,,,,no static reader found,0x1401e2819
+blocking.fraction_of_follow_speed,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x70,0x210,,,,no static reader found,0x1401e2819
+blocking.fraction_of_follow_speed_at_race_start,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x78,0x218,,,,no static reader found,0x1401e2819
+blocking.max_blocking_distance,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x80,0x220,,,0x14019ef93,candidate only,0x1401e2819
+blocking.max_blocking_distance_at_race_start,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x88,0x228,,,,no static reader found,0x1401e2819
+blocking.merge_back_to_racing_line,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x98,0x238,,,,no static reader found,
+blocking.start_blocking_intersection_time,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x20,0x1c0,,,,no static reader found,
+blocking.start_blocking_maximum_time_to_corner,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x28,0x1c8,,,,no static reader found,
+blocking.start_blocking_minimum_time_to_corner,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x30,0x1d0,,,,no static reader found,0x1401e2819
+blocking.time_to_corner_for_end_merge_rate,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x38,0x1d8,,,,no static reader found,0x1401e2819
+blocking.time_to_corner_for_start_merge_rate,driver,yes,0x1401bc470,AI car +0x1a0 (copy of driver record +0xc310),0x40,0x1e0,,,,no static reader found,0x1401e2819
+ers_use.push_on_in_or_out_lap_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xd8,0x278,,,0x1401e8c6e 0x1401ebd8f,candidate only,0x14022b541
+ers_use.push_to_build_gap_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xa0,0x240,,,0x1401ebd8f,candidate only,0x1401ee632 0x14022b541
+ers_use.push_to_build_gap_time_to_car_ahead,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xa8,0x248,,,0x1401ebd8f,candidate only,0x1401f5c20 0x14022b541
+ers_use.push_to_build_gap_time_to_car_behind,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xb0,0x250,,,0x1401ebd8f,candidate only,0x1402281c5 0x14022b541
+ers_use.push_to_close_gap_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xb8,0x258,,,0x1401ebd8f,candidate only,0x1401f5c20 0x14022b541
+ers_use.push_to_close_gap_time_to_car_ahead,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xc0,0x260,,,0x1401ebd8f,candidate only,0x1401eec78 0x1401eed58 0x1401f5c20 0x14022b541
+ers_use.push_to_defend_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xc8,0x268,,,0x1401ebd8f,candidate only,0x14022b541
+ers_use.push_to_defend_speed_differential,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xd0,0x270,,,0x1401bade0 0x1401ebd8f,candidate only,0x1402281c5 0x1401f5c20 0x14022b541
+ers_use.push_to_overtake_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xe0,0x280,,,0x1401bade0,candidate only,
+ers_use.push_to_overtake_distance_to_corner,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xe8,0x288,,,0x1401bade0 0x1401ebd8f,candidate only,0x14022b541
+ers_use.push_to_overtake_intercept_time_defecit,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xf0,0x290,,,0x1401ebd8f,candidate only,0x14022b541
+ers_use.push_to_overtake_speed_differential,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0xf8,0x298,,,0x140196f53 0x1401bade0 0x1401e8c6e 0x1401ebd8f,candidate only,0x14022b541
+ers_use.switch_from_medium_to_none_in_race_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0x100,0x2a0,,,,no static reader found,
+ers_use.switch_from_none_to_medium_in_race_battery_level,driver,yes,0x1401bd2f0,AI car +0x1a0 (copy of driver record +0xc310),0x108,0x2a8,,,,no static reader found,0x14022b320
+exit_fallibility.throttle_error_practice,driver,yes,0x140b0d150,AI car +0x1a0 (copy of driver record +0xc310),0x110,0x2b0,,,,no static reader found,
+exit_fallibility.throttle_error_qualifying_race,driver,yes,0x140b0d150,AI car +0x1a0 (copy of driver record +0xc310),0x118,0x2b8,,,,no static reader found,
+offset_variation.blend_rate_inside_of_curve,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x138,0x2d8,,,,no static reader found,
+offset_variation.blend_rate_outside_of_curve,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x140,0x2e0,,,0x1401fb4e0,candidate only,0x14023a600
+offset_variation.half_width_scaling_graph,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x148,0x2e8,,,,no static reader found,
+offset_variation.max_offset,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x120,0x2c0,,,0x1401fb7c3 0x1401fc31c,candidate only,0x14023b39c 0x14023a8cf
+offset_variation.offset_limit_at_corner_start,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x128,0x2c8,,,0x1401fb7c3,candidate only,0x14023a8cf
+offset_variation.offset_limit_blend_distance,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x130,0x2d0,,,0x1401fb7c3,candidate only,0x14023a8cf
+offset_variation.radius_scalar_graph,driver,yes,0x1401bd7e0,AI car +0x1a0 (copy of driver record +0xc310),0x150,0x2f0,,,,no static reader found,
+overtake.attacker_close_enough_car_lengths,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x158,0x2f8,,,0x14019fa00,candidate only,0x1401ef040
+overtake.braking_zone_abort_overtake_time,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x160,0x300,,,,no static reader found,
+overtake.close_range_car_lengths_to_continue_overtake,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x168,0x308,,,0x1401a021e,candidate only,0x1401ef95c
+overtake.close_range_car_lengths_to_start_overtake,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x170,0x310,,,0x1401a021e,candidate only,0x1401ef95c
+overtake.danger_overtake_continue_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x188,0x328,,,,no static reader found,
+overtake.danger_overtake_full_heat_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x190,0x330,,,,no static reader found,
+overtake.danger_overtake_initiate_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x198,0x338,,,0x14019fa00,candidate only,0x1401ef040
+overtake.danger_overtake_pull_out_time,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x1a0,0x340,0x1401c35ee,0x1401c3653,0x14019fa00,read (traced),0x1401ef040
+overtake.oppertunist_overtake_time,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x178,0x318,,,0x1401a021e,candidate only,0x1401ef95c
+overtake.oppertunist_overtake_track_speed_difference,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x180,0x320,,,0x14019fba0,candidate only,0x1401ef1f0
+overtake.regular_overtake_continue_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x1a8,0x348,,,0x14019fa00,candidate only,0x1401ef040
+overtake.regular_overtake_full_heat_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x1b0,0x350,0x1401c35ee,0x1401c36f0,,read (traced),0x1401fc8e0
+overtake.regular_overtake_initiate_time_adjustment,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x1b8,0x358,,,0x14019fa00,candidate only,0x1401ef040
+overtake.regular_overtake_pull_out_time,driver,yes,0x1401bc990,AI car +0x1a0 (copy of driver record +0xc310),0x1c0,0x360,0x1401c35ee,0x1401c36a6,0x14019fa00 0x1401bfc80,read (traced),0x1401fc8e0 0x1401ef040
+race_start.max_bad_start_lower_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1e8,0x388,0x1401a1380,0x1401a166a,,read (traced),0x1401f0c50
+race_start.max_bad_start_upper_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1f8,0x398,0x1401a1380,0x1401a1683,,read (traced),0x1401f0c50
+race_start.max_reaction_time_lower_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1c8,0x368,0x1401a1380,0x1401a1559,,read (traced),0x1401f0c50
+race_start.max_reaction_time_upper_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1d8,0x378,0x1401a1380,0x1401a157e,,read (traced),0x1401f0c50
+race_start.min_bad_start_lower_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1f0,0x390,0x1401a1380,0x1401a169c,,read (traced),0x1401f0c50
+race_start.min_bad_start_upper_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x200,0x3a0,0x1401a1380,0x1401a16bc,,read (traced),0x1401f0c50
+race_start.min_reaction_time_lower_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1d0,0x370,0x1401a1380,0x1401a1597,,read (traced),0x1401f0c50
+race_start.min_reaction_time_upper_bound,driver,yes,0x1401bce80,AI car +0x1a0 (copy of driver record +0xc310),0x1e0,0x380,0x1401a1380,0x1401a15b7,,read (traced),0x1401f0c50
+ai.heat_vision_settings.allow_to_pass_gap,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x0,,,,,no static reader found,
+ai.heat_vision_settings.allow_to_pass_peak_interest,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x10,,,,,no static reader found,
+ai.heat_vision_settings.alongside.offset_limiter_to_vehicle_blend_graph,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x1b0,,0x1401c3b87,0x1401c3ec2,,read (traced),0x1401fcdf4
+ai.heat_vision_settings.attraction_degredation,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x18,,,,,no static reader found,
+ai.heat_vision_settings.blocking.block_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x20,,,,,no static reader found,
+ai.heat_vision_settings.build_gap_out_lap_settings.out_lap_dist_to_build_1sec_gap,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x110,,,,,no static reader found,
+ai.heat_vision_settings.dangerous_overtake_speed,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x28,,,,,no static reader found,
+ai.heat_vision_settings.do_not_cross_avoidance_level,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x30,,,,,no static reader found,
+ai.heat_vision_settings.draft_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x38,,,,,no static reader found,
+ai.heat_vision_settings.draft_time_before_braking_zone_to_start_drafting,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x50,,0x14019dc9b,0x14019dd9b,,read (traced),0x1401eca79
+ai.heat_vision_settings.draft_time_before_braking_zone_to_stop_drafting,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x48,,0x14019db80,0x14019dc17,,read (traced),0x1401ec970
+ai.heat_vision_settings.draft_time_to_move,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x40,,0x14019dfba,0x14019dffd,,read (traced),0x1401ecd2a
+ai.heat_vision_settings.follow_buffer_speed_percentage,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x70,,,,,no static reader found,0x1401fb8c0
+ai.heat_vision_settings.heat_vision_swerve_settings.max_num_of_swerves,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x140,,0x1401a3630,0x1401a38fc,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.max_time_between_swerves,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x120,,0x1401a3630,0x1401a388d,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.min_num_of_swerves,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x138,,0x1401a3630,0x1401a38e4,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.min_time_between_swerves,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x118,,0x1401a3630,0x1401a3874,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.swerve_length,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x128,,0x1401a3630 0x1401c228a,0x1401a37be 0x1401c22e8,,read (traced),0x1401f30c0 0x1401fb5e1
+ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_dry,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x148,,0x1401a3630,0x1401a36ee,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_wet,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x150,,0x1401a3630,0x1401a3722,,read (traced),0x1401f30c0
+ai.heat_vision_settings.heat_vision_swerve_settings.swerve_width,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x130,,,,,no static reader found,
+ai.heat_vision_settings.max_vehicle_buffer_radius,global,no (2020 only),0x1401e5e80,AI car +0x3a8 -> heat vision block,0x88,,0x1401c2a30,0x1401c2a5d,,read (traced),
+ai.heat_vision_settings.max_vehicle_buffer_space,global,no (2020 only),0x1401e5e80,AI car +0x3a8 -> heat vision block,0x78,,0x1401c2a30,0x1401c2a96,,read (traced),
+ai.heat_vision_settings.maximum_follow_buffer_distance,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x60,,0x1401c2720,0x1401c279a,,read (traced),0x1401fb8c0
+ai.heat_vision_settings.merge_to_racing_line_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xc8,,,,,no static reader found,
+ai.heat_vision_settings.min_vehicle_buffer_radius,global,no (2020 only),0x1401e5e80,AI car +0x3a8 -> heat vision block,0x90,,0x1401c2a30,0x1401c2a77,,read (traced),
+ai.heat_vision_settings.min_vehicle_buffer_space,global,no (2020 only),0x1401e5e80,AI car +0x3a8 -> heat vision block,0x80,,0x1401c2a30,0x1401c2aad,,read (traced),
+ai.heat_vision_settings.minimum_follow_buffer_distance,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x68,,0x1401c2720,0x1401c27d3,,read (traced),0x1401fb8c0
+ai.heat_vision_settings.not_racing_settings.dist_to_force_side_to_pull_over,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x160,,0x1401a3edc,0x1401a3fa1,,read (traced),0x1401f39bc
+ai.heat_vision_settings.not_racing_settings.dist_to_pick_side_to_pull_over,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x158,,0x1401a40b8,0x1401a40d4,,read (traced),0x1401f3b73
+ai.heat_vision_settings.not_racing_settings.not_racing_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x168,,,,,no static reader found,
+ai.heat_vision_settings.not_racing_settings.speed_limit_for_pre_retirement,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x170,,0x14019fba0 0x1401a2350 0x1401be420,0x14019fc39 0x1401a258a 0x1401a25e0 0x1401be4cd,,read (traced),0x1401ef1f0 0x1401f1cff 0x1401f7620
+ai.heat_vision_settings.not_racing_settings.speed_limit_for_puncture,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x178,,0x140191adf,0x140191b05,,read (traced),0x1401df163
+ai.heat_vision_settings.overtake_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x98,,,,,no static reader found,
+ai.heat_vision_settings.post_race_speed_limit,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x108,,,,,no static reader found,
+ai.heat_vision_settings.pull_out_avoidance_level,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xa0,,0x14019e10e 0x1401bf390 0x1401bf6b0 0x1401c421f,0x1401bf500 0x1401bf790 0x1401c448b 0x14019e316,,read (traced),0x1401ecebe 0x1401f8860 0x1401f8d87 0x1401f8b90 0x1401fd5c0
+ai.heat_vision_settings.race_start_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xb0,,,,,no static reader found,
+ai.heat_vision_settings.race_start_straight_line_time,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xb8,,,,,no static reader found,
+ai.heat_vision_settings.race_start_time,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xa8,,0x1401a12e0 0x1401a1380,0x1401a13e6 0x1401a1335,,read (traced),0x1401f0ba2 0x1401f0c50
+ai.heat_vision_settings.racing_extent_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xd0,,,,,no static reader found,
+ai.heat_vision_settings.racing_line_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xc0,,,,,no static reader found,
+ai.heat_vision_settings.runoff_extent_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xe8,,,,,no static reader found,
+ai.heat_vision_settings.swerve_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xd8,,,,,no static reader found,
+ai.heat_vision_settings.time_before_look_for_retirement_gate,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x58,,0x1401a2350 0x1401a2930,0x1401a2995 0x1401a25c2,0x14060f9d0 0x1406d0010 0x140e43814,read (traced),0x1401f2102 0x1401f1cff
+ai.heat_vision_settings.too_fast_closing_speed_to_yield,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x8,,0x1401a4685,0x1401a4762,,read (traced),0x1401f415f
+ai.heat_vision_settings.track_extent_peak_attraction,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xe0,,,,,no static reader found,
+ai.heat_vision_settings.vehicle_analysis_buffer,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xf8,,,,,no static reader found,
+ai.heat_vision_settings.vehicle_awareness_time,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0xf0,,0x14019fe40 0x1401c421f,0x1401c44c4 0x14019fe6b,,read (traced),0x1401ef490 0x1401fd5c0
+ai.heat_vision_settings.vehicle_danger_space,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x100,,0x1401c1d9a,0x1401c1db7,,read (traced),0x1401fb004
+ai.heat_vision_settings.yielding.intersection_time_for_max_slowdown,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x180,,,,,no static reader found,
+ai.heat_vision_settings.yielding.intersection_time_for_no_slowdown,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x188,,,,,no static reader found,
+ai.heat_vision_settings.yielding.max_target_closing_speed,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x190,,,,,no static reader found,
+ai.heat_vision_settings.yielding.slow_down_dist,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x1a8,,0x1401c6b99,0x1401c6ca5,,read (traced),0x14020bb43
+ai.heat_vision_settings.yielding.start_yield_speed,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x1a0,,0x1401c6b99,0x1401c6d06,,read (traced),0x14020bb43
+ai.heat_vision_settings.yielding.yield_speed,global,yes,0x1401e5e80,AI car +0x3a8 -> heat vision block,0x198,,0x1401c6b99,0x1401c6d67,,read (traced),0x14020bb43

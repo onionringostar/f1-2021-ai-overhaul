@@ -151,17 +151,40 @@ cannot tell us about them:
   `traction_control.throttle_fallibility_scalar`;
 * per driver: all five `cede_position.*` keys.
 
-**[2020 confirmed]** In F1 2020, `vehicle_buffer` was four fixed numbers read by the heat-vision loader
-(`min/max_vehicle_buffer_space`, `min/max_vehicle_buffer_radius`) that are **not in F1 2020's database**, so they read as
-0 there. F1 2021 replaced them with the speed-based `vehicle_buffer` graph (0.4 at low speed to 0.3 at high speed).
-**[2021 likely]** that graph is the main car-to-car spacing value for awareness, which supports the racecraft preset's
-use of it.
+**[2020 confirmed]** In F1 2020, the car-to-car buffer came from four heat-vision keys (`min/max_vehicle_buffer_space`,
+`min/max_vehicle_buffer_radius`). Function `0x1401C2A30` blends space between min and max by the current corner radius,
+then scales it. None of the four is in F1 2020's database, so every one reads as 0, and **F1 2020's AI ran with no extra
+vehicle buffer at all**. F1 2021 replaced them with the speed-based `vehicle_buffer` graph (0.4 at low speed to 0.3 at
+high speed). **[2021 likely]** that graph is the main car-to-car spacing value for awareness, which supports the
+racecraft preset's use of it.
 
-**[2020 confirmed]** Loader layouts (struct offset of each key's slot) were recovered for the overtake, blocking,
-alongside, ERS, allow-to-pass, merge-rate, offset-variation, race-start and heat-vision groups (loaders
-`0x1401BC990`, `0x1401BC470`, `0x1401D34B0`, `0x1401BC200`, `0x1401BD2F0`, `0x1401D2FA0`, `0x1401D3E00`,
-`0x1401BD7E0`, `0x1401BCE80`, `0x1401E5E80`, per car `0x1401D9970`, per driver `0x140B0D150`). Mapping every key to
-its reading code in F1 2020 was not finished; it is the natural next step if a key's meaning is in doubt.
+### Which code reads each key (F1 2020)
+
+**[2020 confirmed]** `data/f1_2020/key_readers_2020.csv` lists all 211 racecraft keys F1 2020 has (207 shared with
+2021 plus the four 2020-only buffer keys): the loader, the block and offset of its slot, and the functions that read
+it. The F1 2020 AI car is laid out like F1 2021's, which was verified in the set-up loop at `0x1401E84F6`:
+`+0x198` points to the car config block, `+0x1A0..+0x3A7` holds a copy of the driver's 65 config slots, and `+0x3A8`
+points to the heat-vision block. 2021 has the same scheme with 70 driver slots and heat vision at `+0x3D0`.
+`data/f1_2020/loader_slots_2020.csv` has every loader's key-to-offset table (722 rows, not only AI) and
+`strings_2020_keys.tsv` has the 4,078 dotted key strings in the exe with the functions that use them.
+
+| Group | Keys | Read (traced) | Unverified candidates | No static reader |
+|---|---|---|---|---|
+| global (heat vision) | 55 | 30 | 0 | 25 |
+| per car | 91 | 45 | 0 | 46 |
+| per driver | 65 | 11 | 29 | 25 |
+
+"No static reader" usually means the value goes through a helper (graphs are often passed by pointer) or through a
+copy, not that it is unused. The per-driver candidates match by offset only, and some are certainly wrong (for example
+hits inside the characteristic set-up function), so treat them as leads.
+
+**[2020 confirmed, 2021 likely]** 16 keys that the F1 2021 catalogue lists without a reader are read in F1 2020, so
+they are very likely live in 2021 too:
+all ten `merge_rates.*` `blocking_starting/ending_merge_rate`, `max_merge_rate` and `max_merge_rate_for_drafting_ai/human`
+keys (one reader, `0x140194C40`, the heat-map merge step), `under_safety_car.large/small_follow_gap`,
+`merge_to_racing_line.safty_car_pull_out_time`, `overtake.side_switch_time_requirement_graph`,
+`traction_control.peak_slip_factor` and `downforce_loss.aero_reduction_scalar`. This matters because the racecraft
+presets touch the blocking merge rates.
 
 **[2020 confirmed]** The canned events code (`0x140256080`, `0x140256167`) and its keys are readable in F1 2020
 (`LockUps.<weather>.Pressure.Chance/Distance/FirstLapChance`, `Random.*`, `Min/MaxDuration`, `Faults`, `Failures`).
@@ -228,4 +251,8 @@ the placeholder.
 
 * F1 2020 is a different build. The F1 2021 code that uses these tables is protected and was not read or touched, so
   every "[2021 likely]" item stays a hypothesis until a test race backs it.
-* The F1 2020 exe and databases are not copied into the repo (game files); only scripts, notes and the diff table are.
+* The F1 2020 exe and databases are not copied into the repo (game files); only scripts, notes and tables are. A private
+  archive of what was used (the exe, `gamedatabases.bin`, its decoded dump and the full string table) is kept in the
+  project's shared files under `f1_2020/archive/`, so the F1 2020 install itself is no longer needed for this work.
+  Not archived: F1 2020's ERP assets (track AI zone markups, AI pace curves) and the encrypted `game.dat`; F1 2021 has
+  its own versions of the ERP data, which the mod already uses.
