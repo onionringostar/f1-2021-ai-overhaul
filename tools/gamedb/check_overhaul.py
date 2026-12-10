@@ -18,6 +18,7 @@ Exit code 0 = all checks passed.
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gamedb as g  # noqa: E402
@@ -38,9 +39,9 @@ def main(argv):
     problems = []
 
     data = patched.encode()
-    tmp = argv[1] + ".check.tmp"
+    fd, tmp = tempfile.mkstemp(suffix=".bin")  # system temp folder, never next to the game or the backup
     try:
-        with open(tmp, "wb") as f:
+        with os.fdopen(fd, "wb") as f:
             f.write(data)
         again = g.GameDB(tmp)
         if again.encode() != data:
