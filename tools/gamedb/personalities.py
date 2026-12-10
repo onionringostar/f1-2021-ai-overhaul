@@ -85,7 +85,10 @@ def find_db(game_dir):
     return gamedb.GameDB(os.path.join(game_dir, gamedb.DB_REL))
 
 
-def build(traits_csv, out_txt, game_dir=None):
+def build(traits_csv, out_txt, game_dir=None, bias=None):
+    """bias: optional {trait: shift} added to EVERY driver's trait before the factors are computed (clamped to
+    -1..+1). It keeps the differences between drivers and moves the whole field, e.g. {"risk": -0.2}."""
+    bias = bias or {}
     stock = find_db(game_dir)
     rows = []
     with open(traits_csv, encoding="utf-8") as f:
@@ -101,7 +104,7 @@ def build(traits_csv, out_txt, game_dir=None):
             continue
         factors = {}
         for trait, pairs in MAP.items():
-            t = max(-1.0, min(1.0, float(r.get(trait) or 0)))
+            t = max(-1.0, min(1.0, float(r.get(trait) or 0) + bias.get(trait, 0.0)))
             for setting, w in pairs:
                 factors[setting] = factors.get(setting, 1.0) * (1 + w * t)
         out.append("# %s: %s" % (drv, (r.get("note") or "").strip()))
@@ -133,7 +136,17 @@ def build(traits_csv, out_txt, game_dir=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    # optional trailing --bias trait=shift options, e.g. --bias risk=-0.2 --bias defend=0.3
+    args, bias, i = [], {}, 1
+    while i < len(sys.argv):
+        if sys.argv[i] == "--bias" and i + 1 < len(sys.argv):
+            k, v = sys.argv[i + 1].split("=")
+            bias[k] = float(v)
+            i += 2
+        else:
+            args.append(sys.argv[i])
+            i += 1
+    if len(args) not in (2, 3):
         print(__doc__)
         sys.exit(2)
-    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    build(args[0], args[1], args[2] if len(args) > 2 else None, bias)
