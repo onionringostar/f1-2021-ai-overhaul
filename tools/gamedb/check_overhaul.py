@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Audit a full-overhaul build against the project rules, before it goes near the game.
+
+    python tools/gamedb/check_overhaul.py STOCK.bin PRESET...
+
+Builds the presets on top of the stock database in memory (nothing is written) and checks:
+  * the result re-reads cleanly (encode -> decode round trip, byte identical);
+  * nothing scripted or lap-gated is switched ON or raised: canned_events Accidents (SpinOut/SideSwipe) and every
+    MinimumLapCount must end at their stock value or lower / zero;
+  * the human driver slot (default_driver = entrants.drivers.driver_1) is untouched;
+  * every driver_characteristics value is inside 0..1 and the 20 F1 2021 race drivers do not all share one value
+    for any characteristic (driver differences kept);
+  * no number outside canned_events changes by more than x3 or below x0.33 of stock (catches typos; canned events
+    are covered by the rule above: natural_mistakes deliberately zeroes scripted spin-outs and multiplies lock-up odds);
+  * in-race lap-time variations are between 0.5 and 3 s.
+Exit code 0 = all checks passed.
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gamedb as g  # noqa: E402
+
+GRID_2021 = ("lewis_hamilton valtteri_bottas max_verstappen sergio_perez lando_norris daniel_ricciardo charles_leclerc "
+             "carlos_sainz-jr pierre_gasly yuki_tsunoda fernando_alonso esteban_ocon sebastian_vettel lance_stroll "
+             "kimi_raikkonen antonio_giovinazzi george_russell nicholas_latifi mick_schumacher nikita_mazepin").split()
+CHARS = ("aggression", "control", "mistakes", "reaction_speed", "speed_in", "speed_out")
+
+
+def main(argv):
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
+    stock = g.GameDB(argv[1])
+    patched, changes = g.apply_presets(stock, argv[2:], verbose=False)
+    names = {g.fnv(n): n for n, _, _, _ in changes}
+    problems = []
+
+    data = patched.encode()
+    tmp = argv[1] + ".check.tmp"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(data)
+        again = g.GameDB(tmp)
+        if again.encode() != data:
+            problems.append("round trip of the patched database is not byte identical")
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+    for name, old, new, src in changes:
+        low = name.lower()
+        if name.startswith("entrants.drivers.driver_1."):
+            problems.append("human slot changed: %s (%s)" % (name, src))
+        if "canned_events" in low and (".accidents." in low or "minimumlapcount" in low):
+            try:
+                if float(new) > float(old):
+                    problems.append("scripted/lap-gated value raised: %s %s -> %s (%s)" % (name, old, new, src))
+            except ValueError:
+                problems.append("scripted/lap-gated value changed: %s (%s)" % (name, src))
+        if "canned_events" not in low and re.fullmatch(r"-?[0-9.]+", old or "") and re.fullmatch(r"-?[0-9.]+", new or ""):
+            a, b = float(old), float(new)
+            if a != 0 and not (0.33 <= b / a <= 3.0):
+                problems.append("big jump %s %s -> %s (%s)" % (name, old, new, src))
+        if "lap_time_variations" in name and name.endswith(".value") and not 0.5 <= float(new) <= 3.0:
+            problems.append("lap-time variation out of range: %s = %s" % (name, new))
+
+    for c in CHARS:
+        vals = []
+        for d in GRID_2021:
+            slot = patched.element_by_id("entrants.drivers.driver_", d)
+            v = float(patched.get("%s.driver_characteristics.%s" % (slot, c)))
+            if not 0.0 <= v <= 1.0:
+                problems.append("%s %s = %s outside 0..1" % (d, c, v))
+            vals.append(v)
+        if len(set(vals)) < 5:
+            problems.append("characteristic %s has fewer than 5 distinct values on the 2021 grid" % c)
+
+    print("%d values changed by %s" % (len(changes), ", ".join(os.path.basename(p) for p in argv[2:])))
+    for p in problems:
+        print("PROBLEM: " + p)
+    print("check_overhaul: %s" % ("OK" if not problems else "%d problem(s)" % len(problems)))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

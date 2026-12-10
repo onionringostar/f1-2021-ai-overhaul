@@ -45,6 +45,11 @@ def main():
     assert p.get("entrants.drivers.driver_0.ai_driver_config.exit_fallibility.throttle_error_practice").startswith(
         "@v2@minx:0,maxx:1,miny:-0.5,maxy:0.5,")
     assert p.get("entrants.drivers.driver_0._metadata_") == "lewis_hamilton"
+    # a value set to its own stock number keeps the stock text (no format-only change, e.g. "16" -> "16.0")
+    with open(preset, "w") as f:
+        f.write("@lewis_hamilton.blocking.max_blocking_distance = 16\n@max_verstappen.blocking.max_blocking_distance *= 1\n")
+    _, same = g.apply_presets(db, [preset], verbose=False)
+    assert same == [], same
     print("gamedb self-test OK (%d changes)" % len(changes))
 
 

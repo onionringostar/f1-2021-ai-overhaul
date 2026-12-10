@@ -64,6 +64,7 @@ except the one zone entry.
 - INSTALL_OPEN_ALL_TRACKS.bat / INSTALL_BALANCED_ALL_TRACKS.bat: back up and patch all 24 tracks
 - RESTORE_ORIGINAL_FILES.bat: put every original back
 - INSTALL_FULL_OVERHAUL.bat: aware racecraft + personalities + natural mistakes in one install
+- INSTALL_FULL_OVERHAUL_V2.bat / INSTALL_FULL_OVERHAUL_V3.bat: the v2 and v3 refinements (v3 = v2 + real-form ratings for Tsunoda, Mick Schumacher and Mazepin + bigger in-race pace swings, line variety and exit slides from F1 2020's values; see docs/PRESETS_V3.md)
 - INSTALL_RACECRAFT_AWARE.bat: back up gamedatabases.bin and install the aware racecraft preset (game closed); RESTORE_GAME_DATABASE.bat puts the original back
 - INSTALL_PERSONALITIES.bat / INSTALL_RACECRAFT_AND_PERSONALITIES.bat: install driver personalities alone or with the aware preset (one install replaces the previous one)
 - RACECRAFT_DUMP.bat / RACECRAFT_APPLY.bat / RACECRAFT_RESTORE.bat: read, change, undo the global AI settings in the running game

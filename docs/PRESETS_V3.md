@@ -1,0 +1,74 @@
+# Full overhaul v3 (2026-12-10)
+
+v3 = v2 plus what the F1 2020 study (docs/F1_2020_FINDINGS.md, data/f1_2020/key_readers_2020.csv) showed. It is built
+the same way as v2: every install starts again from the backed-up stock `gamedatabases.bin`, so v1, v2 and v3 replace
+each other and `RESTORE_GAME_DATABASE.bat` undoes any of them.
+
+Install: `INSTALL_FULL_OVERHAUL_V3.bat` (game closed). It regenerates `personalities_v3.txt`, runs the rules check
+`tools/gamedb/check_overhaul.py` on the whole build, then installs:
+
+| File | What | New in v3 |
+|---|---|---|
+| `racecraft_aware_v2.txt` | awareness, room when defending and alongside | no (same as v2) |
+| `personalities_v3.txt` | per-driver traits (v2 table, risk -0.2, defend +0.3) | real-form ratings for 3 drivers |
+| `variety_v1.txt` | wet/slide spread by control, more race-pace shapes | no |
+| `natural_mistakes_v1.txt` | scripted spin-outs off, pressure lock-ups up by track | no |
+| `organic_v3.txt` | bigger in-race swings, line variety, exit slides | yes |
+
+v3 against v2: 314 values (sha256 of the stock-built v3 database `3200e188...e867`; v2 `c6cd1893...9610`).
+
+## 1. Placeholder drivers get real-form ratings
+
+Stock F1 2021 gives Yuki Tsunoda 1.0 on all six `driver_characteristics` (rated like the best driver on the grid) and
+Mick Schumacher and Nikita Mazepin 0.5 on all six. These ratings feed the difficulty maps at every slider value
+(following gap, room alongside, braking point, corner speed, throttle timing, exit errors), so in stock Tsunoda
+brakes and corners like Hamilton. v2 could only nudge the placeholder.
+
+`mod/gamedb/driver_base_ratings_v3.csv` sets absolute values next to comparable drivers' stock ratings, then the
+personality traits are added on top as for everyone else (`personalities.py --base`):
+
+| Driver | aggression | control | mistakes | reaction | speed_in | speed_out | stock |
+|---|---|---|---|---|---|---|---|
+| yuki_tsunoda | 0.874 | 0.661 | 0.55 | 0.75 | 0.76 | 0.75 | all 1.0 |
+| mick_schumacher | 0.65 | 0.65 | 0.60 | 0.70 | 0.62 | 0.66 | all 0.5 |
+| nikita_mazepin | 0.708 | 0.46 | 0.40 | 0.576 | 0.50 | 0.55 | all 0.5 |
+
+For comparison (stock): Gasly 0.85/0.77/0.70/0.65/0.87/0.82, Latifi 0.70/0.60/0.70/0.70/0.57/0.67,
+Stroll 0.50/0.62/0.60/0.60/0.55/0.70. Tsunoda is now quick but behind Gasly, brave, and the least tidy of the
+AlphaTauri pair; Mick is clearly quicker and steadier than Mazepin; Mazepin is the slowest and least in control,
+with aggressive, unpredictable defending. All other drivers are exactly as in v2.
+
+## 2. Organic variety (organic_v3.txt)
+
+Three values that F1 2021 narrowed compared with F1 2020, moved back toward F1 2020's shipped values. Each one only
+widens a random spread the game already rolls; none is tied to a lap or an event.
+
+1. **In-race lap-time variation, 2.0 s on every track** (stock 2021: 1.0 Austria to 1.9 Abu Dhabi on 18 tracks;
+   F1 2020: 2.0 everywhere). Each AI car's race-pace shape times this value moves its target lap time, and the game
+   turns that into a new difficulty ratio for that car alone, live. A car in a bad spell is slower and also races
+   more cautiously; a car in a good spell closes in and attacks. Largest swing is about 0.4 s a lap.
+2. **Line variety into corners** (per driver, live reader `0x14023A8CF`): `offset_limit_at_corner_start` 0.16 -> 0.22 m
+   and `offset_limit_blend_distance` 300 -> 250 m (F1 2020: 0.25 / 200). Cars reach corners on slightly different
+   lines, so side-by-side moments and switchbacks start on their own. The human-car slot is left stock.
+3. **Corner-exit throttle errors at high grip** (per car type, live reader `0x140217610`): the dry graph's
+   high-grip end 0.275/0.175/0.15 -> 0.30/0.25/0.22 (F1 2020 reaches 0.36-0.48). Who slides is still decided per
+   driver by the control rating and the consistency trait; the size of each error is a random roll.
+
+Considered and left out: F1 2020's `blocking_offset_from_car_behind` (fixed 1.2 vs 2021's speed graph) and the 2020
+blocking merge rates. 2021 has no confirmed reader for the merge rates, and the blocking offset changes how defenders
+place the car on straights, which the v2 tests flagged as already weak; it needs its own test.
+
+## 3. Checks done (no game launched)
+
+* Built from the backed-up stock database (sha256 `f14e5178...`, build 1.18.874931); stock round trip byte identical.
+* v3 build re-reads byte identical (`gamedb.py verify`).
+* `check_overhaul.py`: OK for v2 and v3 (nothing scripted or lap-gated raised, human slot untouched, all ratings in
+  0..1, grid ratings still spread, no accidental big jumps, lap-time variations 0.5-3 s).
+* `test_gamedb.py`: OK, including the new rule that a value set to its own stock number keeps the stock text.
+* v2's build is unchanged by the tool changes (same sha256 as before).
+
+## 4. What to look for in test races
+
+Compare with v2 on the same track and slider: lap-time spread between AI cars over the race (logger), how often AI
+cars run side by side into corners, number of solo exit slides and the incidents they cause, and where Tsunoda,
+Mick Schumacher and Mazepin finish relative to their team-mates.

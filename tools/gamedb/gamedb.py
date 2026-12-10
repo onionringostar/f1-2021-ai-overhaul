@@ -189,11 +189,19 @@ def scale_graph(text, op, k):
     return "@v2@minx:%s,maxx:%s,miny:%s,maxy:%s,%s" % (minx, maxx, fmt_number(lo, 1), fmt_number(hi, 1), pts)
 
 
+def same_number(text, stock):
+    """Keep the stock text when a number keeps its value (e.g. "2" and "2.0"): no format-only changes."""
+    try:
+        return stock if float(text) == float(stock) else text
+    except ValueError:
+        return text
+
+
 def new_value(stock_rec, op, arg):
     typ, stock = stock_rec.type, stock_rec.value.decode("utf-8")
     if op == "=":
         if typ in INT_TYPES + (1,):
-            return fmt_number(float(arg), typ)
+            return same_number(fmt_number(float(arg), typ), stock)
         if typ in (5, 6):
             if arg.lower() not in ("true", "false"):
                 raise ValueError("bool value must be True or False")
@@ -205,7 +213,7 @@ def new_value(stock_rec, op, arg):
     if typ not in INT_TYPES + (1,):
         raise ValueError("%s needs a number, but the value type is %s" % (op, TYPE_NAMES.get(typ, typ)))
     x = float(stock)
-    return fmt_number(x * k if op == "*=" else x + k, typ)
+    return same_number(fmt_number(x * k if op == "*=" else x + k, typ), stock)
 
 
 LINE_RE = re.compile(r"^\s*(\S.*?)\s*(\*=|\+=|=)\s*(.*?)\s*$")  # names may contain spaces ("Per-race DNF")

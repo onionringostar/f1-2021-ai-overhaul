@@ -1,0 +1,28 @@
+# Organic variety v3 (2026-12-10): three values F1 2021 narrowed compared with F1 2020 (docs/F1_2020_FINDINGS.md),
+# moved back toward F1 2020's shipped values. Nothing here is scripted or tied to a lap number: each one only widens
+# the random spread the game already rolls for every car, every lap, every race. Apply with variety_v1.txt.
+#
+# 1) In-race pace and racecraft swings. Each AI car follows its race-pace shape (variety_v1 adds more shapes to the
+#    pool); the shape's offset x this value (seconds) moves that car's target lap time, and the game turns the new
+#    target into a new difficulty ratio for that car alone, live (F1 2020 code, 0x14025817C). So a car in a bad
+#    spell is slower AND keeps bigger gaps / brakes earlier; a car in a good spell closes in and attacks.
+#    F1 2020: 2.0 s on every track. F1 2021 stock: default 2.0, but 1.0 (Austria) to 1.9 (Abu Dhabi) on the 18
+#    tracks it lists. Back to 2.0 everywhere (largest swing about 0.4 s a lap at Bahrain, slider 100).
+ai.driver_variation.in_race.lap_time_variations.lap_time_variations_*.value = 2.0
+#
+# 2) Line variety near corners (per driver; reader 0x14023A8CF). How far from the racing line a car may still be
+#    when it reaches a corner, and over what distance it blends back. F1 2020: 0.25 m / 200 m; F1 2021: 0.16 / 300.
+#    Halfway-plus toward 2020: cars arrive at corners on slightly different lines, so side-by-side moments and
+#    switchbacks happen on their own. Each driver's own max_offset (personalities, "consist" trait) still applies.
+entrants.drivers.driver_*.ai_driver_config.offset_variation.offset_limit_at_corner_start = 0.22
+entrants.drivers.driver_*.ai_driver_config.offset_variation.offset_limit_blend_distance = 250
+entrants.drivers.driver_1.ai_driver_config.offset_variation.offset_limit_at_corner_start = 0.16   # default_driver (human cars) stays stock
+entrants.drivers.driver_1.ai_driver_config.offset_variation.offset_limit_blend_distance = 300
+#
+# 3) Corner-exit throttle errors at high grip (per car type; reader 0x140217610). Largest exit throttle error by
+#    grip, dry. F1 2021 drops it to 0.15-0.175 at full grip (F1 2020: 0.36-0.48), which is a big part of the
+#    "on rails" feel. Raise only the high-grip end to 0.22-0.25; the mid-grip peak is unchanged. Who actually slides
+#    is still decided per driver by the control rating (difficulty map throttle_exit_fallibility) and the
+#    "consist" trait, and how big each error is stays a random roll. The wet graph is unchanged (2021 is already
+#    above 2020 there).
+entrants.vehicles.vehicle_*.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry = @v2@minx:0,maxx:1,miny:0,maxy:1,0:0,0:0,0.4:0.275,0.6:0.325,0.8:0.3,1:0.25,1:0.22
