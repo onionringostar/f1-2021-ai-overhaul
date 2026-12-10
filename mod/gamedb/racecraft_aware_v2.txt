@@ -1,0 +1,37 @@
+# Racecraft "aware" v2 (2026-12-10): v1.1 plus changes from the first test races (Bahrain x2 per preset, Monza stock x1).
+# Test notes: "AI not defending on straights and cutting into me on corner passes" (aware_pers), "too aggressive in
+# corner overtakes causing contact" (full). Changes against v1.1:
+#  - safe_blocking_distance x1.15 -> x1.05: v1.1 made cars wait for a bigger gap before covering, which fits the
+#    "does not defend" note. Room to leave (need_to_leave_space_offset x1.25) is kept.
+#  - alongside_space_factor (difficulty map 1, driven by aggression): more room given when side by side, everybody a
+#    little, the spread between timid and aggressive drivers is kept (stock corners 1.5/1.25/1.15/1.0).
+#  - pull_out_avoidance_level 0.5 -> 0.55: a bit more care before pulling out to pass or defend (confirmed readers).
+# No overtaking aggression, pace, ERS or lock-up values are lowered here.
+# Racecraft "aware" v1.1: global and car-type settings only (per-driver personalities are separate).
+# v1.1 (2026-12-05, checked against docs/ENGINE_AI_REFERENCE.md): dropped the side-swipe merge rate (only used by the
+# scripted side-swipe event, which natural_mistakes turns off) and collision_assistance (contact physics, not AI
+# decisions); added the lap-1 defending gap and the side clearance graph, both with confirmed readers in the AI code.
+# Aim: fewer avoidable contacts and more room left when defending, WITHOUT lowering aggression.
+# No overtaking, attack timing, ERS or speed values are touched.
+# Format: name *= factor (relative to stock), name = value. Works with tools/gamedb/gamedb.py (on disk)
+# and tools/racecraft/f1_racecraft.py (live, in memory). Stock values: mod/gamedb/stock_racecraft_values.txt
+#
+# 1) Look further ahead for other cars and keep a bigger personal safety bubble (global heat vision)
+ai.heat_vision_settings.vehicle_awareness_time *= 1.25          # 4 s -> 5 s
+ai.heat_vision_settings.vehicle_analysis_buffer *= 1.5          # 0.1 -> 0.15
+ai.heat_vision_settings.vehicle_danger_space *= 1.3             # 0.25 -> 0.325
+#
+# 2) Defending: leave a car's width of room and only block when safely ahead (every car type)
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.need_to_leave_space_offset *= 1.25   # 2 -> 2.5
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance *= 1.05       # 1.75 -> 1.84 (v1: x1.15; test feedback: AI stopped defending on straights)
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance_at_race_start *= 1.15   # 1.5 -> 1.725 (lap-1 squeezes; read by the blocking code 0x1401EADDB), unchanged
+#
+# 3) A little more side clearance to other cars at every speed (read by 0x1401FBBE0)
+ai.heat_vision_settings.vehicle_buffer *= 1.1                   # 0.40-0.30 -> 0.44-0.33 of a car width
+
+# 4) v2: more room alongside, a bit more care when pulling out
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficulty_high_characteristic_mapping = 1.08   # stock 1.0
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficulty_low_characteristic_mapping = 1.22    # stock 1.15
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_high_characteristic_mapping = 1.30    # stock 1.25
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_low_characteristic_mapping = 1.55      # stock 1.5
+ai.heat_vision_settings.pull_out_avoidance_level *= 1.1                                                                    # 0.5 -> 0.55
