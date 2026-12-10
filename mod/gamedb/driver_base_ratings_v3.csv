@@ -1,0 +1,12 @@
+# Absolute driver_characteristics (0..1, same scale as the stock game) for F1 2021 race drivers whose stock ratings
+# are placeholders: yuki_tsunoda ships with 1.0 on everything (rated like the best driver on the grid), mick_schumacher
+# and nikita_mazepin with 0.5 on everything. Values are set against the stock ratings of comparable drivers and the
+# drivers' real 2021 form (sources: docs/DRIVER_PERSONALITIES.md). The personality traits (personality_traits.csv) are
+# then added on top by tools/gamedb/personalities.py --base, exactly as for every other driver.
+# Reference stock values: gasly 0.85/0.77/0.70/0.65/0.87/0.82, norris 0.75/0.85/0.70/0.85/0.79/0.84,
+# latifi 0.70/0.60/0.70/0.70/0.57/0.67, stroll 0.50/0.62/0.60/0.60/0.55/0.70, giovinazzi 0.85/0.60/0.55/0.80/0.79/0.67.
+# Higher "mistakes" = fewer mistakes on the stock scale (hamilton 0.9, giovinazzi 0.55). It feeds no behaviour map.
+driver,aggression,control,mistakes,reaction_speed,speed_in,speed_out,note
+yuki_tsunoda,0.85,0.70,0.55,0.75,0.76,0.75,rookie: quick over one lap but behind Gasly on race pace; brave on the brakes; crashes and spins (Imola quali; Baku)
+mick_schumacher,0.65,0.68,0.60,0.70,0.62,0.66,rookie: beat Mazepin clearly on pace; steady in races; big crashes in practice and qualifying (Monaco; Jeddah)
+nikita_mazepin,0.72,0.52,0.40,0.60,0.50,0.55,rookie: slowest on the grid; frequent spins; unpredictable moves when defending

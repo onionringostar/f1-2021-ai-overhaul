@@ -6,6 +6,13 @@
 With GAME_DIR (or the backup in backups/gamedb), the driver_characteristics ratings are also written: they need the
 stock values to stay inside 0..1. Without it only the ai_driver_config lines are produced.
 
+Options (after the positional arguments):
+    --bias TRAIT=SHIFT   add SHIFT to every driver's trait (keeps the differences, moves the whole field)
+    --base FILE.csv      absolute driver_characteristics for drivers whose stock ratings are placeholders
+                         (columns: driver, aggression, control, mistakes, reaction_speed, speed_in, speed_out, note).
+                         For those drivers all six ratings are written: the trait changes are added on top of the
+                         base values instead of the stock ones. Every other driver is unchanged.
+
 Each trait (-1..+1) moves a few of the driver's own entrants.drivers.driver_N.ai_driver_config.* values by a
 bounded factor of the STOCK value: factor = product over traits of (1 + weight * trait), clamped to
 [MIN_FACTOR, MAX_FACTOR]. All 120 stock drivers share identical values, so any difference you see between
@@ -73,6 +80,25 @@ CHAR_MAP = {
     "starts": [("reaction_speed", 0.08)],
 }
 CHAR_MIN, CHAR_MAX = 0.3, 1.0
+CHAR_NAMES = ("aggression", "control", "mistakes", "reaction_speed", "speed_in", "speed_out")
+
+
+def read_base(path):
+    """Absolute ratings table -> {driver: {characteristic: value}}."""
+    if not path:
+        return {}
+    with open(path, encoding="utf-8") as f:
+        lines = [l for l in f if not l.lstrip().startswith("#") and l.strip()]
+    out = {}
+    for r in csv.DictReader(lines):
+        vals = {}
+        for n in CHAR_NAMES:
+            v = float(r[n])
+            if not 0.0 <= v <= 1.0:
+                raise ValueError("%s %s = %s is outside 0..1" % (r["driver"], n, v))
+            vals[n] = v
+        out[r["driver"].strip()] = vals
+    return out
 HUMAN_SLOT_ID = "default_driver"  # entrants.drivers.driver_1: used by human-driven cars, always left stock
 
 
@@ -85,11 +111,14 @@ def find_db(game_dir):
     return gamedb.GameDB(os.path.join(game_dir, gamedb.DB_REL))
 
 
-def build(traits_csv, out_txt, game_dir=None, bias=None):
+def build(traits_csv, out_txt, game_dir=None, bias=None, base_csv=None):
     """bias: optional {trait: shift} added to EVERY driver's trait before the factors are computed (clamped to
     -1..+1). It keeps the differences between drivers and moves the whole field, e.g. {"risk": -0.2}."""
     bias = bias or {}
+    base = read_base(base_csv)
     stock = find_db(game_dir)
+    if base and stock is None:
+        raise SystemExit("--base needs GAME_DIR (or the stock backup) to find the driver slots")
     rows = []
     with open(traits_csv, encoding="utf-8") as f:
         lines = [l for l in f if not l.lstrip().startswith("#") and l.strip()]
@@ -120,13 +149,18 @@ def build(traits_csv, out_txt, game_dir=None, bias=None):
                 t = max(-1.0, min(1.0, float(r.get(trait) or 0)))
                 for name, w in pairs:
                     deltas[name] = deltas.get(name, 0.0) + w * t
-            for name in sorted(deltas):
+            names = CHAR_NAMES if drv in base else sorted(deltas)
+            for name in names:
                 key = "%s.driver_characteristics.%s" % (slot, name)
                 cur = stock.get(key)
                 if cur is None:
                     continue
-                new = max(CHAR_MIN, min(CHAR_MAX, float(cur) + deltas[name]))
-                if abs(new - float(cur)) >= 0.005:
+                start = base[drv][name] if drv in base else float(cur)
+                new = max(CHAR_MIN, min(CHAR_MAX, start + deltas.get(name, 0.0)))
+                if drv in base:
+                    out.append("entrants.drivers.driver_{%s}.driver_characteristics.%s = %.3f   # stock %s "
+                               "(placeholder), real-form base %.2f" % (drv, name, new, cur, start))
+                elif abs(new - float(cur)) >= 0.005:
                     out.append("entrants.drivers.driver_{%s}.driver_characteristics.%s = %.3f   # stock %s" % (
                         drv, name, new, cur))
         out.append("")
@@ -137,9 +171,12 @@ def build(traits_csv, out_txt, game_dir=None, bias=None):
 
 if __name__ == "__main__":
     # optional trailing --bias trait=shift options, e.g. --bias risk=-0.2 --bias defend=0.3
-    args, bias, i = [], {}, 1
+    args, bias, base_csv, i = [], {}, None, 1
     while i < len(sys.argv):
-        if sys.argv[i] == "--bias" and i + 1 < len(sys.argv):
+        if sys.argv[i] == "--base" and i + 1 < len(sys.argv):
+            base_csv = sys.argv[i + 1]
+            i += 2
+        elif sys.argv[i] == "--bias" and i + 1 < len(sys.argv):
             k, v = sys.argv[i + 1].split("=")
             bias[k] = float(v)
             i += 2
@@ -149,4 +186,4 @@ if __name__ == "__main__":
     if len(args) not in (2, 3):
         print(__doc__)
         sys.exit(2)
-    build(args[0], args[1], args[2] if len(args) > 2 else None, bias)
+    build(args[0], args[1], args[2] if len(args) > 2 else None, bias, base_csv)
