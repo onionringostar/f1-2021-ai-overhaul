@@ -77,6 +77,11 @@ From most global to most specific. Everything here is data in `gamedatabases.bin
 | Canned events | `canned_events.*` | per track | scripted spins, lock-ups, faults, failures |
 
 ### Difficulty maps (stock)
+> **Update 2026-12-10 (from F1 2020, whose exe is not protected):** the blend formula, the slider -> target lap time ->
+> difficulty ratio chain (per-track `tracks.Track_N.ai_difficulty_modifiers`), the AI weight cut above slider 100 and the
+> live per-car difficulty changes from in-race variation are traced in `docs/F1_2020_FINDINGS.md`
+> (confirmed in F1 2020, very likely the same in F1 2021).
+
 Each map turns the driver's characteristic and the difficulty into a factor, by blending four corners (inferred from the key names; the blend code is protected)
 (low/high difficulty x low/high characteristic). Stock corners (low-diff-low-char, low-diff-high-char,
 high-diff-low-char, high-diff-high-char):
