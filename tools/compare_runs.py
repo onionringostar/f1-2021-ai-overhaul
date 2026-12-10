@@ -7,7 +7,10 @@ M=[('contacts_AI_AI','AI-AI contacts (damage)'),('contacts_AI_player','AI-you co
    ('battles_1lap','Battles lasting a lap'),('side_by_side_seconds','Side-by-side seconds'),('solo_damage','Solo damage (walls, kerbs)'),('retirements','Retirements'),
    # logger v3: AI-only versions (anything involving the player car left out) and flashback count
    ('overtakes_after_lap1_AI_AI','AI-AI overtakes after lap 1'),('battles_1lap_AI_AI','AI-AI battles lasting a lap'),
-   ('side_by_side_seconds_AI_AI','AI-AI side-by-side seconds'),('solo_damage_AI','AI solo damage'),('flashbacks','Flashbacks (player)')]
+   ('side_by_side_seconds_AI_AI','AI-AI side-by-side seconds'),('solo_damage_AI','AI solo damage'),('flashbacks','Flashbacks (player)'),
+   # logger v4: lap-time pace (seconds); used to see what the AI Difficulty slider does to AI speed
+   ('ai_lap_median_s','AI median lap (s)'),('ai_lap_best_s','AI best lap (s)'),('ai_driver_median_spread_s','AI pace spread, slowest-fastest driver (s)'),
+   ('ai_driver_median_stdev_s','AI pace stdev between drivers (s)')]
 runs={}
 for f in glob.glob(os.path.join(logs,'*_summary.json')):
     s=json.load(open(f)); lab=s.get('label','?')
@@ -17,8 +20,10 @@ labels=sorted(runs,key=lambda l:('stock' not in l,l))
 if not labels: print('No runs yet in',logs); sys.exit()
 tracks=sorted({t for l in runs for t in runs[l]})
 V2={'battles_1lap','side_by_side_seconds'}  # changed definition in logger v2; older runs left out
+V4={'ai_lap_median_s','ai_lap_best_s','ai_driver_median_spread_s','ai_driver_median_stdev_s'}  # only logger v4+ records lap times
 def avg(lst,k):
     if k in V2: lst=[x for x in lst if x.get('logger_version',1)>=2]
+    if k in V4: lst=[x for x in lst if x.get(k) is not None]
     v=[x.get(k,0) for x in lst]; return sum(v)/len(v) if v else None
 out=['# Race logger comparison','','Values are averages per race. Runs per label and track: '+', '.join('%s %s=%d'%(l,t,len(runs[l].get(t,[]))) for l in labels for t in tracks),'']
 for scope in tracks+['ALL TRACKS']:

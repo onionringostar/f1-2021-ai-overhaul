@@ -10,6 +10,9 @@ What it measures (all inferred from telemetry, the game has no collision event i
   side_by_side = seconds two cars above 108 km/h spend overlapped (under 4 m apart along the track, 6 m apart in space)
   battle       = adjacent cars within 0.5 s for at least one full lap after lap 1 (per pair, per stint)
   retirement   = RTMT event
+  pace (logger v4) = completed lap times per car from the lap-data packet. AI laps 2+ with no pit visit are used (lap 1 is a
+                 standing start). Summary gets ai_lap_median_s, ai_lap_best_s, ai_driver_median_spread_s (slowest minus fastest
+                 AI driver median) and ai_driver_median_stdev_s, so AI pace can be compared between difficulty levels.
 """
 import socket, struct, sys, time, json, csv, os, math
 HDR=struct.Struct('<HBBBBQfIBB'); LAP=struct.Struct('<IIHHfffBBBBBBBBBBBBBBHHB'); DMG=struct.Struct('<4f4B4B15B')
@@ -22,7 +25,7 @@ CONTACT_M=6.0; DMG_STEP=2; BATTLE_GAP_S=0.5
 class Logger:
     def __init__(s,label):
         s.label=label; s.events=[]; s.names={}; s.ai={}; s.pos={}; s.lap={}; s.pit={}; s.dist={}
-        s.xyz={}; s.vel={}; s.dmg={}; s.track='unknown'; s.t=0; s.sbs={}; s.close={}; s.battles={}; s.active=set(); s.done=False
+        s.xyz={}; s.vel={}; s.dmg={}; s.laps=[]; s.pitted=set(); s.track='unknown'; s.t=0; s.sbs={}; s.close={}; s.battles={}; s.active=set(); s.done=False
     def name(s,i): return s.names.get(i,'car%d'%i)
     def kind(s,a,b):
         h=[not s.ai.get(x,1) for x in (a,b)]; return 'AI-player' if any(h) else 'AI-AI'
@@ -59,6 +62,10 @@ class Logger:
             for i in range(22):
                 f=LAP.unpack_from(data,o+i*43)
                 if i not in s.active: continue
+                if f[9]: s.pitted.add((i,f[8]))
+                prevlap=s.lap.get(i)
+                if prevlap is not None and f[8]==prevlap+1 and f[0]>0:  # lap prevlap just finished, f[0] is its time
+                    s.laps.append((i,prevlap,f[0],round(s.t,2),(i,prevlap) in s.pitted))
                 s.dist[i]=f[5]; new[i]=f[7]; s.lap[i]=f[8]; s.pit[i]=f[9]
             s.positions(new)
         elif pid==10:
@@ -90,6 +97,7 @@ class Logger:
         s.close={k:v for k,v in s.close.items() if v[0]<=st}
         s.battles={k:v for k,v in s.battles.items() if v<=st}
         s.pos={}; s.dmg={}; s.last_lap_t=st
+        s.laps=[l for l in s.laps if l[3]<=st]
         print('  flashback: session time %.1f -> %.1f, dropped %d events'%(s.t,st,len(dropped)))
         s.rewinds=getattr(s,'rewinds',[])+[{'from':round(s.t,1),'to':round(st,1),'dropped':len(dropped)}]
     def human(s,i): return i is not None and not s.ai.get(i,1)
@@ -117,6 +125,23 @@ class Logger:
                     st=s.close.pop(key); s.battles.pop(key,None)
             if dt>0 and 0<=gapm<4 and s.vel.get(a,0)>30 and s.vel.get(b,0)>30 and a in s.xyz and b in s.xyz and math.dist(s.xyz[a],s.xyz[b])<6:
                 s.sbs[key]=s.sbs.get(key,0)+dt
+    def pace(s):
+        """Lap-time summary. Only AI laps 2+ without a pit visit count; the player is reported separately."""
+        import statistics as st
+        by={}
+        for i,lap,ms,_,pit in s.laps:
+            if lap>=2 and not pit and ms>0: by.setdefault(i,[]).append(ms/1000.0)
+        ai=[i for i in by if not s.human(i) and s.ai.get(i,1)]
+        allai=[x for i in ai for x in by[i]]
+        meds={i:st.median(by[i]) for i in ai if len(by[i])>=2}
+        hum=[x for i in by if s.human(i) for x in by[i]]
+        r={'ai_laps_counted':len(allai),'ai_lap_median_s':round(st.median(allai),3) if allai else None,
+           'ai_lap_best_s':round(min(allai),3) if allai else None,
+           'ai_driver_median_spread_s':round(max(meds.values())-min(meds.values()),3) if len(meds)>=2 else None,
+           'ai_driver_median_stdev_s':round(st.pstdev(meds.values()),3) if len(meds)>=2 else None,
+           'ai_driver_medians_s':{s.name(i):round(v,3) for i,v in sorted(meds.items(),key=lambda kv:kv[1])},
+           'player_lap_median_s':round(st.median(hum),3) if hum else None}
+        return r
     def summary(s):
         c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
         return {'track':s.track,'label':s.label,'race_time_s':round(getattr(s,'tmax',s.t)),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
@@ -128,7 +153,7 @@ class Logger:
                 'side_by_side_seconds_AI_AI':round(sum(v for k,v in s.sbs.items() if not (s.human(k[0]) or s.human(k[1]))),1),
                 'solo_damage_AI':sum(1 for e in s.events if e['type']=='solo_damage' and e['car'] not in {s.name(i) for i in s.ai if s.human(i)}),
                 'player_involved':{t:c(t,'AI-player') for t in ('overtake','contact','collision_penalty','battle_1lap')},
-                'flashbacks':getattr(s,'flashbacks',0),'rewinds':getattr(s,'rewinds',[]),'logger_version':3}
+                'flashbacks':getattr(s,'flashbacks',0),'rewinds':getattr(s,'rewinds',[]),**s.pace(),'logger_version':4}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
 
