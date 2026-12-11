@@ -10,11 +10,11 @@ Status (2026-12-05): v3 built and checked offline (round trip, all names resolve
   room), `control` +0.06 x wet +0.03 x consist (exit throttle delay and error, wet and slide skill), `reaction_speed`
   +0.08 x starts. `speed_in`/`speed_out` (pace) and `mistakes` (direction unknown) are never touched. Many top drivers
   are already at 1.0, so for them only lowering is possible.
-- **Wet skill** (`mod/gamedb/variety_v1.txt`): the stock wet, slide and throttle-confidence maps are flat 1.0. Now
+- **Wet skill** (`mod/gamedb/variety.txt`): the stock wet, slide and throttle-confidence maps are flat 1.0. Now
   a low-control driver gets 0.94 wet ability, 0.90 slide and 0.92 throttle confidence, a high-control driver keeps 1.0.
   Combined with the new `wet` trait (2021 wet results and reputation, sources 12-13), Verstappen, Hamilton, Norris,
   Russell and Alonso are strongest in the rain; Mazepin, Latifi, Tsunoda and Mick Schumacher weakest.
-- **Race-pace shapes** (`variety_v1.txt`): every AI driver draws one of the developers' pace shapes at random each
+- **Race-pace shapes** (`variety.txt`): every AI driver draws one of the developers' pace shapes at random each
   race. 3 of the 5 flat shapes leave the race pool and 5 unused shapes join it (late peak, mid-race peak,
   poor start/better end, great start/drop-off, mid-race slump). Random per driver per race, never tied to a lap.
   The pool is global; the game has no per-driver pool.
@@ -47,7 +47,7 @@ fixed traits drawn from their name so the field is not identical.
 | starts | the eight `race_start.*reaction_time*` and `*bad_start*` bounds | 25 % |
 | ers | `ers_use.push_to_close_gap_battery_level`, `push_to_build_gap_battery_level` (0.6667) | 20 % |
 
-`tools/gamedb/personalities.py` turns the table into `mod/gamedb/personalities_v1.txt` (all changes are `*=` on the
+`tools/gamedb/personalities.py` turns the table into `mod/gamedb/personalities.txt` (all changes are `*=` on the
 stock value, every factor clamped to 0.6-1.4 so nobody becomes a caricature). Drivers not in the table stay stock.
 Each row cites its sources (numbers below). Examples: Raikkonen gained 46 places at starts in 2021, 20 more than anyone,
 so he has the best `starts`; Gasly lost the most places on lap 1 (31), so his `starts` is negative even though his racecraft

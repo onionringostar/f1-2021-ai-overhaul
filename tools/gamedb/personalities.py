@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a driver traits table into a gamedb preset of per-driver AI settings.
 
-    python tools/gamedb/personalities.py mod/gamedb/personality_traits.csv mod/gamedb/personalities_v1.txt [GAME_DIR]
+    python tools/gamedb/personalities.py mod/gamedb/personality_traits.csv mod/gamedb/personalities.txt [GAME_DIR]
 
 With GAME_DIR (or the backup in backups/gamedb), the driver_characteristics ratings are also written: they need the
 stock values to stay inside 0..1. Without it only the ai_driver_config lines are produced.

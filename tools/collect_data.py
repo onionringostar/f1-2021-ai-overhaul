@@ -1,66 +1,54 @@
-"""Self-service data collection kit for the F1 2021 AI overhaul. Python 3, standard library only, no Claude needed.
+"""AI Difficulty slider test for the F1 2021 AI overhaul. Python 3, standard library only, no Claude needed.
 
 Run COLLECT_DATA.bat (double-click). It walks you race by race:
-  - installs the right setup for each race (database presets and/or track zone files),
-  - starts the race logger for you and files its results under the right preset name,
+  - installs the right setup for each race (the overhaul build under test, or the original game),
+  - starts the race logger for you and files its results under the right name,
   - asks for a one-line impression after each race,
   - restores the original database and track files whenever it stops or finishes.
-Everything lands in  <project>\\collected\\ . Safe to stop (Ctrl+C or close the window) and run again: it resumes.
+Everything lands in  <project>\\collected_difficulty\\ . Safe to stop (Ctrl+C or close the window) and run again: it resumes.
 
   python tools/collect_data.py            normal run
   python tools/collect_data.py --dry-run  print what it would do, change nothing
   python tools/collect_data.py --status   show progress only
-  python tools/collect_data.py --difficulty   the AI Difficulty slider campaign (v2 overhaul at 60/80/100 on Bahrain),
-                                              results in collected_difficulty/ ; add --status / --dry-run as above
+
+The first campaign (stock / aware / aware_pers / full presets, Dec 2026) stopped after 9 races and is filed in collected\\;
+its v1 presets are in git history.
 """
 import os, sys, json, glob, time, shutil, hashlib, signal, subprocess, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-GAME = os.environ.get('F1_GAME', r'F:\Games\F1 2021')
-DIFF = '--difficulty' in sys.argv
-OUT = os.environ.get('F1_COLLECT', os.path.join(ROOT, 'collected_difficulty' if DIFF else 'collected'))
+sys.path.insert(0, HERE)
+import overhaul  # noqa: E402  (the one install/restore recipe)
+
+GAME = overhaul.GAME
+DIFF = True  # the slider test is the only campaign
+OUT = os.environ.get('F1_COLLECT', os.path.join(ROOT, 'collected_difficulty'))
 LOGS = os.path.join(ROOT, 'logs')
-EXE = 'F1_2021_dx12.exe'
+EXE = overhaul.EXE
 STOCK_SHA = 'f14e5178'
 DRY = '--dry-run' in sys.argv
 PY = sys.executable
-MOD = os.path.join(ROOT, 'mod', 'gamedb')
-P = lambda n: os.path.join(MOD, n)
+# The test started on the v2 build, so it stays on v2 to the end: same racecraft, variety and mistakes files as the
+# current overhaul, personalities regenerated without the v3 real-form ratings, no organic file. The generated
+# personalities file goes into the results folder, not mod/.
+V2_PERSONALITIES = os.path.join(OUT, 'personalities_v2.txt')
 DB_PRESETS = {
     'stock': [],
-    'aware': [P('racecraft_aware_v1.txt')],
-    'aware_pers': [P('racecraft_aware_v1.txt'), P('personalities_v1.txt'), P('variety_v1.txt')],
-    'full': [P('racecraft_aware_v1.txt'), P('personalities_v1.txt'), P('variety_v1.txt'), P('natural_mistakes_v1.txt')],
-    # the v2 refinement, same as INSTALL_FULL_OVERHAUL_V2.bat (personalities_v2.txt is generated first, see apply_setup)
-    'full_v2': [P('racecraft_aware_v2.txt'), P('personalities_v2.txt'), P('variety_v1.txt'), P('natural_mistakes_v1.txt')],
+    'full_v2': ['mod/gamedb/racecraft.txt', V2_PERSONALITIES, 'mod/gamedb/variety.txt', 'mod/gamedb/natural_mistakes.txt'],
 }
-ZONE_TRACKS = ['bahrain', 'monza', 'hungaroring']
-# (step id, label used for comparison, database preset, zones ('stock'/'open'), track, runs)
-STEPS = [
-    ('01_stock_bahrain',      'stock',      'stock',      'stock', 'bahrain',    2),
-    ('02_aware_bahrain',      'aware',      'aware',      'stock', 'bahrain',    2),
-    ('03_awarepers_bahrain',  'aware_pers', 'aware_pers', 'stock', 'bahrain',    2),
-    ('04_full_bahrain',       'full',       'full',       'stock', 'bahrain',    2),
-    ('05_stock_monza',        'stock',      'stock',      'stock', 'monza',      1),
-    ('06_stock_hungaroring',  'stock',      'stock',      'stock', 'hungaroring', 1),
-    ('07_open_bahrain',       'open',       'stock',      'open',  'bahrain',    1),
-    ('08_open_monza',         'open',       'stock',      'open',  'monza',      1),
-    ('09_open_hungaroring',   'open',       'stock',      'open',  'hungaroring', 1),
-]
-# AI Difficulty campaign (--difficulty). Same track, team, grid slot and laps in every race; only the AI Difficulty slider changes.
+# AI Difficulty campaign. Same track, team, grid slot and laps in every race; only the AI Difficulty slider changes.
 # The stock row is a control: it shows what the slider does without the mod, so the mod's own effect can be separated out.
 # Slider values 60 / 80 / 100 are about the game's Medium (59), Hard (79) and Legend (100) levels (difficulty.slider_to_level_conversion).
 # The label carries the slider value (zero padded so it sorts), the logger files each race under it and compare_runs groups by it.
+# (step id, label used for comparison, database preset, zones (always 'stock' here), track, runs)
 DIFF_LEVELS = {'D1_v2_d060': 60, 'D2_v2_d080': 80, 'D3_v2_d100': 100, 'D4_stock_d080': 80}
-DIFF_STEPS = [
+STEPS = [
     ('D1_v2_d060',    'v2_d060',    'full_v2', 'stock', 'bahrain', 2),
     ('D2_v2_d080',    'v2_d080',    'full_v2', 'stock', 'bahrain', 2),
     ('D3_v2_d100',    'v2_d100',    'full_v2', 'stock', 'bahrain', 2),
     ('D4_stock_d080', 'stock_d080', 'stock',   'stock', 'bahrain', 1),
 ]
-if DIFF:
-    STEPS = DIFF_STEPS
 RACE_SETUP = ("Grand Prix, the track named above, the same team every race, Damage Simulation on, Clear weather, "
               "start P10, 5 laps. Use exactly the same assists and settings in every race.")
 DIFF_QUESTIONS = """# Notes for Claude: AI Difficulty slider test (fill in when you are done, a few words each is plenty)
@@ -73,19 +61,6 @@ DIFF_QUESTIONS = """# Notes for Claude: AI Difficulty slider test (fill in when 
 
 # Per-race notes (added automatically as you go)
 """
-QUESTIONS = """# Notes for Claude (fill in when you are done, a few words each is plenty)
-
-1. Which race felt most natural, and which felt worst? (use the step names below)
-2. Did AI cars seem to see each other better (fewer touches, more room when passing)? Where?
-3. Did mistakes (lock-ups, running wide, spins) feel organic, or silly/too frequent/too rare?
-4. Any odd behaviour: cars stopping, queuing in a line, driving into the wall, ignoring blue flags, etc.?
-5. Did the game crash, freeze or fail to load at any point? Which race?
-6. Anything you changed on the PC while this ran (other mods, settings, updates)?
-
-# Per-race notes (added automatically as you go)
-"""
-
-
 def say(*a):
     print(*a, flush=True)
 
@@ -139,21 +114,9 @@ def sha_prefix(path):
     return h.hexdigest()
 
 
-def zones_have_manifest(preset):
-    d = os.path.join(ROOT, 'mod', 'zones_' + preset)
-    return all(os.path.exists(os.path.join(d, t + '_common.trackmarkup.bxml')) for t in ZONE_TRACKS)
-
-
 def restore_zones():
-    rc, _ = run([PY, 'tools/install_zones.py', 'uninstall', GAME], check=False)
-    if rc != 0 and not DRY:
-        bk = os.path.join(ROOT, 'backups', '2021_asset_groups')
-        if os.path.isdir(bk):
-            say('   Python restore failed, copying the saved originals back directly.')
-            shutil.copytree(bk, os.path.join(GAME, '2021_asset_groups'), dirs_exist_ok=True)
-            p = os.path.join(ROOT, 'backups', 'installed.json')
-            if os.path.exists(p):
-                os.remove(p)
+    if not DRY:
+        overhaul.restore_zones(GAME)
 
 
 def apply_setup(dbp, zones, state):
@@ -167,26 +130,15 @@ def apply_setup(dbp, zones, state):
         run([PY, 'tools/gamedb/gamedb.py', 'restore', GAME])
     else:
         if dbp == 'full_v2':
-            rc, _ = run([PY, 'tools/gamedb/personalities.py', 'mod/gamedb/personality_traits.csv', 'mod/gamedb/personalities_v2.txt', GAME,
-                         '--bias', 'risk=-0.2', '--bias', 'defend=0.3'])
-            if rc != 0:
-                return False
-        if dbp in ('aware_pers', 'full'):
-            # relative paths (cwd is the project folder) keep the generated file's header identical to the committed one
-            rc, _ = run([PY, 'tools/gamedb/personalities.py', 'mod/gamedb/personality_traits.csv', 'mod/gamedb/personalities_v1.txt', GAME])
-            if rc != 0:
-                return False
+            say('   $ (regenerate) ' + V2_PERSONALITIES)
+            if not DRY:
+                os.makedirs(OUT, exist_ok=True)
+                if overhaul.build_personalities(V2_PERSONALITIES, base=False, game=GAME) != 0:
+                    return False
         rc, _ = run([PY, 'tools/gamedb/gamedb.py', 'install', GAME] + DB_PRESETS[dbp])
         if rc != 0:
             return False
-    if zones == 'open':
-        if not zones_have_manifest('open') and not DRY:
-            run([PY, 'tools/build_zones.py', GAME, 'open', os.path.join(ROOT, 'mod', 'zones_open')] + ZONE_TRACKS)
-        rc, _ = run([PY, 'tools/install_zones.py', 'install', GAME, os.path.join(ROOT, 'mod', 'zones_open')] + ZONE_TRACKS)
-        if rc != 0:
-            return False
-    else:
-        restore_zones()
+    restore_zones()
     state['applied'] = key
     save_state(state)
     return True
@@ -195,7 +147,7 @@ def apply_setup(dbp, zones, state):
 def restore_everything(state):
     if game_running():
         say('\n!! F1 2021 is running, so I cannot restore the original files yet.')
-        say('   Close the game and run COLLECT_DATA.bat again (it restores first) or RESTORE_GAME_DATABASE.bat + RESTORE_ORIGINAL_FILES.bat.')
+        say('   Close the game and run COLLECT_DATA.bat again (it restores first) or RESTORE.bat.')
         return False
     say('\nRestoring the original database and track files...')
     run([PY, 'tools/gamedb/gamedb.py', 'restore', GAME], check=False)
@@ -208,7 +160,7 @@ def restore_everything(state):
     if s.startswith(STOCK_SHA):
         say('Original database is back (checksum %s...).' % s[:8])
         return True
-    say('!! The database checksum is %s..., expected %s... Run RESTORE_GAME_DATABASE.bat and tell Claude when you are back.' % (s[:8], STOCK_SHA))
+    say('!! The database checksum is %s..., expected %s... Run RESTORE.bat and tell Claude when you are back.' % (s[:8], STOCK_SHA))
     return False
 
 
@@ -235,7 +187,7 @@ def note(text):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'NOTES.md')
     if not os.path.exists(p):
-        open(p, 'w', encoding='utf-8').write(DIFF_QUESTIONS if DIFF else QUESTIONS)
+        open(p, 'w', encoding='utf-8').write(DIFF_QUESTIONS)
     with open(p, 'a', encoding='utf-8') as f:
         f.write(text + '\n')
 
@@ -397,8 +349,7 @@ def finish(state):
         'meta/    one JSON per race: which preset, zones, database checksum, auto-checks, summary numbers\n'
         'logs/    race logger output per race (events csv + summary json), comparison.md = averages per setup\n'
         'NOTES.md the person\'s impressions and questions (answer the questions at the top)\n'
-        'state.json progress. ' + ('Labels: v2_dNNN = v2 full overhaul at AI Difficulty slider NNN, stock_dNNN = original game at slider NNN (Bahrain).\n'
-                                  if DIFF else 'Labels: stock, aware, aware_pers, full (database presets, Bahrain) and open (track zones) vs stock.\n')
+        'state.json progress. Labels: v2_dNNN = v2 full overhaul at AI Difficulty slider NNN, stock_dNNN = original game at slider NNN (Bahrain).\n'
         % datetime.date.today())
     say('Please open  %s\\NOTES.md  and answer the questions at the top (a few words each).' % OUT)
 
@@ -416,7 +367,7 @@ def main():
     if not DRY:
         os.makedirs(OUT, exist_ok=True)
         if not os.path.exists(os.path.join(OUT, 'NOTES.md')):
-            open(os.path.join(OUT, 'NOTES.md'), 'w', encoding='utf-8').write(DIFF_QUESTIONS if DIFF else QUESTIONS)
+            open(os.path.join(OUT, 'NOTES.md'), 'w', encoding='utf-8').write(DIFF_QUESTIONS)
     try:
         wait_game_closed('I start by putting the original files back')
         if not DRY:

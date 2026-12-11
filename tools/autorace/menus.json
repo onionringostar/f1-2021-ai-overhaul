@@ -1,0 +1,21 @@
+{
+ "about": "Menu rules for autorace.py, learned on 2026-12-06 by stepping through the menus with the keyboard (mouse clicks do not register in F1 2021 menus). First rule whose 'when' patterns (regex, case-insensitive, matched against the OCR text joined with ' | ') all appear and whose 'unless' patterns do not, runs its 'do' actions: [key NAME (times)], [wait SECONDS], [call FUNCTION]. Path: title -> No network connection (Okay) -> Home tab -> F6 x2 to Solo -> Grand Prix tile -> Start new Grand Prix -> overwrite Accept -> F1 2021 series -> Custom Championship (round 1 Bahrain) -> team Haas -> driver Mazepin -> Grand Prix settings hub (checked by setup_gp_settings) -> Start Event -> grid START RACE. Never selects multiplayer, online, league or esports items.",
+ "rules": [
+  {"name": "title screen", "when": ["PRESS ANY BUTTON"], "do": [["key", "ENTER"]], "after": 5},
+  {"name": "no network dialog", "when": ["NO NETWORK CONNECTION", "OKAY"], "do": [["key", "ENTER"]], "after": 4},
+  {"name": "main menu home tab", "when": ["CONTINUE DRIVER|RETRY CONNECTION|SPLITSCREEN"], "unless": ["AIDEN JACKSON", "CREATE YOUR OWN"], "do": [["key", "F6"], ["wait", 1.5], ["key", "F6"]], "after": 3},
+  {"name": "solo tab, grand prix selected", "when": ["CREATE YOUR OWN RACE"], "do": [["key", "ENTER"]], "after": 4},
+  {"name": "solo tab, braking point selected", "when": ["AIDEN JACKSON"], "do": [["key", "RIGHT"]], "after": 2},
+  {"name": "overwrite dialog, accept selected", "when": ["OVERWRITE YOUR EXISTING GRAND PRIX", "ACCEPT"], "unless": ["CANCEL"], "do": [["key", "ENTER"], ["wait", 6], ["key", "ENTER"]], "after": 5},
+  {"name": "overwrite dialog, cancel selected", "when": ["OVERWRITE YOUR EXISTING GRAND PRIX"], "do": [["key", "UP"]], "after": 2},
+  {"name": "grand prix start new selected", "when": ["START A NEW GRAND PRI"], "do": [["key", "ENTER"]], "after": 3},
+  {"name": "grand prix saved game selected", "when": ["LAST PLAYED"], "do": [["key", "DOWN"]], "after": 2},
+  {"name": "custom championship bahrain", "when": ["CUSTOM CHAMPIONSHIP", "BAHRAIN"], "do": [["key", "ENTER"]], "after": 4},
+  {"name": "team select, haas selected", "when": ["SELECT A TEAM \\| URALKALI HAAS"], "do": [["key", "ENTER"]], "after": 4},
+  {"name": "team select, other team", "when": ["SELECT A TEAM"], "do": [["key", "RIGHT"]], "after": 1.5},
+  {"name": "driver select, mazepin", "when": ["SELECT A DRIVER", "MAZEPIN"], "do": [["key", "ENTER"]], "after": 4},
+  {"name": "driver select, other driver", "when": ["SELECT A DRIVER"], "do": [["key", "RIGHT"]], "after": 1.5},
+  {"name": "grand prix settings hub", "when": ["GRAN. PRIX.{0,4} SETTINGS|START.{0,2}EVENT|RACE STYLE"], "unless": ["STEERING ASSIST", "SESSION LENGTH", "RACE STARTS", "QUICK WEATHER"], "do": [["call", "setup_gp_settings"]], "after": 5},
+  {"name": "grid start race", "when": ["START RACE"], "unless": ["PAUSE MENU"], "do": [["key", "ENTER"]], "after": 8}
+ ]
+}

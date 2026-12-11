@@ -5,10 +5,10 @@
 # consist : steadier corner exits and line (negative = bigger random throttle errors and more line wander)
 # starts  : launch reaction and how often a start goes wrong
 # ers     : general battery aggressiveness (closing and building gaps)
-# wet     : wet-weather and slide skill, through the control rating and the wet maps in difficulty_variety_v1.txt (0 = stock)
+# wet     : wet-weather and slide skill, through the control rating and the wet maps in variety.txt (0 = stock)
 # Nothing here is scripted: the game draws every start, exit error and line offset at random from these ranges,
 # so the same driver behaves differently every race. Sources are listed by number at the end of docs/DRIVER_PERSONALITIES.md.
-# Edit freely, then run INSTALL_PERSONALITIES.bat (it regenerates mod/gamedb/personalities_v1.txt).
+# Edit freely, then run INSTALL.bat (it regenerates mod/gamedb/personalities.txt).
 driver,attack,risk,defend,consist,starts,ers,wet,note,sources
 lewis_hamilton,0.4,0.1,0.5,0.7,0.2,0.0,0.7,complete racer; patient but decisive; a few errors in 2021 (Imola gravel; Baku brake switch),1;4;12;13
 valtteri_bottas,-0.3,-0.3,-0.1,0.4,-0.4,-0.2,-0.2,tidy but reluctant attacker; poor launches cost him (Imola crash; Hungary T1 pile-up),1;4;12

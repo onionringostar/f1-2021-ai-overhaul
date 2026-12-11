@@ -33,8 +33,8 @@ the game database (FACT) or an inference to be checked by the test races (INFERE
 
 ## What the mod already changes in those maps (FACT, from the preset files)
 
-* `racecraft_aware_v2.txt`: raises the four `alongside_space_factor` corners to 1.30 / 1.22 / 1.08 / 1.55 (all four slider-dependent corners).
-* `variety_v1.txt`: lowers the *low characteristic* corners of wet_weather_ability, slide_confidence and throttle_confidence
+* `racecraft.txt` (was racecraft_aware_v2.txt): raises the four `alongside_space_factor` corners to 1.30 / 1.22 / 1.08 / 1.55 (all four slider-dependent corners).
+* `variety.txt`: lowers the *low characteristic* corners of wet_weather_ability, slide_confidence and throttle_confidence
   (0.94 / 0.90 / 0.92) at both low and high difficulty, so weak drivers are a bit worse at every slider value.
 * `personalities_v2.txt`: rewrites 176 `driver_characteristics.*` values (aggression, speed_in, speed_out, control, ...). Those are the
   *inputs* to the maps, so they shift how the slider treats each driver.
@@ -56,11 +56,11 @@ H4. The slider does not enable or disable the mod's per-driver `ai_driver_config
 Not claimed: the exact blend formula, whether 100 is the top of the blend (110 "ultimate" may extrapolate), or how the pace tier
 is picked. Those stay unknown unless the races show them.
 
-## The test (run by COLLECT_DIFFICULTY.bat, results in `collected_difficulty\`)
+## The test (run by COLLECT_DATA.bat, results in `collected_difficulty\`)
 
 Everything is the same in every race: Bahrain, Grand Prix, same team, start P10, 5 laps, Clear weather, Damage Simulation on, same
-assists. Only the AI Difficulty slider changes. The v2 full overhaul is installed (the same files INSTALL_FULL_OVERHAUL_V2.bat
-installs), the original track files are in place, and the kit restores the original database when it stops.
+assists. Only the AI Difficulty slider changes. The v2 full overhaul is installed (the test started on v2 and stays on it: `racecraft.txt`, `variety.txt`,
+`natural_mistakes.txt` and personalities regenerated without the v3 real-form ratings, written to `collected_difficulty\personalities_v2.txt`), the original track files are in place, and the kit restores the original database when it stops.
 
 | Step | Setup | Slider | Races |
 |---|---|---|---|
@@ -97,6 +97,6 @@ seconds, battles, solo damage, penalties, retirements) are unchanged, so levels 
 
 * `tools/test_logger_pace.py` feeds synthetic telemetry packets through the logger and checks the lap-time summary, pit-lap
   exclusion and flashback handling.
-* `collect_data.py --difficulty --dry-run` walks the whole campaign without touching the game or database.
+* `collect_data.py --dry-run` walks the whole campaign without touching the game or database.
 * The v2 database build (personalities generated with the v2 biases, then installed list) was reproduced against a copy of the
-  original database; the generated personalities file is byte-identical to the committed `personalities_v2.txt`.
+  original database; the generated personalities file is byte-identical to the old committed `personalities_v2.txt` (re-checked 2026-12-11 after the file clean-up).
