@@ -100,3 +100,32 @@ seconds, battles, solo damage, penalties, retirements) are unchanged, so levels 
 * `collect_data.py --dry-run` walks the whole campaign without touching the game or database.
 * The v2 database build (personalities generated with the v2 biases, then installed list) was reproduced against a copy of the
   original database; the generated personalities file is byte-identical to the old committed `personalities_v2.txt` (re-checked 2026-12-11 after the file clean-up).
+
+## Results (run on the PC 2026-12-10/11, Bahrain, 6 laps logged, v3 overhaul unless stock)
+
+**Data error:** `D3_v2_d100` run 1 was actually run at slider **110**, not 100 (set by accident). Its meta file still says 100. It is
+treated here as 110. The `D3` average below uses run 2 only for slider 100.
+
+| Setup (slider) | Races | AI median lap (s) | AI-AI contacts | AI-you contacts | AI-AI overtakes after lap 1 | AI-AI side-by-side s |
+|---|---|---|---|---|---|---|
+| v3, 60 | 2 | 95.4 (95.4, 95.3) | 0, 0 | 1, 4 | 16, 21 | 141, 89 |
+| v3, 80 | 2 | 92.9 (93.1, 92.7) | 0, 1 | 7, 3 | 29, 8 | 123, 114 |
+| v3, 100 | 1 (run 2) | 90.3 | 0 | 2 | 25 | 100 |
+| v3, 110 (by accident) | 1 (run 1) | 88.8 | 4 | 1 | 18 | 179 |
+| stock, 80 (control) | 1 | 93.2 | 1 | 4 | 13 | 161 |
+
+What this says (still small samples, 1-2 races per cell):
+
+* **H1 supported.** AI median lap falls with the slider: about 95.4 s at 60, 92.9 at 80, 90.3 at 100, 88.8 at 110. Roughly 1 s per
+  10 slider points at the top end. The spread between AI drivers stays around 3-6 s at every level.
+* **Mod vs stock at 80:** AI pace is almost the same (92.9 vs 93.2). So the mod does not change pace; the slider does.
+* **H2 partly supported.** AI-AI contacts rise at the top end (4 at 110, 0 at 60-80 on average 0.5), and the AI's overtakes after lap 1
+  rise with slider. Side-by-side seconds did not fall clearly with the slider (noisy).
+* **Feedback from the user (v3, at 100/110):** a late-braking dive on the inside at speed got no yield from the AI, which kept its line and turned in.
+
+### Fix applied in v4
+
+`too_fast_closing_speed_to_yield` (stock 11.176 m/s): above this closing speed the AI holds its line instead of yielding. A dive on the
+inside at speed is above it, so the AI turns in. Raised by 1.3x to 14.5 m/s, still inside the 8-15 range in `tools/engine_analysis/ai_key_notes.py`.
+**Inference, not tested in game.** It should make the AI give room to fast dives. It may also make the AI give way too easily
+when it is the one attacking. The next races must check both.

@@ -1,4 +1,4 @@
-# Racecraft "aware" v2 (2026-12-10): v1.1 plus changes from the first test races (Bahrain x2 per preset, Monza stock x1).
+# Racecraft "aware" v4 (2026-12-11; was v2 2026-12-10): v1.1 plus changes from the first test races (Bahrain x2 per preset, Monza stock x1).
 # Test notes: "AI not defending on straights and cutting into me on corner passes" (aware_pers), "too aggressive in
 # corner overtakes causing contact" (full). Changes against v1.1:
 #  - safe_blocking_distance x1.15 -> x1.05: v1.1 made cars wait for a bigger gap before covering, which fits the
@@ -27,6 +27,7 @@ entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance *=
 entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance_at_race_start *= 1.15   # 1.5 -> 1.725 (lap-1 squeezes; read by the blocking code 0x1401EADDB), unchanged
 #
 # 3) A little more side clearance to other cars at every speed (read by 0x1401FBBE0)
+ai.heat_vision_settings.too_fast_closing_speed_to_yield *= 1.3          # 11.176 -> 14.5 m/s (~52 km/h closing). Test feedback (v3, D3 at 100/110): a late-braking dive on the inside at speed got no yield and the AI turned in. Above this closing speed the AI holds its line; raising it makes the AI give room to fast dives. Inside the 8-15 range in ai_key_notes.py
 ai.heat_vision_settings.vehicle_buffer *= 1.1                   # 0.40-0.30 -> 0.44-0.33 of a car width
 
 # 4) v2: more room alongside, a bit more care when pulling out
