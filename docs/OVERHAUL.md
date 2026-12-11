@@ -1,19 +1,20 @@
-# Full overhaul v3 (2026-12-10)
+# The AI overhaul (current version: v3, 2026-12-10)
 
-v3 = v2 plus what the F1 2020 study (docs/F1_2020_FINDINGS.md, data/f1_2020/key_readers_2020.csv) showed. It is built
-the same way as v2: every install starts again from the backed-up stock `gamedatabases.bin`, so v1, v2 and v3 replace
-each other and `RESTORE_GAME_DATABASE.bat` undoes any of them.
+There is one overhaul and one set of files. `INSTALL.bat` installs it, `RESTORE.bat` puts the original game files back.
+A new version changes the files below in place and updates this page; old versions live only in git history
+(v1 and v2 files were removed on 2026-12-11). The recipe is in `tools/overhaul.py`.
 
-Install: `INSTALL_FULL_OVERHAUL_V3.bat` (game closed). It regenerates `personalities_v3.txt`, runs the rules check
-`tools/gamedb/check_overhaul.py` on the whole build, then installs:
+Install (game closed): `INSTALL.bat`. Every install starts again from the backed-up stock `gamedatabases.bin`, so
+installing twice never stacks. It regenerates `personalities.txt` from `personality_traits.csv` and
+`driver_base_ratings.csv`, runs the rules check `tools/gamedb/check_overhaul.py` on the whole build, then installs:
 
-| File | What | New in v3 |
+| File (`mod/gamedb/`) | What | Changed in v3 |
 |---|---|---|
-| `racecraft_aware_v2.txt` | awareness, room when defending and alongside | no (same as v2) |
-| `personalities_v3.txt` | per-driver traits (v2 table, risk -0.2, defend +0.3) | real-form ratings for 3 drivers |
-| `variety_v1.txt` | wet/slide spread by control, more race-pace shapes | no |
-| `natural_mistakes_v1.txt` | scripted spin-outs off, pressure lock-ups up by track | no |
-| `organic_v3.txt` | bigger in-race swings, line variety, exit slides | yes |
+| `racecraft.txt` | awareness, room when defending and alongside | no (same as v2) |
+| `personalities.txt` | per-driver traits (traits table, risk -0.2, defend +0.3) | real-form ratings for 3 drivers |
+| `variety.txt` | wet/slide spread by control, more race-pace shapes | no |
+| `natural_mistakes.txt` | scripted spin-outs off, pressure lock-ups up by track | no |
+| `organic.txt` | bigger in-race swings, line variety, exit slides | new |
 
 v3 against v2: 314 values (sha256 of the stock-built v3 database `3200e188...e867`; v2 `c6cd1893...9610`).
 
@@ -24,7 +25,7 @@ Mick Schumacher and Nikita Mazepin 0.5 on all six. These ratings feed the diffic
 (following gap, room alongside, braking point, corner speed, throttle timing, exit errors), so in stock Tsunoda
 brakes and corners like Hamilton. v2 could only nudge the placeholder.
 
-`mod/gamedb/driver_base_ratings_v3.csv` sets absolute values next to comparable drivers' stock ratings, then the
+`mod/gamedb/driver_base_ratings.csv` sets absolute values next to comparable drivers' stock ratings, then the
 personality traits are added on top as for everyone else (`personalities.py --base`):
 
 | Driver | aggression | control | mistakes | reaction | speed_in | speed_out | stock |
@@ -38,7 +39,7 @@ Stroll 0.50/0.62/0.60/0.60/0.55/0.70. Tsunoda is now quick but behind Gasly, bra
 AlphaTauri pair; Mick is clearly quicker and steadier than Mazepin; Mazepin is the slowest and least in control,
 with aggressive, unpredictable defending. All other drivers are exactly as in v2.
 
-## 2. Organic variety (organic_v3.txt)
+## 2. Organic variety (organic.txt)
 
 Three values that F1 2021 narrowed compared with F1 2020, moved back toward F1 2020's shipped values. Each one only
 widens a random spread the game already rolls; none is tied to a lap or an event.

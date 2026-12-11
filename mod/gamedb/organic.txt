@@ -1,8 +1,8 @@
 # Organic variety v3 (2026-12-10): three values F1 2021 narrowed compared with F1 2020 (docs/F1_2020_FINDINGS.md),
 # moved back toward F1 2020's shipped values. Nothing here is scripted or tied to a lap number: each one only widens
-# the random spread the game already rolls for every car, every lap, every race. Apply with variety_v1.txt.
+# the random spread the game already rolls for every car, every lap, every race. Apply with variety.txt.
 #
-# 1) In-race pace and racecraft swings. Each AI car follows its race-pace shape (variety_v1 adds more shapes to the
+# 1) In-race pace and racecraft swings. Each AI car follows its race-pace shape (variety.txt adds more shapes to the
 #    pool); the shape's offset x this value (seconds) moves that car's target lap time, and the game turns the new
 #    target into a new difficulty ratio for that car alone, live (F1 2020 code, 0x14025817C). So a car in a bad
 #    spell is slower AND keeps bigger gaps / brakes earlier; a car in a good spell closes in and attacks.

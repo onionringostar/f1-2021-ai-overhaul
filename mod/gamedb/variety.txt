@@ -1,6 +1,6 @@
 # Variety v1: global switches that let per-driver differences and race-to-race randomness show. Nothing is scripted.
-# Owned by the personalities work; apply together with personalities_v1.txt (the wet spread is driven by each
-# driver's control rating, which personalities_v1.txt sets from the "wet" and "consist" traits).
+# Owned by the personalities work; apply together with personalities.txt (the wet spread is driven by each
+# driver's control rating, which personalities.txt sets from the "wet" and "consist" traits).
 #
 # 1) Wet and slide skill. Stock: all four corners are 1.0, so every driver is equally good in the wet.
 #    Now a low-control driver gets less wet ability, slide and throttle confidence; a high-control driver keeps 1.0.

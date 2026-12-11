@@ -42,8 +42,7 @@ dump `research/exe_analysis/aigroups.txt` on the PC.
 - Only floats are changed unless `--as int/float` is given; text values are never touched.
 - Refuses to run if the lookup code is not where build 874931 has it.
 
-One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/gamedb/racecraft_aware_v1.txt`),
-`RACECRAFT_RESTORE.bat`.
+Commands (run in the project folder): `python tools\racecraft\f1_racecraft.py check|dump|apply mod\gamedb\racecraft.txt|restore`.
 
 ## Open questions (need the game running)
 1. Which vehicle index the F1 2021 cars use (naming `vehicle_N` / `driver_N` confirmed in gamedatabases.bin:
@@ -65,7 +64,7 @@ One-click: `RACECRAFT_DUMP.bat`, `RACECRAFT_APPLY.bat` (default preset `mod/game
   FirstLapChance / Distance` (lock-ups when braking within Distance metres of a rival, only in the track's lock-up zones,
   trackmarkup `canned_event_wheel_lockup` race_type Pressure), `Random.Race/Practice/QualifyingChance`, `Min/MaxDuration`,
   plus Faults and Failures. Global gates: `canned_events.Accidents/Faults/Failures.MinimumLapCount = 10`.
-  Preset `mod/gamedb/natural_mistakes_v1.txt` turns scripted spin-outs off and moves mistakes to pressure lock-ups with
+  Preset `mod/gamedb/natural_mistakes.txt` turns scripted spin-outs off and moves mistakes to pressure lock-ups with
   per-track factors (see the file). The person does not want scripted crashes or lap gates.
 - **Wet:** per car type, `exit_fallibility.max_throttle_error_by_grip_wet` is identical to the dry curve;
   `ai.heat_vision_settings.heat_vision_swerve_settings.swerve_speed_cap_wet = 0` (no weaving in the wet). No separate

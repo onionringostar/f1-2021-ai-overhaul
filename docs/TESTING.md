@@ -9,15 +9,17 @@ Goal: compare stock and modded AI on the same race, with numbers from the race l
 ## Fixed race setup (keep identical for every run)
 Grand Prix mode, same team and car, AI difficulty unchanged, damage Simulation, 25% race length,
 dry weather (wet only for scenario G), same assists, same grid slot (start P10).
-Tracks: Bahrain, Monza, Hungaroring (the three tracks the zone mod is installed on).
+Tracks: Bahrain, Monza, Hungaroring.
 
 ## Each run
-1. Double-click START_RACE_LOGGER.bat, type a label: `stock` or `open`.
+The easy way is COLLECT_DATA.bat: it installs each setup, runs the logger and files the results for you.
+For a one-off race by hand:
+1. Run `python tools\race_logger.py LABEL` in the project folder, with a label such as `stock` or `overhaul`.
 2. Race (or spectate from the pit lane / retire into spectator view for AI-only scenarios).
 3. The logger saves when the chequered flag session ends, or press Ctrl+C. Files go to logs/.
 4. Save the replay if anything odd happens and note the lap.
 
-Stock runs: run RESTORE_ORIGINAL_FILES.bat first (or ask Claude to uninstall), then reinstall the mod after.
+Stock runs: run RESTORE.bat first, then INSTALL.bat again after.
 Do at least 2 runs per track per configuration.
 
 ## What to watch (scenarios)

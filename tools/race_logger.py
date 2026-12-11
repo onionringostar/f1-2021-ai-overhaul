@@ -179,7 +179,7 @@ def open_socket(port):
         held=who_holds(port)
         if held: print('It is held by: '+', '.join(held))
         print('Most likely an older logger window is still open, or another telemetry app (SimHub, Crew Chief, etc.).')
-        print('Close it and run START_RACE_LOGGER.bat again.')
+        print('Close it and run COLLECT_DATA.bat again.')
         print('If you want to keep the other app, set its UDP forward to port 20778 and run the logger with:  set F1_PORT=20778')
         return None
     sock.settimeout(1.0); return sock
