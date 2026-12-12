@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = 'v5'
+VERSION = 'v6'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -88,6 +88,25 @@ def restore_zones(game=GAME):
     return 0
 
 
+def rule_tracks():
+    """Tracks that have researched zone rules in tools/balanced_rules.json."""
+    import json
+    with open(os.path.join(ROOT, 'tools', 'balanced_rules.json'), encoding='utf-8') as f:
+        return sorted(k for k in json.load(f) if not k.startswith('_'))
+
+
+def install_zones(game=GAME):
+    """Researched pass/defend zones (mod/zones_balanced) on the tracks where stock bans them at real passing spots.
+    Built files are reused when present; otherwise they are built from the original game files (needs zstd)."""
+    tracks = rule_tracks()
+    zdir = 'mod/zones_balanced'
+    if not all(os.path.exists(os.path.join(ROOT, zdir, t + '_common.trackmarkup.zst')) for t in tracks):
+        say('Building track zone files for: ' + ', '.join(tracks))
+        if run(['tools/build_zones.py', game, 'balanced', zdir] + tracks) != 0:
+            return 1
+    return run(['tools/install_zones.py', 'install', game, zdir] + tracks)
+
+
 def install(game=GAME):
     say('Installing the F1 2021 AI overhaul %s into %s' % (VERSION, game))
     if build_personalities(game=game) != 0:
@@ -99,6 +118,8 @@ def install(game=GAME):
     if run(['tools/gamedb/gamedb.py', 'install', game] + PRESETS) != 0:
         return 1
     run(['tools/gamedb/gamedb.py', 'status', game])
+    if install_zones(game) != 0:
+        say('Track zone files were NOT installed (the rest of the overhaul is). Copy the text above into the chat.')
     return 0
 
 

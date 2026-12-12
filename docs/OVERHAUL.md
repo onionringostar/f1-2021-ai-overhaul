@@ -78,3 +78,8 @@ Mick Schumacher and Mazepin finish relative to their team-mates.
 - `runoff_extent_peak_attraction` 0.2 -> 0.3: AI prefers staying on track when squeezed instead of using the run-off (cutting corners to get past a defender). Side effect: more genuine contact.
 - Pressure lock-ups x1.35 and unforced ones x0.8 (short races have few braking duels). Contact only comes from physics after a lock-up.
 - Faults/Failures `MinimumLapCount` 10 -> 2 (a 25% race is often 10-15 laps) and per-race retirements 0-1 (stock 2-3). Engine limit: the fault chances themselves are game-internal; only the gate and count are tunable here.
+
+## v6 (researched zones, opportunists)
+- **Track zones:** INSTALL.bat now also installs the researched passing/defending zones (`mod/zones_balanced`, rules in `tools/balanced_rules.json`) on Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1-T3), Monaco (nouvelle chicane) and Abu Dhabi (hairpin). Other tracks keep their stock zones, which don't ban passing at real spots. RESTORE.bat puts the original track files back.
+- **Wet and slide skill per driver:** already in place since v3 (driver `control` and `wet` traits feed the wet/slide/throttle-confidence maps); unchanged.
+- **Opportunist after a mistake:** the window to pounce when the car ahead runs wide or locks up (`oppertunist_overtake_time`, stock 0.3 s) now scales with each driver's `attack` trait (about 0.15 s for cautious drivers up to 0.45 s for aggressive ones), on top of the existing speed-advantage spread. Engine limit: the game decides what counts as a mistake; we only change how quickly each driver reacts.
