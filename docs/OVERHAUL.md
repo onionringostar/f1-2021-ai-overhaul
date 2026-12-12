@@ -73,3 +73,8 @@ place the car on straights, which the v2 tests flagged as already weak; it needs
 Compare with v2 on the same track and slider: lap-time spread between AI cars over the race (logger), how often AI
 cars run side by side into corners, number of solo exit slides and the incidents they cause, and where Tsunoda,
 Mick Schumacher and Mazepin finish relative to their team-mates.
+
+## v5 (25% races, incidents, no corner cutting)
+- `runoff_extent_peak_attraction` 0.2 -> 0.3: AI prefers staying on track when squeezed instead of using the run-off (cutting corners to get past a defender). Side effect: more genuine contact.
+- Pressure lock-ups x1.35 and unforced ones x0.8 (short races have few braking duels). Contact only comes from physics after a lock-up.
+- Faults/Failures `MinimumLapCount` 10 -> 2 (a 25% race is often 10-15 laps) and per-race retirements 0-1 (stock 2-3). Engine limit: the fault chances themselves are game-internal; only the gate and count are tunable here.
