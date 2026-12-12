@@ -83,3 +83,12 @@ Mick Schumacher and Mazepin finish relative to their team-mates.
 - **Track zones:** INSTALL.bat now also installs the researched passing/defending zones (`mod/zones_balanced`, rules in `tools/balanced_rules.json`) on Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1-T3), Monaco (nouvelle chicane) and Abu Dhabi (hairpin). Other tracks keep their stock zones, which don't ban passing at real spots. RESTORE.bat puts the original track files back.
 - **Wet and slide skill per driver:** already in place since v3 (driver `control` and `wet` traits feed the wet/slide/throttle-confidence maps); unchanged.
 - **Opportunist after a mistake:** the window to pounce when the car ahead runs wide or locks up (`oppertunist_overtake_time`, stock 0.3 s) now scales with each driver's `attack` trait (about 0.15 s for cautious drivers up to 0.45 s for aggressive ones), on top of the existing speed-advantage spread. Engine limit: the game decides what counts as a mistake; we only change how quickly each driver reacts.
+
+## v7 (traffic, traction, honest limits)
+Changed: AI gives way to faster cars earlier (lapped cars, and the player on a flying lap: `allow_to_pass_gap` x1.25, `time_behind_end` x1.3, look-ahead x1.25, `flying_lap_yield_to_human_track_speed_diff` 12 -> 8); AI traction control 10% weaker (`grip_atc_strength`, `throttle_fallibility_scalar` x0.9, slip ratio x1.04); launches 20% more varied.
+
+Already covered by earlier versions: overtake start distance / abort time / early defending (per-driver attack, risk, defend traits), lap-1 caution (safe distance at race start, lap-1 lock-up odds), kerb and line variety (consist trait, offset_variation), wet and slide skill (control and wet traits).
+
+Not reachable (no key in the database; the logic is in protected code): switching attacking off in practice and qualifying, dirty air and slipstream strength (physics in the team .vtf files, not edited), pit strategy and safety-car restart variety (`strategy.config` only drives the player's engineer advice), true AI "wet pace".
+
+"No cheating AI": AI pace comes from a target lap time set by the difficulty slider (see F1_2020_FINDINGS.md). At slider 100 or below the AI weight ratio is exactly 1.0 on every track, so there is no weight bonus; above 100 the AI gets lighter (3-6%). No rubber-band or catch-up key exists among the ~720 AI and difficulty keys searched. Keep the slider at 100 or below. Whether AI ERS is unlimited is decided in code and can't be checked or changed.

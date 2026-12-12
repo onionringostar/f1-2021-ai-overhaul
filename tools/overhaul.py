@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = 'v6'
+VERSION = 'v7'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
