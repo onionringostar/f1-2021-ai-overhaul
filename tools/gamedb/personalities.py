@@ -33,6 +33,7 @@ MAP = {
         ("overtake.close_range_car_lengths_to_start_overtake", +0.25),    # starts a move from further back (1.5 car lengths)
         ("overtake.attacker_close_enough_car_lengths", +0.15),            # counts as close enough to attack (3)
         ("overtake.oppertunist_overtake_track_speed_difference", -0.25),  # smaller speed advantage needed for an opportunist pass (12)
+        ("overtake.oppertunist_overtake_time", +0.5),                     # longer window to pounce when the car ahead runs wide or locks up (0.3 s; v6)
         ("ers_use.push_to_overtake_battery_level", -0.3),                 # will spend battery to pass with less in store (0.25)
         ("ers_use.push_to_overtake_speed_differential", -0.2),            # (6)
     ],
