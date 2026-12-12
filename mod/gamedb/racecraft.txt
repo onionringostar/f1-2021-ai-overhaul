@@ -36,3 +36,7 @@ ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficu
 ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_high_characteristic_mapping = 1.30    # stock 1.25
 ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_low_characteristic_mapping = 1.55      # stock 1.5
 ai.heat_vision_settings.pull_out_avoidance_level *= 1.1                                                                    # 0.5 -> 0.55
+
+# 5) v5: stay out of the run-off when squeezed (stock 0.2; "lower = more willing to use run-off"). Stops AIs cutting
+#    the corner or going off track to get past a defending car; they stay on track and may touch instead.
+ai.heat_vision_settings.runoff_extent_peak_attraction = 0.3
