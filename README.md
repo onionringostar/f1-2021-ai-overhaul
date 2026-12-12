@@ -1,55 +1,72 @@
-# F1 2021 AI racecraft overhaul (offline, PC)
+# F1 2021 AI racecraft overhaul (beta)
 
-Research, tools and a first mod for making F1 2021's AI race harder and cleaner in single-player.
-Offline only. Never use modified files online.
+A mod for **F1 2021 (PC, offline single-player only)** that makes the AI race more like real drivers: aware of other
+cars, with distinct personalities, natural mistakes, occasional contact and mechanical trouble, and no cheating.
+It edits the game's own AI database (and a few per-track AI zone files). It is a **beta**: it has been built and
+checked by script, but only partly raced in the game, so expect rough edges and please report what feels wrong.
+**Never use modified files online.**
 
-Full research findings and plan: see docs/PLAN.md and the project doc linked there.
+## Requirements
+- F1 2021 for PC, build **1.18.874931** (Steam folder layout as installed at `F:\Games\F1 2021`; set the `F1_GAME` environment variable if yours is elsewhere).
+- Windows with **Python 3** (nothing else to install).
+- Optional: the `zstd` command-line tool, only used to build the track zone files. Without it the track zones are skipped with a warning and everything else still installs.
 
-## What it changes
-- **The AI overhaul** (game database): AI awareness and room when racing side by side, per-driver personalities based
-  on real 2021 form, more race-to-race variety, and mistakes that come from racing pressure instead of scripts or lap
-  counters. Details: docs/OVERHAUL.md, docs/DRIVER_PERSONALITIES.md, docs/RACECRAFT_SETTINGS.md.
-- **Track zone mod** (optional): lifts the stock per-track "no overtaking / no blocking" zones where real racing happens.
-- **Race logger**: reads the game's UDP telemetry and records contact, overtakes, battles, side-by-side time,
-  retirements and AI lap pace.
+## Install (about two minutes)
+1. Close F1 2021.
+2. Download and unzip the release (or clone this repo) somewhere, for example `F:\Projects\F1 Mod`.
+3. Double-click **`INSTALL.bat`**. Wait for `check_overhaul: OK` and the final status. The first run backs up your original game database and any track file it changes into a `backups` folder next to the scripts.
+4. Start the game and race. Use an AI Difficulty slider of **100 or lower** (see below). Race length 25% was the tuning target.
+5. To undo everything, close the game and double-click **`RESTORE.bat`**. Verifying the game files in Steam also restores the originals.
 
-## What you double-click (Windows, needs only Python 3)
+Installing again never stacks: every install starts from the backed-up original. A new version of the mod replaces the files in place, so there is only ever one `INSTALL.bat`.
+
+## What it does (v1 to v7)
+**Awareness and racing room**
+- AI looks further ahead, keeps a bigger safety bubble, leaves a car's width when defending, and gives more room side by side and when pulling out.
+- AI yields to late dives on the inside instead of turning in on them.
+- AI stays out of the run-off when squeezed, so it no longer cuts corners to get past a car that defends.
+- AI gives way to faster cars earlier (lapped cars, and you on a flying lap in practice and qualifying).
+
+**Drivers and variety**
+- 114 drivers have personalities (attack, risk, defend, consistency, starts, ERS use, wet skill) based on real form. It also covers legends and F2 drivers, and replaces placeholder ratings for Tsunoda, Schumacher and Mazepin.
+- Wet, slide and throttle confidence scale with each driver's control; drivers pounce on a rival's mistake at different speeds.
+- Bigger in-race pace swings, more varied lines and corner-exit slides, more varied launches. No two races are the same.
+
+**Mistakes, contact and failures (nothing scripted)**
+- Scripted AI spin-outs are off. Instead, braking close to a rival can cause a lock-up, with odds set per track and higher on lap 1. What happens next (running wide, contact) is left to the physics.
+- Mild mechanical faults can happen from lap 2 (stock waits until lap 10, which a 25% race barely reaches), and at most one retirement per race.
+- AI traction control is 10% weaker so exits show some wheelspin.
+
+**Track zones** (installed by INSTALL.bat)
+- Researched passing and defending zones at real overtaking spots where stock bans them: Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1 to T3), Monaco (chicane after the tunnel), Abu Dhabi (hairpin).
+
+**Tools**: a UDP race logger and comparison scripts, a guided AI Difficulty slider test (`COLLECT_DATA.bat`), unattended AI-only test races, and the research and engine analysis behind it (see `docs/`).
+
+## About "no cheating AI" and the slider
+AI pace in this game comes from a target lap time set by the AI Difficulty slider, not from raw car and driver stats. At slider **100 or lower** AI cars get no weight bonus on any track; above 100 they get 3 to 6% lighter, so keep it at 100 or below. No catch-up (rubber-band) setting was found in the AI or difficulty data, and the AI-only help that exists (traction control) is reduced. Whether AI ERS is unlimited is decided in game code and cannot be checked or changed.
+
+## Known limits
+- No setting exists to stop the AI attacking in practice and qualifying; only the earlier yielding above.
+- Dirty air and slipstream strength live in the car physics files and are not edited.
+- Pit strategy and safety-car restart variety are not reachable (the strategy settings only drive your race engineer's advice).
+- How often faults happen is decided inside the game; only the lap gate and retirement count are changed.
+- The track zones and v5 to v7 changes are untested in-game. Report anything odd, including a crash on a track load (then run `RESTORE.bat`).
+
+## Files
 | File | What it does |
 |---|---|
-| `INSTALL.bat` | Installs the AI overhaul (the current version, see docs/OVERHAUL.md). Backs up the original game database first. |
-| `RESTORE.bat` | Puts the original game files back: the game database and any track files this project changed. |
-| `COLLECT_DATA.bat` | The AI Difficulty slider test on Bahrain: guides you race by race, logs each race, restores the originals when it stops (docs/DIFFICULTY_SLIDER.md). |
+| `INSTALL.bat` | Installs the overhaul (database changes and track zones), with backups |
+| `RESTORE.bat` | Puts the original game database and track files back |
+| `COLLECT_DATA.bat` | Guided AI Difficulty slider test on Bahrain (docs/DIFFICULTY_SLIDER.md) |
 
-Close F1 2021 before any of them. That is the whole set: there is only ever one version of the overhaul here. A new
-version replaces the files in `mod/gamedb/` in place (old versions stay in git history), so no new installers appear.
-
-## Repository layout
 | Path | What |
 |---|---|
-| tools/overhaul.py | The one install / restore / status recipe (INSTALL.bat and RESTORE.bat call it) |
-| mod/gamedb/ | The overhaul: racecraft.txt, personality_traits.csv + driver_base_ratings.csv (-> personalities.txt), variety.txt, natural_mistakes.txt, organic.txt; stock_racecraft_values.txt for reference |
-| tools/gamedb/gamedb.py | Decode, patch, install and restore gamedatabases.bin (all AI and driver data) |
-| tools/gamedb/personalities.py | Turns the traits table into mod/gamedb/personalities.txt |
-| tools/gamedb/check_overhaul.py | Rules check on a full build (nothing scripted or lap-gated, human slot untouched, values in range) |
-| tools/collect_data.py | The guided test kit behind COLLECT_DATA.bat |
-| tools/race_logger.py, tools/compare_runs.py | UDP telemetry logger for test races, and the comparison table |
-| tools/autorace/ | Unattended AI-only test races (`python tools\autorace\autorace.py run --presets stock,overhaul`), needs Pillow and psutil |
-| tools/racecraft/f1_racecraft.py | Read/change the global AI settings in the running game (check, dump, apply, restore; memory only) |
-| tools/erp_extract.py, bxml.py, erp_patch.py | Read and patch EGO `.erp` archives and binary XML |
-| tools/build_zones.py, install_zones.py | Per-track AI zone files: build a preset from your install, install with backups + SHA-256, uninstall |
-| mod/zones_*/ | Per-track zone change lists (`*_changes.txt`, `manifest.tsv`); built binaries are not committed |
-| tools/engine_analysis/, tools/f1_2020/ | Research scripts (what code reads each AI key; F1 2020 comparison) |
-| data/, docs/ | Research data and write-ups (docs/TESTING.md: test scenarios A-J) |
+| tools/overhaul.py | The one install / restore / status recipe |
+| mod/gamedb/ | The overhaul: racecraft.txt, personality_traits.csv + driver_base_ratings.csv (-> personalities.txt), variety.txt, natural_mistakes.txt, organic.txt |
+| tools/gamedb/ | Decode, patch, install and restore the game database; personalities generator; rules check |
+| tools/build_zones.py, install_zones.py, balanced_rules.json | Track zone files: build, install with backups and SHA-256, uninstall |
+| tools/race_logger.py, compare_runs.py, collect_data.py, autorace/ | Telemetry logger and test kits |
+| tools/racecraft/, engine_analysis/, f1_2020/ | Live AI settings tool and research scripts |
+| docs/ | OVERHAUL.md (what each version changed), DRIVER_PERSONALITIES.md, RACECRAFT_SETTINGS.md, ENGINE_AI_REFERENCE.md, TRACK_RESEARCH.md, TESTING.md |
 
-No game files, extracted or patched archives, backups or third-party mods are in this repository.
-Everything game-derived is rebuilt locally from your own copy of F1 2021 (build 1.18.874931 tested).
-
-## Track zone mod (optional, not part of INSTALL.bat)
-Each track's `trackmarkup` file has zones where AI blocking or overtaking is turned off. Presets: `open` (removes the
-stock "Disable" zones), `balanced` (lifted only at real overtaking spots, rules in tools/balanced_rules.json),
-`pressure` (experimental). Needs the `zstd` tool to build.
-```
-python tools/build_zones.py "F:\Games\F1 2021" balanced mod/zones_balanced
-python tools/install_zones.py install "F:\Games\F1 2021" mod/zones_balanced all
-```
-RESTORE.bat puts the original track files back (Steam file verification also restores everything).
+No game files, extracted or patched archives, backups or third-party mods are in this repository. Everything game-derived is built locally from your own copy of F1 2021.
