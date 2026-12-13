@@ -1,4 +1,5 @@
 import struct, sys, subprocess, os
+from erp_patch import zstd_cmd
 def parse(path):
     f=open(path,'rb'); h=f.read(0x38)
     assert h[:4]==b'ERPK'
@@ -28,5 +29,5 @@ if __name__=='__main__':
             with open(path,'rb') as f:
                 for k,(fn,off,size,flags,comp,packed) in enumerate(frags):
                     f.seek(data_off+off); raw=f.read(packed if comp else size)
-                    if comp: raw=subprocess.run(['zstd','-dc'],input=raw,capture_output=True).stdout
+                    if comp: raw=subprocess.run(zstd_cmd()+['-dc'],input=raw,capture_output=True).stdout
                     o=os.path.join(outdir,os.path.basename(name).split('?')[0]+'.'+fn+str(k)); open(o,'wb').write(raw); print('  wrote',o,len(raw))

@@ -1,0 +1,4 @@
+zstd.exe (version 1.5.6, Windows x64) is the Zstandard command-line tool from Facebook / Meta.
+Upstream: https://github.com/facebook/zstd (release v1.5.6)
+Licence: Zstandard is dual licensed under BSD-3-Clause or GPL-2.0. This copy is used under the BSD-3-Clause terms.
+It is bundled only so that the track zone files can be built and installed on a PC without a separate install.
