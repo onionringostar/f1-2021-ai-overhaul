@@ -20,8 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import overhaul  # noqa: E402  (the one install/restore recipe)
+import gamefolder  # noqa: E402  (asks for the F1 2021 folder)
 
-GAME = overhaul.GAME
+GAME = ''  # the F1 2021 folder, set in main() by tools/gamefolder.py
 DIFF = True  # the slider test is the only campaign
 OUT = os.environ.get('F1_COLLECT', os.path.join(ROOT, 'collected_difficulty'))
 LOGS = os.path.join(ROOT, 'logs')
@@ -355,15 +356,14 @@ def finish(state):
 
 
 def main():
+    global GAME
     if '--status' in sys.argv:
         progress(load_state())
         return
     state = load_state()
     say('F1 2021 AI data collection kit' + ('  [DRY RUN]' if DRY else ''))
     say('Results folder: ' + OUT)
-    if not DRY and not os.path.isdir(GAME):
-        say('Game folder not found: %s  (set F1_GAME to change it)' % GAME)
-        return
+    GAME = gamefolder.saved() if DRY else gamefolder.resolve(ask=True)
     if not DRY:
         os.makedirs(OUT, exist_ok=True)
         if not os.path.exists(os.path.join(OUT, 'NOTES.md')):

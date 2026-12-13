@@ -16,3 +16,5 @@ logs/
 __pycache__/
 *.zst
 tools/racecraft/output/
+# Your F1 2021 folder, saved by INSTALL / RESTORE / COLLECT (this PC only)
+mod_config.json
