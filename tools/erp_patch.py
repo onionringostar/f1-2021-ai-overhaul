@@ -3,6 +3,11 @@ rewritten in original order with the new blob in place, later fragment offsets a
 resource MD5 is updated. New data is zstd-compressed with the same frame layout as the game's own
 (content size in header, no checksum). All other resource bytes are copied unchanged."""
 import struct, hashlib, subprocess, os, tempfile
+import os as _os
+ZSTD = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'bin', 'zstd.exe')
+def zstd_cmd():
+    """The zstd.exe bundled in tools/bin, else zstd from PATH."""
+    return [ZSTD] if _os.path.exists(ZSTD) else ['zstd']
 def entries(buf, nres):
     p=0; out={}; frs_all=[]
     for i in range(nres):
@@ -14,7 +19,7 @@ def entries(buf, nres):
     return out,frs_all
 def zcompress(raw, level=19):
     with tempfile.NamedTemporaryFile(delete=False) as t: t.write(raw); tn=t.name
-    try: out=subprocess.run(['zstd','-%d'%level,'--no-check','-c','-q',tn],capture_output=True,check=True).stdout
+    try: out=subprocess.run(zstd_cmd()+['-%d'%level,'--no-check','-c','-q',tn],capture_output=True,check=True).stdout
     finally: os.unlink(tn)
     assert out[4]&0x04==0 and out[4]&0x20, 'unexpected zstd frame header'
     return out

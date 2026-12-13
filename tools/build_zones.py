@@ -12,6 +12,7 @@ Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touc
 import sys,os,subprocess,copy,json
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
 from erp_extract import parse; import bxml
+from erp_patch import zstd_cmd
 def load(game,track):
     for line in open(os.path.join(here,'track_files.tsv')):
         t,rt,p,n=line.rstrip('\n').split('\t')
@@ -24,7 +25,7 @@ def load(game,track):
                 if typ=='TM':
                     fn,off,size,flags,comp,packed=fr[0]
                     with open(src,'rb') as f: f.seek(d+off); raw=f.read(packed)
-                    raw=subprocess.run(['zstd','-dc'],input=raw,capture_output=True,check=True).stdout
+                    raw=subprocess.run(zstd_cmd()+['-dc'],input=raw,capture_output=True,check=True).stdout
                     return erp,name,raw
     raise KeyError(track)
 def overrides(root):
@@ -94,7 +95,7 @@ if __name__=='__main__':
         open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
         try:
             import erp_patch; open(base+'.zst','wb').write(erp_patch.zcompress(new))  # lets install run without zstd
-        except Exception as e: print('note: no .zst written (%s); install will need zstd'%e)
+        except Exception as e: print('note: no .zst written (%s)'%e)
         rel=os.path.relpath(erp,game).replace(os.sep,'/')
         summary.append('%s\t%s\t%s\t%d changes'%(t,rel,name,len(log)))
         open(os.path.join(out,t+'_changes.txt'),'w').write('\n'.join(log)+'\n')

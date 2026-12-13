@@ -8,12 +8,11 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 ## Requirements
 - F1 2021 for PC, build **1.18.874931** (Steam folder layout as installed at `F:\Games\F1 2021`; set the `F1_GAME` environment variable if yours is elsewhere).
-- Windows with **Python 3** (nothing else to install).
-- Optional: the `zstd` command-line tool, only used to build the track zone files. Without it the track zones are skipped with a warning and everything else still installs.
+- Windows 10 or 11. Python 3 is installed with winget if it is missing (see Install). The zstd tool is bundled in `tools/bin`, so nothing else is needed.
 
 ## Install (about two minutes)
 1. Close F1 2021.
-2. Download and unzip the release (or clone this repo) somewhere, for example `F:\Projects\F1 Mod`.
+2. Download and unzip the release (or clone this repo) somewhere, for example `F:\Projects\F1 Mod`. Make sure the folder is not read-only.
 3. Double-click **`INSTALL.bat`**. Wait for `check_overhaul: OK` and the final status. The first run backs up your original game database and any track file it changes into a `backups` folder next to the scripts.
 4. Start the game and race. Use an AI Difficulty slider of **100 or lower** (see below). Race length 25% was the tuning target.
 5. To undo everything, close the game and double-click **`RESTORE.bat`**. Verifying the game files in Steam also restores the originals.
