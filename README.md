@@ -7,16 +7,16 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 **Never use modified files online.**
 
 ## Requirements
-- F1 2021 for PC, build **1.18.874931** (Steam folder layout as installed at `F:\Games\F1 2021`; set the `F1_GAME` environment variable if yours is elsewhere).
+- F1 2021 for PC, build **1.18.874931** (any install folder: the tools ask where yours is).
 - Windows with **Python 3** (nothing else to install).
 - Optional: the `zstd` command-line tool, only used to build the track zone files. Without it the track zones are skipped with a warning and everything else still installs.
 
 ## Install (about two minutes)
 1. Close F1 2021.
 2. Download and unzip the release (or clone this repo) somewhere, for example `F:\Projects\F1 Mod`.
-3. Double-click **`INSTALL.bat`**. Wait for `check_overhaul: OK` and the final status. The first run backs up your original game database and any track file it changes into a `backups` folder next to the scripts.
+3. Double-click **`INSTALL.bat`**. It asks for your F1 2021 folder (the one that holds `F1_2021_dx12.exe`): type or paste it and press Enter. The folder is saved in `mod_config.json` (never committed) and offered as the default next time, and RESTORE and COLLECT use the same one. Wait for `check_overhaul: OK` and the final status. The first run backs up your original game database and any track file it changes into a `backups` folder next to the scripts.
 4. Start the game and race. Use an AI Difficulty slider of **100 or lower** (see below). Race length 25% was the tuning target.
-5. To undo everything, close the game and double-click **`RESTORE.bat`**. Verifying the game files in Steam also restores the originals.
+5. To undo everything, close the game and double-click **`RESTORE.bat`** (it asks for the same folder). Verifying the game files in Steam also restores the originals.
 
 Installing again never stacks: every install starts from the backed-up original. A new version of the mod replaces the files in place, so there is only ever one `INSTALL.bat`.
 
@@ -55,16 +55,17 @@ AI pace in this game comes from a target lap time set by the AI Difficulty slide
 ## Files
 | File | What it does |
 |---|---|
-| `INSTALL.bat` | Installs the overhaul (database changes and track zones), with backups |
+| `INSTALL.bat` | Asks for your F1 2021 folder (remembered in `mod_config.json`), then installs the overhaul (database changes and track zones), with backups |
 | `RESTORE.bat` | Puts the original game database and track files back |
 | `COLLECT_DATA.bat` | Guided AI Difficulty slider test on Bahrain (docs/DIFFICULTY_SLIDER.md) |
 
 | Path | What |
 |---|---|
 | tools/overhaul.py | The one install / restore / status recipe |
+| tools/gamefolder.py | Asks for the F1 2021 folder (checks `F1_2021_dx12.exe`), saves it in `mod_config.json` (gitignored) |
 | mod/gamedb/ | The overhaul: racecraft.txt, personality_traits.csv + driver_base_ratings.csv (-> personalities.txt), variety.txt, natural_mistakes.txt, organic.txt |
 | tools/gamedb/ | Decode, patch, install and restore the game database; personalities generator; rules check |
-| tools/build_zones.py, install_zones.py, balanced_rules.json | Track zone files: build, install with backups and SHA-256, uninstall |
+| tools/build_zones.py, install_zones.py, balanced_rules.json | Track zone files: build, install with backups and SHA-256, uninstall (pass your F1 2021 folder as the first argument) |
 | tools/race_logger.py, compare_runs.py, collect_data.py, autorace/ | Telemetry logger and test kits |
 | tools/racecraft/, engine_analysis/, f1_2020/ | Live AI settings tool and research scripts |
 | docs/ | OVERHAUL.md (what each version changed), DRIVER_PERSONALITIES.md, RACECRAFT_SETTINGS.md, ENGINE_AI_REFERENCE.md, TRACK_RESEARCH.md, TESTING.md |

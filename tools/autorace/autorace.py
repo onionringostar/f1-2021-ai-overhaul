@@ -36,11 +36,12 @@ PROJECT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 import race_logger as RL  # noqa: E402
 
-GAME_DIR = os.environ.get('F1_GAME_DIR', r'F:\Games\F1 2021')
+GAME_DIR = ''  # the F1 2021 folder, set in main() by tools/gamefolder.py
 EXE_NAME = 'F1_2021_dx12.exe'
 SAVE_DIR = os.path.join(os.environ.get('APPDATA', ''), 'GSE Saves', '1134570')
 GAMEDB = os.path.join(TOOLS, 'gamedb', 'gamedb.py')
 import overhaul  # noqa: E402  (the one install recipe)
+import gamefolder  # noqa: E402  (asks for the F1 2021 folder)
 PRESETS = {
     'stock': [],
     'overhaul': overhaul.PRESETS,
@@ -792,6 +793,7 @@ def cmd_run(a):
 
 
 def main():
+    global GAME_DIR
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('probe')
@@ -803,6 +805,8 @@ def main():
     r.add_argument('--runs', type=int, default=1)
     r.add_argument('--player', default='retire', choices=['retire', 'drive', 'park'])
     a = ap.parse_args()
+    if a.cmd in ('run', 'race'):
+        GAME_DIR = gamefolder.resolve(ask=sys.stdin.isatty())
     if a.cmd == 'probe':
         snap = os.path.join(OUT, 'probe_%s.png' % time.strftime('%H%M%S'))
         for ln in screen(save_as=snap):
