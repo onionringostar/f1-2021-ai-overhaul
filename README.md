@@ -8,14 +8,15 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 ## Requirements
 - F1 2021 for PC, build **1.18.874931** (any install folder: the tools ask where yours is).
-- Windows 10 or 11. Python 3 is installed with winget if it is missing (see Install). The zstd tool is bundled in `tools/bin`, so nothing else is needed.
+- Windows 10 or 11. Nothing else to install: Python 3.12 (in `tools/python`) and zstd (in `tools/bin`) come with the release zip and are used only from the mod's own folder. Nothing is installed on Windows.
+- Cloning this repo does not include `tools/python` (a git-ignored binary): use the release zip to run the mod.
 
 ## Install (about two minutes)
 1. Close F1 2021.
 2. Download and unzip the release (or clone this repo) somewhere, for example `F:\Projects\F1 Mod`. Make sure the folder is not read-only.
 3. Double-click **`INSTALL.bat`**. It asks for your F1 2021 folder (the one that holds `F1_2021_dx12.exe`): type or paste it and press Enter. The folder is saved in `mod_config.json` (never committed) and offered as the default next time, and RESTORE and COLLECT use the same one. Wait for `check_overhaul: OK` and the final status. The first run backs up your original game database and any track file it changes into a `backups` folder next to the scripts.
 4. Start the game and race. Use an AI Difficulty slider of **100 or lower** (see below). Race length 25% was the tuning target.
-5. To undo everything, close the game and double-click **`RESTORE.bat`** (it asks for the same folder). Verifying the game files in Steam also restores the originals.
+5. To undo everything, close the game and double-click **`RESTORE.bat`** (it asks for the same folder). Verifying the game files in Steam also restores the originals. To remove the mod completely, run `RESTORE.bat` and then delete the mod's folder: nothing else was installed.
 
 Installing again never stacks: every install starts from the backed-up original. A new version of the mod replaces the files in place, so there is only ever one `INSTALL.bat`.
 
