@@ -20,12 +20,13 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 Installing again never stacks: every install starts from the backed-up original. A new version of the mod replaces the files in place, so there is only ever one `INSTALL.bat`.
 
-## What it does (v1 to v9)
+## What it does (v1 to v10)
 **Awareness and racing room**
 - AI looks further ahead, keeps a bigger safety bubble, leaves a car's width when defending, and gives more room side by side and when pulling out.
 - AI yields to late dives on the inside instead of turning in on them.
 - AI stays out of the run-off when squeezed, so it no longer cuts corners to get past a car that defends.
 - AI gives way to faster cars earlier (lapped cars, and you on a flying lap in practice and qualifying).
+- v10: AI tyre wear 1.3, distinct pit strategy and safety-car stop windows for the 2021 newcomers, damaged wings cost the AI more pace, slipperier marbles off the racing line.
 - v9: researched zones on all 24 tracks (Pressure overtaking at main passing spots, no-pass walled sections kept closed).
 - v8: AI keeps a bigger gap behind slower cars (fewer rear-end hits), gives more room to a car diving alongside, and a car forced off line gives up slides sooner and can lock up more often.
 
@@ -65,7 +66,7 @@ AI pace in this game comes from a target lap time set by the AI Difficulty slide
 |---|---|
 | tools/overhaul.py | The one install / restore / status recipe |
 | tools/gamefolder.py | Asks for the F1 2021 folder (checks `F1_2021_dx12.exe`), saves it in `mod_config.json` (gitignored) |
-| mod/gamedb/ | The overhaul: racecraft.txt, personality_traits.csv + driver_base_ratings.csv (-> personalities.txt), variety.txt, natural_mistakes.txt, organic.txt |
+| mod/gamedb/ | The overhaul: racecraft.txt, personality_traits.csv + driver_base_ratings.csv (-> personalities.txt), variety.txt, natural_mistakes.txt, organic.txt, tyres_pit_damage.txt |
 | tools/gamedb/ | Decode, patch, install and restore the game database; personalities generator; rules check |
 | tools/build_zones.py, install_zones.py, balanced_rules.json | Track zone files: build, install with backups and SHA-256, uninstall (pass your F1 2021 folder as the first argument) |
 | tools/race_logger.py, compare_runs.py, collect_data.py, autorace/ | Telemetry logger and test kits |

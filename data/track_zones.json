@@ -1156,7 +1156,7 @@
     "suggested_block": "Default",
     "suggested_overtake": "Default",
     "defend_window_start": 0.67,
-    "after_drs_zone": false,
+    "after_drs_zone": true,
     "sources": "-",
     "note": "Second pass spot."
    },
@@ -1312,7 +1312,7 @@
     "suggested_block": "Default",
     "suggested_overtake": "Pressure",
     "defend_window_start": 0.2,
-    "after_drs_zone": false,
+    "after_drs_zone": true,
     "sources": "mex_2021",
     "note": "Longest run to T1 of the year: 3-wide, contact and cut corners on lap 1."
    },
@@ -1816,7 +1816,7 @@
     "suggested_block": "Default",
     "suggested_overtake": "Default",
     "defend_window_start": 0.004,
-    "after_drs_zone": false,
+    "after_drs_zone": true,
     "sources": "-",
     "note": "Very wide entry; cars side by side all the way round."
    },
@@ -1873,7 +1873,7 @@
     "suggested_block": "Default",
     "suggested_overtake": "Pressure",
     "defend_window_start": 0.795,
-    "after_drs_zone": false,
+    "after_drs_zone": true,
     "sources": "chn_2018",
     "note": "Main pass spot; an over-ambitious lunge spun a rival here in 2018."
    },

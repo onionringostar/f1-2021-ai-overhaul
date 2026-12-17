@@ -33,7 +33,8 @@ for r in csv.DictReader((l for l in open(P('data', 'track_spots.tsv')) if not l.
     t = r['track']
     s, e = pos(t, r['start']), pos(t, r['end'])
     block, overtake = suggest(r['ot'], r['inc'], r['lap1'])
-    drs_end = any(abs(((s - z[1]) + 0.5) % 1.0 - 0.5) < 0.04 for z in anchors[t]['drs_act'])  # braking zone right at a DRS zone's end
+    # braking zone right at a DRS zone's end: the zone ends within 0.04 of the spot's start, or inside the spot's window
+    drs_end = any(abs(((s - z[1]) + 0.5) % 1.0 - 0.5) < 0.04 or (s - 0.02) <= z[1] <= (e + 0.02) for z in anchors[t]['drs_act'])
     rows.append(dict(track=t, spot=r['spot'], corner=r['corner'], start=s, end=e,
                      overtake_weight=int(r['ot']), incident_weight=int(r['inc']), lap1_risk=int(r['lap1']), wet_risk=int(r['wet']),
                      pass_styles=r['pass'], incident_causes=r['causes'], position_confidence=r['conf'],
