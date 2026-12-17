@@ -20,12 +20,13 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 Installing again never stacks: every install starts from the backed-up original. A new version of the mod replaces the files in place, so there is only ever one `INSTALL.bat`.
 
-## What it does (v1 to v7)
+## What it does (v1 to v8)
 **Awareness and racing room**
 - AI looks further ahead, keeps a bigger safety bubble, leaves a car's width when defending, and gives more room side by side and when pulling out.
 - AI yields to late dives on the inside instead of turning in on them.
 - AI stays out of the run-off when squeezed, so it no longer cuts corners to get past a car that defends.
 - AI gives way to faster cars earlier (lapped cars, and you on a flying lap in practice and qualifying).
+- v8: AI keeps a bigger gap behind slower cars (fewer rear-end hits), gives more room to a car diving alongside, and a car forced off line gives up slides sooner and can lock up more often.
 
 **Drivers and variety**
 - 114 drivers have personalities (attack, risk, defend, consistency, starts, ERS use, wet skill) based on real form. It also covers legends and F2 drivers, and replaces placeholder ratings for Tsunoda, Schumacher and Mazepin.

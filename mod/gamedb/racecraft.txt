@@ -1,3 +1,5 @@
+# v8 (contact fixes from player feedback, section 7 at the end): more following distance behind slower cars, more room
+#   when a car dives alongside, and slides that are given up sooner. Engine limits are stated in section 7.
 # Racecraft "aware" v4 (2026-12-11; was v2 2026-12-10): v1.1 plus changes from the first test races (Bahrain x2 per preset, Monza stock x1).
 # Test notes: "AI not defending on straights and cutting into me on corner passes" (aware_pers), "too aggressive in
 # corner overtakes causing contact" (full). Changes against v1.1:
@@ -53,3 +55,18 @@ entrants.vehicles.vehicle_*.ai_vehicle_config.traction_control.grip_atc_strength
 entrants.vehicles.vehicle_*.ai_vehicle_config.traction_control.throttle_fallibility_scalar *= 0.9
 entrants.vehicles.vehicle_*.ai_vehicle_config.pedal_controller.traction_peak_slip_ratio_scalar *= 1.04
 entrants.vehicles.vehicle_*.ai_vehicle_config.race_start.random_to_traction_scalar_mod *= 1.2     # more varied launches
+
+# 7) v8: contact fixes (player feedback: AI rear-ends me when I am slow in a corner; AI turns in on my dive)
+#    (a) Following behind a slower car: keep a bigger gap that grows with speed. The AI's own follow-gap logic (0x1401FB8C0)
+#        then brakes earlier. Engine limit: there is no separate "react to a car that is much slower" key; this is the lever.
+ai.heat_vision_settings.minimum_follow_buffer_distance = 0.8        # stock 0.5 m
+ai.heat_vision_settings.maximum_follow_buffer_distance = 12         # stock 10 m
+ai.heat_vision_settings.follow_buffer_speed_percentage = 0.065      # stock 0.05 of speed
+#    (b) Car alongside / diving up the inside: the AI never steers through less-occupied space, keeps more room for a
+#        wide exit, and the "keep station beside a car" limit starts earlier (ramp 0.3-0.5 instead of 0.4-0.6).
+ai.heat_vision_settings.do_not_cross_avoidance_level = 0.97          # stock 0.99: other cars' space counts as a wall sooner
+entrants.drivers.driver_*.ai_driver_config.alongside.steering_understeer_offset = 0.4   # stock 0.3
+entrants.drivers.driver_1.ai_driver_config.alongside.steering_understeer_offset = 0.3   # human slot stays stock
+ai.heat_vision_settings.alongside.offset_limiter_to_vehicle_blend_graph = @v2@minx:0,maxx:500,miny:0,maxy:1,0:0,0:0,0.298:0,0.3:0,0.4:0.5,0.5:1,0.502:1,1:1,1:1
+#    (c) A car forced off line gives up a slide sooner (more spins when it overshoots), instead of saving everything.
+entrants.vehicles.vehicle_*.ai_vehicle_config.lost_control.angle = 0.36      # stock 0.4 rad

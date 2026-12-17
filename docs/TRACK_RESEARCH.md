@@ -109,7 +109,7 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 | **T1 hairpin (end of main straight)**  | 0.095-0.141 | 3 | 2 | 3 | 1 | drs, late_brake, slipstream | lap1 funnel, lockup, defending move | [bhr_2021](https://en.wikipedia.org/wiki/2021_Bahrain_Grand_Prix) |
 | **T2-T3 and the run to T4** (med conf.) | 0.141-0.185 | 1 | 2 | 3 | 0 | switchback, cutback_exit | lap1 funnel, squeeze outside | [bhr_2020](https://en.wikipedia.org/wiki/2020_Bahrain_Grand_Prix) |
 | **T4 right-hander**  | 0.245-0.300 | 3 | 2 | 2 | 0 | drs, late_brake, outside | track limits, squeeze outside, kerb | [bhr_2021](https://en.wikipedia.org/wiki/2021_Bahrain_Grand_Prix) |
-| **T8 hairpin**  | 0.390-0.432 | 1 | 1 | 1 | 0 | late_brake | lockup | - |
+| **T8 downhill left-hander**  | 0.390-0.432 | 1 | 1 | 1 | 0 | late_brake | lockup | - |
 | **T9-T10 downhill left**  | 0.475-0.517 | 2 | 2 | 1 | 0 | late_brake | lockup, downhill braking, tailwind | - |
 | **T11 (end of DRS 3)** (med conf.) | 0.610-0.660 | 2 | 1 | 0 | 0 | drs, late_brake | defending move | - |
 | **T13 left-hander** (med conf.) | 0.720-0.781 | 1 | 1 | 0 | 0 | slipstream, late_brake | - | - |
@@ -118,7 +118,7 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 - **T1 hairpin (end of main straight)**: Main passing spot. A pass that fails into T1 often sets up a switchback into T2-T3.
 - **T2-T3 and the run to T4**: Lap-1 cars spread across the track; a driver moving across on the run to T4 caused Grosjean's 2020 crash.
 - **T4 right-hander**: Second DRS zone. Wide entry allows the outside line; exit kerbs and track limits tempt drivers to run wide.
-- **T8 hairpin**: Occasional dive after a good exit from T7.
+- **T8 downhill left-hander**: Occasional dive after a good exit from T7.
 - **T9-T10 downhill left**: Braking while turning downhill; front-left lock-ups and running wide are common.
 - **T11 (end of DRS 3)**: DRS 3 ends into T11; passes here are often set up from T10.
 - **T13 left-hander**: Rare; mostly sets up a run into T14.
@@ -182,7 +182,7 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 |---|---|---|---|---|---|---|---|---|
 | **T1 downhill right**  | 0.085-0.155 | 3 | 3 | 3 | 3 | drs, late_brake, slipstream | lap1 funnel, lockup, wet patch | [hun_2021](https://en.wikipedia.org/wiki/2021_Hungarian_Grand_Prix), [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
 | **T2 left-hander**  | 0.208-0.275 | 2 | 2 | 2 | 1 | switchback, outside, drs | squeeze outside, track limits | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
-| **T3-T4 fast section** (med conf.) | 0.350-0.484 | 1 | 1 | 1 | 1 | outside | track limits, high speed | - |
+| **T3-T4 fast section** (med conf.) | 0.350-0.484 | 2 | 1 | 1 | 1 | outside | track limits, high speed | - |
 | **T6-T7 chicane**  | 0.500-0.596 | 1 | 2 | 1 | 1 | late_brake | kerb, lockup | - |
 | **T12 right-hander**  | 0.765-0.815 | 1 | 1 | 0 | 1 | late_brake | lockup | - |
 | **T14 final corner** (med conf.) | 0.884-0.947 | 0 | 1 | 0 | 1 | - | track limits | - |
@@ -219,15 +219,15 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 | **T1-T2 chicane**  | 0.045-0.093 | 3 | 3 | 3 | 0 | drs, late_brake, outside | lap1 funnel, restart concertina, track limits, defending move | [sau_2021](https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix) |
 | **Run to T3** (med conf.) | 0.093-0.170 | 1 | 2 | 3 | 0 | - | restart concertina, wall | [sau_2021](https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix) |
 | **T4-T12 blind esses** (low conf.) | 0.170-0.315 | 0 | 2 | 1 | 0 | - | blind, wall, high speed | [pf1_corners](https://www.planetf1.com/features/f1-most-dangerous-corners-ranked) |
-| **T13 banked hairpin** (low conf.) | 0.450-0.508 | 1 | 1 | 0 | 0 | late_brake | lockup | - |
+| **T13 banked left-hander** (low conf.) | 0.450-0.508 | 1 | 1 | 0 | 0 | late_brake | lockup | - |
 | **T21-T22 fast blind left** (low conf.) | 0.790-0.820 | 0 | 3 | 0 | 0 | - | blind, wall, high speed | [sau_2021](https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix), [pf1_corners](https://www.planetf1.com/features/f1-most-dangerous-corners-ranked) |
 | **T27 final corner**  | 0.865-0.913 | 3 | 2 | 1 | 0 | drs, late_brake | defending move, lockup | [sau_2021](https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix) |
 
 - **T1-T2 chicane**: 2021: inside dive, outside pass, both cars off track; most restarts decided here.
 - **Run to T3**: 2021 restart pile-up approaching T3 (Leclerc/Perez, Mazepin/Russell).
 - **T4-T12 blind esses**: Flat-out between walls; no realistic passes.
-- **T13 banked hairpin**: Occasional dive.
-- **T21-T22 fast blind left**: Schumacher crashed at T22 in the 2021 race; a top-ranked dangerous corner.
+- **T13 banked left-hander**: Occasional dive.
+- **T21-T22 fast blind left**: Schumacher lost control at T22 and hit the wall at T23 in the 2021 race; a top-ranked dangerous corner.
 - **T27 final corner**: End of DRS 2; 2021 contact at T26/27 when the leader braked hard.
 
 ### Melbourne
@@ -266,7 +266,7 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 
 | Spot | Lap position | Passes | Incidents | Lap 1 | Wet | How passes happen | What goes wrong | Sources |
 |---|---|---|---|---|---|---|---|---|
-| **Ste Devote (T1)**  | 0.020-0.077 | 2 | 3 | 3 | 2 | late_brake | lap1 funnel, wall | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
+| **Ste Devote (T1)**  | 0.020-0.077 | 1 | 3 | 3 | 2 | late_brake | lap1 funnel, wall | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
 | **Mirabeau (T5)** (med conf.) | 0.246-0.286 | 1 | 1 | 1 | 1 | late_brake | lockup, wall | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
 | **Fairmont/Loews hairpin (T6)**  | 0.303-0.350 | 1 | 1 | 2 | 0 | late_brake | lap1 funnel | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
 | **Nouvelle chicane (after the tunnel)**  | 0.585-0.646 | 2 | 2 | 1 | 1 | late_brake | lockup, kerb | - |
@@ -396,7 +396,7 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 |---|---|---|---|---|---|---|---|---|
 | **T1-T3**  | 0.045-0.125 | 2 | 3 | 3 | 3 | drs, late_brake | lap1 funnel, wet patch, wall | [sgp_2017](https://en.wikipedia.org/wiki/2017_Singapore_Grand_Prix) |
 | **T5** (med conf.) | 0.152-0.205 | 1 | 1 | 1 | 1 | late_brake | wall | - |
-| **T7 (end of Raffles Boulevard)**  | 0.320-0.363 | 3 | 2 | 1 | 1 | drs, late_brake | lockup, wall | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
+| **T7 (end of Raffles Boulevard)**  | 0.320-0.363 | 2 | 2 | 1 | 1 | drs, late_brake | lockup, wall | [pf1_overtaking](https://www.planetf1.com/features/worst-f1-tracks-overtaking-calendar) |
 | **T8-T10** (med conf.) | 0.368-0.451 | 0 | 2 | 0 | 1 | - | wall, kerb | - |
 | **T14 (end of DRS 2)**  | 0.680-0.719 | 2 | 2 | 0 | 1 | drs, late_brake | lockup, wall | - |
 | **Bay section and final corners** (med conf.) | 0.744-0.970 | 0 | 2 | 0 | 1 | - | wall | - |
@@ -488,8 +488,8 @@ Limits: the game cannot know if it is a restart, how old the tyres are or how lo
 
 | Spot | Lap position | Passes | Incidents | Lap 1 | Wet | How passes happen | What goes wrong | Sources |
 |---|---|---|---|---|---|---|---|---|
-| **Tarzan (T1)**  | 0.043-0.093 | 3 | 2 | 3 | 1 | drs, late_brake, outside | lap1 funnel, lockup | [ned_2021](https://en.wikipedia.org/wiki/2021_Dutch_Grand_Prix) |
-| **Hugenholtz banked (T3)** (med conf.) | 0.121-0.200 | 1 | 1 | 2 | 1 | outside | squeeze outside | - |
+| **Tarzan (T1)**  | 0.043-0.093 | 2 | 2 | 3 | 1 | drs, late_brake, outside | lap1 funnel, lockup | [ned_2021](https://en.wikipedia.org/wiki/2021_Dutch_Grand_Prix) |
+| **Hugenholtz banked (T3)** (med conf.) | 0.121-0.200 | 1 | 2 | 2 | 1 | outside | squeeze outside | - |
 | **Scheivlak and the middle sector** (low conf.) | 0.323-0.595 | 0 | 2 | 0 | 2 | - | blind, gravel | - |
 | **T11 (end of DRS 1)**  | 0.692-0.723 | 2 | 1 | 0 | 1 | drs, late_brake | lockup | - |
 | **Arie Luyendyk banked final corner** (med conf.) | 0.773-0.830 | 0 | 1 | 0 | 1 | - | high speed | - |
