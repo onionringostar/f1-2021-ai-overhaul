@@ -18,7 +18,7 @@ import sys
 
 import gamefolder  # asks for the F1 2021 folder and remembers it
 
-VERSION = 'v9'
+VERSION = 'v10'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -36,6 +36,7 @@ PRESETS = [
     'mod/gamedb/variety.txt',           # wet/slide spread by control, more race-pace shapes
     'mod/gamedb/natural_mistakes.txt',  # scripted spin-outs off, pressure lock-ups by track
     'mod/gamedb/organic.txt',           # bigger in-race pace swings, line variety, exit slides
+    'mod/gamedb/tyres_pit_damage.txt',  # AI tyre wear, per-driver pit strategy, wing-damage response, off-line grip
 ]
 DB_BACKUP = os.path.join(ROOT, 'backups', 'gamedb', 'gamedatabases.bin.original')
 ZONE_BACKUP = os.path.join(ROOT, 'backups', '2021_asset_groups')
