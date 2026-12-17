@@ -18,7 +18,7 @@ import sys
 
 import gamefolder  # asks for the F1 2021 folder and remembers it
 
-VERSION = 'v8'
+VERSION = 'v9'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -89,22 +89,21 @@ def restore_zones(game):
     return 0
 
 
-def rule_tracks():
-    """Tracks that have researched zone rules in tools/balanced_rules.json."""
-    import json
-    with open(os.path.join(ROOT, 'tools', 'balanced_rules.json'), encoding='utf-8') as f:
-        return sorted(k for k in json.load(f) if not k.startswith('_'))
+def zone_tracks():
+    """Every track the game has (all 24). Each gets the researched zones in mod/zones_balanced (see tools/build_zones.py)."""
+    with open(os.path.join(ROOT, 'tools', 'track_files.tsv'), encoding='utf-8') as f:
+        return sorted({line.split('\t')[0] for line in f if line.strip()})
 
 
 def install_zones(game):
-    """Researched pass/defend zones (mod/zones_balanced) on the tracks where stock bans them at real passing spots.
-    Built files are reused when present; otherwise they are built from the original game files (needs zstd)."""
-    tracks = rule_tracks()
+    """Researched zones on all 24 tracks: stock bans lifted at real passing spots (tools/balanced_rules.json), Pressure
+    overtaking at each track's main passing spot and no-pass walled sections kept closed (data/track_zones.csv).
+    Always rebuilt from the original game files (needs zstd, bundled) so old built files never linger."""
+    tracks = zone_tracks()
     zdir = 'mod/zones_balanced'
-    if not all(os.path.exists(os.path.join(ROOT, zdir, t + '_common.trackmarkup.zst')) for t in tracks):
-        say('Building track zone files for: ' + ', '.join(tracks))
-        if run(['tools/build_zones.py', game, 'balanced', zdir] + tracks) != 0:
-            return 1
+    say('Building track zone files for %d tracks' % len(tracks))
+    if run(['tools/build_zones.py', game, 'balanced', zdir] + tracks) != 0:
+        return 1
     return run(['tools/install_zones.py', 'install', game, zdir] + tracks)
 
 
