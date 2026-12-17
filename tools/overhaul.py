@@ -18,7 +18,7 @@ import sys
 
 import gamefolder  # asks for the F1 2021 folder and remembers it
 
-VERSION = 'v7'
+VERSION = 'v8'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

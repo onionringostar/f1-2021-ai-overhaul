@@ -9,7 +9,7 @@ track	spot	corner	start	end	ot	inc	lap1	wet	pass	causes	conf	src	note
 bahrain	T1	T1 hairpin (end of main straight)	L1s-0.015	L1e+0.015	3	2	3	1	drs|late_brake|slipstream	lap1_funnel|lockup|defending_move	high	bhr_2021	Main passing spot. A pass that fails into T1 often sets up a switchback into T2-T3.
 bahrain	T2-3	T2-T3 and the run to T4	L1e+0.015	0.185	1	2	3	0	switchback|cutback_exit	lap1_funnel|squeeze_outside	med	bhr_2020	Lap-1 cars spread across the track; a driver moving across on the run to T4 caused Grosjean's 2020 crash.
 bahrain	T4	T4 right-hander	L2s-0.015	G2e	3	2	2	0	drs|late_brake|outside	track_limits|squeeze_outside|kerb	high	bhr_2021	Second DRS zone. Wide entry allows the outside line; exit kerbs and track limits tempt drivers to run wide.
-bahrain	T8	T8 hairpin	L3s-0.012	G4e	1	1	1	0	late_brake	lockup	high	-	Occasional dive after a good exit from T7.
+bahrain	T8	T8 downhill left-hander	L3s-0.012	G4e	1	1	1	0	late_brake	lockup	high	-	Occasional dive after a good exit from T7.
 bahrain	T10	T9-T10 downhill left	L4s-0.015	G5e	2	2	1	0	late_brake	lockup|downhill_braking|tailwind	high	-	Braking while turning downhill; front-left lock-ups and running wide are common.
 bahrain	T11	T11 (end of DRS 3)	D2e-0.02	G6e	2	1	0	0	drs|late_brake	defending_move	med	-	DRS 3 ends into T11; passes here are often set up from T10.
 bahrain	T13	T13 left-hander	G7s	G7e	1	1	0	0	slipstream|late_brake	-	med	-	Rare; mostly sets up a run into T14.
@@ -23,7 +23,7 @@ monza	Ascari	Variante Ascari (T8-T10)	L3s-0.015	G5e	2	2	1	0	drs|slipstream|late_
 monza	Parabolica	Parabolica (Curva Alboreto)	L4s-0.015	G6e	1	2	0	0	late_brake|outside	track_limits|high_speed	high	ita_2020|pf1_corners	Leclerc crashed here in 2020; track-limits deletions.
 hungaroring	T1	T1 downhill right	L1s-0.015	G1e	3	3	3	3	drs|late_brake|slipstream	lap1_funnel|lockup|wet_patch	high	hun_2021|pf1_overtaking	The main pass spot. 2021 wet start: two drivers braked too late and wiped out five cars.
 hungaroring	T2	T2 left-hander	L2s-0.012	G2e	2	2	2	1	switchback|outside|drs	squeeze_outside|track_limits	high	pf1_overtaking	Second DRS zone ends here; cars alongside from T1 fight on.
-hungaroring	T4	T3-T4 fast section	G3s	G4e	1	1	1	1	outside	track_limits|high_speed	med	-	Occasional brave outside moves; off-track passes.
+hungaroring	T4	T3-T4 fast section	G3s	G4e	2	1	1	1	outside	track_limits|high_speed	med	-	Occasional brave outside moves; off-track passes.
 hungaroring	T6	T6-T7 chicane	L3s-0.015	G6e	1	2	1	1	late_brake	kerb|lockup	high	-	Late dive at the chicane; kerb strikes.
 hungaroring	T12	T12 right-hander	L4s-0.015	G9e	1	1	0	1	late_brake	lockup	high	-	Rare dives.
 hungaroring	T14	T14 final corner	G11s	G11e	0	1	0	1	-	track_limits	med	-	Exit speed sets up T1; no passes.
@@ -36,8 +36,8 @@ imola	Rivazza	Rivazza	L4s-0.015	G7e	1	1	1	2	late_brake	cold_tyres|restart_concer
 jeddah	T1	T1-T2 chicane	L1s-0.02	G1e	3	3	3	0	drs|late_brake|outside	lap1_funnel|restart_concertina|track_limits|defending_move	high	sau_2021	2021: inside dive, outside pass, both cars off track; most restarts decided here.
 jeddah	T3	Run to T3	G1e	G2e	1	2	3	0	-	restart_concertina|wall	med	sau_2021	2021 restart pile-up approaching T3 (Leclerc/Perez, Mazepin/Russell).
 jeddah	Esses	T4-T12 blind esses	G2e	G4s	0	2	1	0	-	blind|wall|high_speed	low	pf1_corners	Flat-out between walls; no realistic passes.
-jeddah	T13	T13 banked hairpin	G5s	G5e	1	1	0	0	late_brake	lockup	low	-	Occasional dive.
-jeddah	T22	T21-T22 fast blind left	0.79	G7s	0	3	0	0	-	blind|wall|high_speed	low	sau_2021|pf1_corners	Schumacher crashed at T22 in the 2021 race; a top-ranked dangerous corner.
+jeddah	T13	T13 banked left-hander	G5s	G5e	1	1	0	0	late_brake	lockup	low	-	Occasional dive.
+jeddah	T22	T21-T22 fast blind left	0.79	G7s	0	3	0	0	-	blind|wall|high_speed	low	sau_2021|pf1_corners	Schumacher lost control at T22 and hit the wall at T23 in the 2021 race; a top-ranked dangerous corner.
 jeddah	T27	T27 final corner	L2s-0.015	G7e	3	2	1	0	drs|late_brake	defending_move|lockup	high	sau_2021	End of DRS 2; 2021 contact at T26/27 when the leader braked hard.
 abu_dhabi	T1	T1 left-hander	L1s-0.015	G1e	1	2	3	0	late_brake	lap1_funnel	high	-	Short run from the grid; lap-1 contact.
 abu_dhabi	T5	T5 hairpin	L2s-0.015	G2e	2	2	1	0	late_brake	lockup|defending_move	high	abu_2021	The decisive last-lap pass in 2021 came from a late dive here.
@@ -77,7 +77,7 @@ mexico	T1	T1-T3 (end of the 1.2 km straight)	L1s-0.02	G1e	3	3	3	0	slipstream|drs
 mexico	T4	T4 (end of DRS 2)	L2s-0.015	G2e	2	1	1	0	drs|late_brake	lockup	high	-	Second pass spot.
 mexico	Esses	T7-T11 esses	G5s	G6e	0	1	0	0	-	track_limits	med	-	Follow-only section.
 mexico	Stadium	Stadium T12 (end of DRS 3)	L3s-0.015	G7e	1	1	0	0	drs|late_brake	lockup	high	-	Occasional dive.
-monaco	T1	Ste Devote (T1)	L1s-0.015	G1e	2	3	3	2	late_brake	lap1_funnel|wall	high	pf1_overtaking	Lap-1 congestion; walls.
+monaco	T1	Ste Devote (T1)	L1s-0.015	G1e	1	3	3	2	late_brake	lap1_funnel|wall	high	pf1_overtaking	Lap-1 congestion; walls.
 monaco	Mirabeau	Mirabeau (T5)	G3s	G3e	1	1	1	1	late_brake	lockup|wall	med	pf1_overtaking	Occasional lunge.
 monaco	Hairpin	Fairmont/Loews hairpin (T6)	L2s-0.012	G4e	1	1	2	0	late_brake	lap1_funnel	high	pf1_overtaking	Lap-1 queue; slow contact.
 monaco	Chicane	Nouvelle chicane (after the tunnel)	L3s-0.02	G8e	2	2	1	1	late_brake	lockup|kerb	high	-	Only real braking zone after a straight.
@@ -115,7 +115,7 @@ silverstone	Stowe	Stowe (end of DRS 2)	L3s-0.015	G10e	3	2	0	1	drs|slipstream|lat
 silverstone	Club	Vale and Club	L4s-0.015	G11e	2	2	0	1	late_brake	lockup|track_limits	high	-	Late-braking chicane.
 singapore	T1	T1-T3	L1s-0.015	G2e	2	3	3	3	drs|late_brake	lap1_funnel|wet_patch|wall	high	sgp_2017	2017 wet start crash before T1.
 singapore	T5	T5	G3s	G3e	1	1	1	1	late_brake	wall	med	-	Occasional dive.
-singapore	T7	T7 (end of Raffles Boulevard)	L2s-0.015	G4e	3	2	1	1	drs|late_brake	lockup|wall	high	pf1_overtaking	The one clear pass spot.
+singapore	T7	T7 (end of Raffles Boulevard)	L2s-0.015	G4e	2	2	1	1	drs|late_brake	lockup|wall	high	pf1_overtaking	The one clear pass spot.
 singapore	T10	T8-T10	G5s	G6e	0	2	0	1	-	wall|kerb	med	-	Walls; kerb strikes.
 singapore	T14	T14 (end of DRS 2)	L3s-0.015	G10e	2	2	0	1	drs|late_brake	lockup|wall	high	-	Second pass spot.
 singapore	Bay	Bay section and final corners	G11s	G14e	0	2	0	1	-	wall	med	-	Walls everywhere; mistakes caused by fatigue late in the race.
@@ -145,8 +145,8 @@ texas	T11	T11 hairpin	L2s-0.015	G6e	1	1	0	0	late_brake	lockup	high	-	Sets up the
 texas	T12	T12 (end of the back straight)	L3s-0.02	G7e	3	2	0	0	drs|slipstream|late_brake	lockup|defending_move	high	usa_2021	Main pass spot.
 texas	Stadium	Stadium T13-T15	G8s	G9e	1	1	0	0	switchback	track_limits	med	-	Switchbacks from T12.
 texas	Final	T19-T20	L4s-0.015	G11e	1	1	0	0	late_brake	track_limits	high	-	Positioning for the T1 slipstream.
-zandvoort	T1	Tarzan (T1)	L1s-0.015	G10e	3	2	3	1	drs|late_brake|outside	lap1_funnel|lockup	high	ned_2021	Main pass spot; outside line works too.
-zandvoort	T3	Hugenholtz banked (T3)	G1s	G2e	1	1	2	1	outside	squeeze_outside	med	-	Banking allows two lines.
+zandvoort	T1	Tarzan (T1)	L1s-0.015	G10e	2	2	3	1	drs|late_brake|outside	lap1_funnel|lockup	high	ned_2021	Main pass spot; outside line works too.
+zandvoort	T3	Hugenholtz banked (T3)	G1s	G2e	1	2	2	1	outside	squeeze_outside	med	-	Banking allows two lines.
 zandvoort	Middle	Scheivlak and the middle sector	G3s	G6e	0	2	0	2	-	blind|gravel	low	-	Fast, narrow, gravel; follow-only.
 zandvoort	T11	T11 (end of DRS 1)	L3s-0.015	G7e	2	1	0	1	drs|late_brake	lockup	high	-	Second pass spot.
 zandvoort	Final	Arie Luyendyk banked final corner	G9s	G9e	0	1	0	1	-	high_speed	med	-	Flat-out banking onto the DRS straight.

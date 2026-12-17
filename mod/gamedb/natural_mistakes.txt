@@ -13,6 +13,10 @@
 # v5 mechanical: stock gate MinimumLapCount=10 means a 25% race (e.g. 14 laps) only sees faults in its last laps.
 #   Lowered to 2, so a mild fault (power/gearbox loss, slow puncture) can happen at any time, spread by the game's
 #   own random roll. Per-race Failures (retirements) capped at 0-1 instead of stock 2-3 so nothing drastic.
+# v8: pressure range x1.5 (was x1.3): a car forced off line and braking beside or behind its rival is inside the
+#   lock-up window more often. Engine limit: no key makes braking worse off the racing line or on dirty track; grip there
+#   is the game's tyre physics, which the AI's brake point ignores. This widens when lock-ups can happen; they are
+#   still random rolls, and the overshoot afterwards comes from physics.
 # Values are multiplied from STOCK; a later line for the same setting replaces an earlier one.
 
 # 1) No scripted crashes
@@ -22,15 +26,15 @@ canned_events.Per-race DNFs.Per-race DNF_*.Accidents.SideSwipe.maximum = 0
 
 # 2) Lock-ups: fewer unforced ones, longer pressure range, more variety in how big they are
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.Random.RaceChance *= 0.8
-canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.Pressure.Distance *= 1.5          # 14-16 m -> 21-24 m (v8; was 1.3)
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.MinDuration = 0.3
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Dry.MaxDuration = 1.4
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.Random.RaceChance *= 0.8
-canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.Pressure.Distance *= 1.5          # 14-16 m -> 21-24 m (v8; was 1.3)
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.MinDuration = 0.3
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Intermediate.MaxDuration = 1.4
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.Random.RaceChance *= 0.8
-canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.Pressure.Distance *= 1.3          # 14-16 m -> 18-21 m
+canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.Pressure.Distance *= 1.5          # 14-16 m -> 21-24 m (v8; was 1.3)
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.MinDuration = 0.3
 canned_events.Per-race DNFs.Per-race DNF_*.LockUps.Wet.MaxDuration = 1.4
 
