@@ -39,7 +39,7 @@ HV+"merge_to_racing_line_peak_attraction": ("0-1", "Pull while merging back to t
 HV+"racing_extent_peak_attraction": ("0-1", "Pull to stay within the racing extent (normal track width).", "0.3-0.5", "name+value"),
 HV+"swerve_peak_attraction": ("0-1", "Pull of the tyre-warming weave target.", "leave", "name+value"),
 HV+"track_extent_peak_attraction": ("0-1", "Pull to stay inside the white lines.", "0.2-0.4", "name+value"),
-HV+"runoff_extent_peak_attraction": ("0-1", "Pull to stay out of run-off. Lower = more willing to use run-off when squeezed.", "0.1-0.3", "name+value"),
+HV+"runoff_extent_peak_attraction": ("0-1", "Pull to stay out of run-off. Lower = more willing to use run-off when squeezed.", "below 0.3 (0.3 crashes)", "name+value"),
 HV+"vehicle_awareness_time": ("s of look-ahead", "How far ahead in time the AI predicts other cars' paths when building its heat map. Main 'awareness' lever: higher = sees closing cars sooner, fewer blind turn-ins.", "3-6", "code"),
 HV+"vehicle_analysis_buffer": ("s or m margin", "Extra margin added around predicted car positions.", "0.05-0.2", "name+value"),
 HV+"vehicle_danger_space": ("fraction of car size", "Extra 'danger' zone painted around other cars that the AI avoids. Higher = more respect, less contact.", "0.2-0.4", "code"),
