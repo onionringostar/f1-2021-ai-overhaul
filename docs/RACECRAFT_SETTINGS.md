@@ -63,7 +63,9 @@ Commands (run in the project folder): `python tools\racecraft\f1_racecraft.py ch
   (stock 0-2 scripted spin-outs per race, none on Monaco, Singapore, Baku, Jeddah), `LockUps.<Dry|Intermediate|Wet>.Pressure.Chance /
   FirstLapChance / Distance` (lock-ups when braking within Distance metres of a rival, only in the track's lock-up zones,
   trackmarkup `canned_event_wheel_lockup` race_type Pressure), `Random.Race/Practice/QualifyingChance`, `Min/MaxDuration`,
-  plus Faults and Failures. Global gates: `canned_events.Accidents/Faults/Failures.MinimumLapCount = 10`.
+  plus `Failures.minimum/maximum` and `Faults.<Engine|Tyre|ERS|DRS|Gearbox|GearJammed|MissingGear>.minimum/maximum/
+  minimumDuration/maximumDuration` (stock uses only Engine and Tyre). `canned_events.Accidents/Faults/Failures.MinimumLapCount
+  = 10` is the shortest race that can have them.
   Preset `mod/gamedb/natural_mistakes.txt` turns scripted spin-outs off and moves mistakes to pressure lock-ups with
   per-track factors (see the file). The person does not want scripted crashes or lap gates.
 - **Wet:** per car type, `exit_fallibility.max_throttle_error_by_grip_wet` is identical to the dry curve;

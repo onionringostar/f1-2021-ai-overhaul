@@ -1,2 +1,0 @@
-ai_override_03 split: 0.53-0.555 and ai_override_03_b 0.6465-0.71
-ai_override_03 -> 0.53-0.555  : Nouvelle chicane after the tunnel (0.585-0.6465) is Monaco's main passing spot: allow defending from 0.555 through the chicane; blocking stays banned in the tunnel before it and Tabac/Piscine after it

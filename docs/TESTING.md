@@ -9,7 +9,7 @@ Goal: compare stock and modded AI on the same race, with numbers from the race l
 ## Fixed race setup (keep identical for every run)
 Grand Prix mode, same team and car, AI difficulty unchanged, damage Simulation, 25% race length,
 dry weather (wet only for scenario G), same assists, same grid slot (start P10).
-Tracks: Bahrain, Monza, Hungaroring.
+Tracks: Bahrain and Monza (COLLECT_DATA.bat), others by hand.
 
 ## Each run
 The easy way is COLLECT_DATA.bat: it installs each setup, runs the logger and files the results for you.

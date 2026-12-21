@@ -40,7 +40,11 @@ def main():
     assert p['ai_lap_best_s'] == 95.0
     assert p['ai_driver_median_spread_s'] == 1.0, p   # medians 95.0, 95.5, 96.0
     assert p['player_lap_median_s'] == 99.0
-    assert L.summary()['logger_version'] == 4
+    # on-track passes: lap 1, pit-stop swaps (car 3 pits on lap 3, so laps 2-4 count as its stop) and the player are left out
+    L.events = [{'time': 0, 'lap': lap, 'type': 'overtake', 'car': a, 'other': b, 'pairing': pair, 'info': ''} for lap, a, b, pair in (
+        (1, 'Car1', 'Car2', 'AI-AI'), (2, 'Car1', 'Car2', 'AI-AI'), (4, 'Car1', 'Car3', 'AI-AI'), (4, 'Car0', 'Car1', 'AI-player'))]
+    assert L.summary()['overtakes_real_AI_AI'] == 1, L.summary()
+    assert L.summary()['logger_version'] == 5
     # a flashback to before lap 3 must drop the laps recorded after it
     L.rewind(12.0)
     assert all(l[3] <= 12.0 for l in L.laps)

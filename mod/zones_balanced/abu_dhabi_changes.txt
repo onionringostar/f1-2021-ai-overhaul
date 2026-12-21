@@ -1,1 +1,0 @@
-ai_override_01 -> 0.512-0.600  : Back straight: allow taking a defensive line in the last ~300 m before the hairpin braking zone (0.660)

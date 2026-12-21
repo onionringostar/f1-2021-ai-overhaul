@@ -10,7 +10,10 @@ INSTALL.bat and RESTORE.bat call this. Game folder: asked for on each run (saved
 There is only ever one version of the overhaul in this folder: the files listed in PRESETS below. A new version
 changes those files in place (git history keeps the old ones), so there are no v1/v2/v3 copies or installers.
 Every install starts again from the backed-up original database, so installing twice never stacks.
+If the game still has a version that was installed from another folder (a new release unzipped next to the old one),
+install and restore find that folder, or ask for it, and put its saved originals back first.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -18,9 +21,12 @@ import sys
 
 import gamefolder  # asks for the F1 2021 folder and remembers it
 
-VERSION = 'v10'
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'gamedb'))
+import gamedb  # noqa: E402  (checksums of the known original database)
+
+VERSION = 'v11'
+
 ROOT = os.path.dirname(HERE)
 EXE = 'F1_2021_dx12.exe'
 PY = sys.executable
@@ -40,6 +46,7 @@ PRESETS = [
 ]
 DB_BACKUP = os.path.join(ROOT, 'backups', 'gamedb', 'gamedatabases.bin.original')
 ZONE_BACKUP = os.path.join(ROOT, 'backups', '2021_asset_groups')
+ZONES_FAILED = 3  # install() result: database installed, track zones not
 ZONE_STATE = os.path.join(ROOT, 'backups', 'installed.json')
 
 
@@ -90,6 +97,101 @@ def restore_zones(game):
     return 0
 
 
+def live_db(game):
+    return os.path.join(game, gamedb.DB_REL)
+
+
+def read_json(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def old_backup(folder):
+    """The backups folder of another copy of this mod, if its saved database is a known original; else ''."""
+    b = os.path.join(folder, 'backups')
+    orig = os.path.join(b, 'gamedb', 'gamedatabases.bin.original')
+    if os.path.isfile(orig) and gamedb.sha256(orig) in gamedb.STOCK_SHA256:
+        return b
+    return ''
+
+
+def find_old_backup(installed_sha):
+    """Look next to this folder for the copy of the mod that installed what the game has now."""
+    parent = os.path.dirname(ROOT)
+    near = []
+    for base in (parent, os.path.dirname(parent)):
+        try:
+            near += [os.path.join(base, d) for d in sorted(os.listdir(base))]
+        except OSError:
+            pass
+    near += [os.path.join(d, os.path.basename(ROOT)) for d in near]
+    for d in near:
+        state = read_json(os.path.join(d, 'backups', 'gamedb', 'state.json'))
+        if state.get('installed_sha256') == installed_sha and old_backup(d):
+            return old_backup(d)
+    return ''
+
+
+def restore_from(backups, game):
+    """Put the originals saved by another copy of the mod back into the game. Every file is checked before and after."""
+    zone_state = os.path.join(backups, 'installed.json')
+    jobs = [(os.path.join(backups, e['rel']), os.path.join(game, e['rel']), e['sha256'])
+            for e in read_json(zone_state).values()]
+    orig = os.path.join(backups, 'gamedb', 'gamedatabases.bin.original')
+    jobs.append((orig, live_db(game), gamedb.sha256(orig)))  # last: until it is back, a stopped run can start over
+    say('Checking the %d saved original files in %s' % (len(jobs), backups))
+    for src, _, sha in jobs:
+        if not os.path.isfile(src) or gamedb.sha256(src) != sha:
+            say('The saved original %s is missing or damaged. Nothing was changed.' % src)
+            return 1
+    for src, dst, sha in jobs:
+        shutil.copyfile(src, dst)
+        if gamedb.sha256(dst) != sha:
+            say('Copying back %s failed.' % dst)
+            return 1
+    if os.path.exists(zone_state):
+        with open(zone_state, 'w', encoding='utf-8') as f:
+            f.write('{}')
+    # so that copy is not taken for the installed one again
+    state_file = os.path.join(backups, 'gamedb', 'state.json')
+    state = read_json(state_file)
+    state.pop('installed_sha256', None)
+    state.pop('installed_presets', None)
+    with open(state_file, 'w', encoding='utf-8') as f:
+        json.dump(state, f, indent=2)
+    say('The original game files are back.')
+    return 0
+
+
+def undo_other_copy(game):
+    """If another copy of the mod changed the game and this folder has no originals, undo that first. 0 = ready."""
+    if os.path.exists(DB_BACKUP):
+        return 0
+    cur = gamedb.sha256(live_db(game))
+    if cur in gamedb.STOCK_SHA256:
+        return 0
+    say('The game database is already changed, and the originals are not in this folder.')
+    b = find_old_backup(cur)
+    while not b:
+        try:
+            text = gamefolder.clean(input('If you installed an earlier version of this mod from another folder, type or paste that '
+                                          'folder\n(the one with its INSTALL.bat and "backups"), or press Enter to stop: '))
+        except EOFError:
+            text = ''
+        if not text:
+            say('Stopped, nothing was changed. If the earlier folder is gone, use "Verify integrity of game files" in Steam\n'
+                'to get the original files back, then run this again.')
+            return 1
+        b = old_backup(text)
+        if not b:
+            say('No saved original game database in %s.' % os.path.join(text, 'backups'))
+    say('Found an earlier copy of the mod: %s' % os.path.dirname(b))
+    return restore_from(b, game)
+
+
 def zone_tracks():
     """Every track the game has (all 24). Each gets the researched zones in mod/zones_balanced (see tools/build_zones.py)."""
     with open(os.path.join(ROOT, 'tools', 'track_files.tsv'), encoding='utf-8') as f:
@@ -110,36 +212,55 @@ def install_zones(game):
 
 def install(game):
     say('Installing the F1 2021 AI overhaul %s into %s' % (VERSION, game))
+    if undo_other_copy(game) != 0:
+        return 1
     if build_personalities(game=game) != 0:
         return 1
-    if os.path.exists(DB_BACKUP):
-        # rules check on the whole build (nothing scripted or lap-gated, human slot untouched, values in range)
-        if run(['tools/gamedb/check_overhaul.py', DB_BACKUP] + PRESETS) != 0:
-            return 1
+    # rules check on the whole build, before anything is written. The first install has no backup yet, so it reads the
+    # game's own file, which is the original at that point (gamedb.py refuses to install over anything else).
+    if run(['tools/gamedb/check_overhaul.py', DB_BACKUP if os.path.exists(DB_BACKUP) else live_db(game)] + PRESETS) != 0:
+        return 1
     if run(['tools/gamedb/gamedb.py', 'install', game] + PRESETS) != 0:
         return 1
     run(['tools/gamedb/gamedb.py', 'status', game])
     if install_zones(game) != 0:
-        say('Track zone files were NOT installed (the rest of the overhaul is). Copy the text above into the chat.')
+        restore_zones(game)
+        say('\nPARTLY INSTALLED: the driving changes are in, but the track zones failed (see the text above).')
+        say(zone_status(game) + '\nCopy the text above into the chat.')
+        return ZONES_FAILED
+    say('\nInstalled: overhaul %s, driving changes and track zones.' % VERSION)
     return 0
 
 
 def restore(game):
     say('Putting the original game files back in %s' % game)
-    rc = 0
+    rc = undo_other_copy(game)
     if os.path.exists(DB_BACKUP):
         rc |= run(['tools/gamedb/gamedb.py', 'restore', game])
-    else:
-        say('game database: never changed by this mod, nothing to restore')
+    elif rc == 0:
+        say('game database: original')
     rc |= restore_zones(game)
     status(game)
     return rc
 
 
+def zone_status(game):
+    if zones_installed():
+        return 'track zone files: changed (RESTORE.bat puts them back)'
+    r = subprocess.run([PY, 'tools/install_zones.py', 'leftovers', game], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode == 0:
+        return 'track zone files: original'
+    tracks = ', '.join(r.stdout.split())
+    if not tracks:
+        return 'track zone files: could not be checked\n' + r.stderr
+    return ('track zone files: STILL CHANGED by another copy of this mod: %s\n'
+            'Run RESTORE.bat in that folder, or "Verify integrity of game files" in Steam.' % tracks)
+
+
 def status(game):
     say('Overhaul in this folder: %s' % VERSION)
     run(['tools/gamedb/gamedb.py', 'status', game])
-    say('track zone files: %s' % ('changed (RESTORE.bat puts them back)' if zones_installed() else 'original'))
+    say(zone_status(game))
     return 0
 
 
@@ -153,7 +274,7 @@ def main(argv):
         say('F1 2021 is still running. Close the game, then run this again.')
         return 1
     rc = {'install': install, 'restore': restore, 'status': status}[cmd](game_dir)
-    if rc != 0 and cmd == 'install':
+    if rc not in (0, ZONES_FAILED) and cmd == 'install':
         say('\nSomething went wrong; the game database was NOT changed. Copy the text above into the chat.')
     return rc
 

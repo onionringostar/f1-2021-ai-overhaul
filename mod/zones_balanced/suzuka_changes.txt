@@ -1,1 +1,0 @@
-ai_override_01 -> 0.093-0.124 {'overtake': 'Default'} : Main straight into turn 1 (inside the DRS zone, before the 0.122 braking point) is Suzuka's main overtaking spot

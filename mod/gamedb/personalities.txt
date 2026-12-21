@@ -17,6 +17,7 @@
 @lewis_hamilton.overtake.braking_zone_abort_overtake_time *= 1.035
 @lewis_hamilton.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @lewis_hamilton.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@lewis_hamilton.overtake.oppertunist_overtake_time *= 1.200
 @lewis_hamilton.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 @lewis_hamilton.race_start.max_bad_start_lower_bound *= 0.950
 @lewis_hamilton.race_start.max_bad_start_upper_bound *= 0.950
@@ -44,6 +45,7 @@
 @valtteri_bottas.overtake.braking_zone_abort_overtake_time *= 1.175
 @valtteri_bottas.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @valtteri_bottas.overtake.close_range_car_lengths_to_start_overtake *= 0.925
+@valtteri_bottas.overtake.oppertunist_overtake_time *= 0.850
 @valtteri_bottas.overtake.oppertunist_overtake_track_speed_difference *= 1.075
 @valtteri_bottas.race_start.max_bad_start_lower_bound *= 1.100
 @valtteri_bottas.race_start.max_bad_start_upper_bound *= 1.100
@@ -73,6 +75,7 @@ entrants.drivers.driver_{valtteri_bottas}.driver_characteristics.reaction_speed 
 @max_verstappen.overtake.braking_zone_abort_overtake_time *= 0.860
 @max_verstappen.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @max_verstappen.overtake.close_range_car_lengths_to_start_overtake *= 1.225
+@max_verstappen.overtake.oppertunist_overtake_time *= 1.400
 @max_verstappen.overtake.oppertunist_overtake_track_speed_difference *= 0.775
 @max_verstappen.race_start.max_bad_start_lower_bound *= 0.925
 @max_verstappen.race_start.max_bad_start_upper_bound *= 0.925
@@ -96,6 +99,7 @@ entrants.drivers.driver_{max_verstappen}.driver_characteristics.reaction_speed =
 @sergio_perez.overtake.braking_zone_abort_overtake_time *= 0.965
 @sergio_perez.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @sergio_perez.overtake.close_range_car_lengths_to_start_overtake *= 1.125
+@sergio_perez.overtake.oppertunist_overtake_time *= 1.250
 @sergio_perez.overtake.oppertunist_overtake_track_speed_difference *= 0.875
 @sergio_perez.race_start.max_bad_start_lower_bound *= 0.950
 @sergio_perez.race_start.max_bad_start_upper_bound *= 0.950
@@ -110,7 +114,7 @@ entrants.drivers.driver_{sergio_perez}.driver_characteristics.control = 0.844   
 entrants.drivers.driver_{sergio_perez}.driver_characteristics.reaction_speed = 0.816   # stock 0.8
 
 # charles_leclerc: brave late braker; Monaco Q3 crash; second-highest crash bill of 2021
-#   attack +0.6, risk +0.5, defend +0.3, consist -0.2, starts +0.1, ers +0.1, wet +0.5
+#   attack +0.6, risk +0.5, defend +0.3, consist +0.0, starts +0.1, ers +0.1, wet +0.5
 @charles_leclerc.blocking.max_blocking_distance *= 1.150
 @charles_leclerc.blocking.max_blocking_distance_at_race_start *= 1.120
 @charles_leclerc.blocking.start_blocking_maximum_time_to_corner *= 1.120
@@ -119,13 +123,11 @@ entrants.drivers.driver_{sergio_perez}.driver_characteristics.reaction_speed = 0
 @charles_leclerc.ers_use.push_to_defend_battery_level *= 0.820
 @charles_leclerc.ers_use.push_to_overtake_battery_level *= 0.820
 @charles_leclerc.ers_use.push_to_overtake_speed_differential *= 0.880
-@charles_leclerc.exit_fallibility.throttle_error_practice *= 1.060
-@charles_leclerc.exit_fallibility.throttle_error_qualifying_race *= 1.060
-@charles_leclerc.offset_variation.max_offset *= 1.030
 @charles_leclerc.overtake.attacker_close_enough_car_lengths *= 1.090
 @charles_leclerc.overtake.braking_zone_abort_overtake_time *= 0.895
 @charles_leclerc.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
 @charles_leclerc.overtake.close_range_car_lengths_to_start_overtake *= 1.150
+@charles_leclerc.overtake.oppertunist_overtake_time *= 1.300
 @charles_leclerc.overtake.oppertunist_overtake_track_speed_difference *= 0.850
 @charles_leclerc.race_start.max_bad_start_lower_bound *= 0.975
 @charles_leclerc.race_start.max_bad_start_upper_bound *= 0.975
@@ -136,7 +138,7 @@ entrants.drivers.driver_{sergio_perez}.driver_characteristics.reaction_speed = 0
 @charles_leclerc.race_start.min_reaction_time_lower_bound *= 0.975
 @charles_leclerc.race_start.min_reaction_time_upper_bound *= 0.975
 entrants.drivers.driver_{charles_leclerc}.driver_characteristics.aggression = 0.910   # stock 0.85
-entrants.drivers.driver_{charles_leclerc}.driver_characteristics.control = 0.824   # stock 0.8
+entrants.drivers.driver_{charles_leclerc}.driver_characteristics.control = 0.830   # stock 0.8
 entrants.drivers.driver_{charles_leclerc}.driver_characteristics.reaction_speed = 0.808   # stock 0.8
 
 # carlos_sainz-jr: consistent and improving all year; a few mistakes
@@ -154,6 +156,7 @@ entrants.drivers.driver_{charles_leclerc}.driver_characteristics.reaction_speed 
 @carlos_sainz-jr.overtake.braking_zone_abort_overtake_time *= 1.070
 @carlos_sainz-jr.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @carlos_sainz-jr.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@carlos_sainz-jr.overtake.oppertunist_overtake_time *= 1.100
 @carlos_sainz-jr.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @carlos_sainz-jr.race_start.max_bad_start_lower_bound *= 0.875
 @carlos_sainz-jr.race_start.max_bad_start_upper_bound *= 0.875
@@ -182,6 +185,7 @@ entrants.drivers.driver_{carlos_sainz-jr}.driver_characteristics.reaction_speed 
 @lando_norris.overtake.braking_zone_abort_overtake_time *= 1.070
 @lando_norris.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @lando_norris.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@lando_norris.overtake.oppertunist_overtake_time *= 1.150
 @lando_norris.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @lando_norris.race_start.max_bad_start_lower_bound *= 0.950
 @lando_norris.race_start.max_bad_start_upper_bound *= 0.950
@@ -196,7 +200,7 @@ entrants.drivers.driver_{lando_norris}.driver_characteristics.control = 0.898   
 entrants.drivers.driver_{lando_norris}.driver_characteristics.reaction_speed = 0.866   # stock 0.85
 
 # daniel_ricciardo: late-braking lunges; canny race execution (Monza win from a strong start)
-#   attack +0.7, risk +0.6, defend +0.1, consist +0.1, starts +0.4, ers +0.0, wet +0.1
+#   attack +0.7, risk +0.3, defend +0.1, consist +0.1, starts +0.4, ers +0.0, wet +0.1
 @daniel_ricciardo.blocking.max_blocking_distance *= 1.100
 @daniel_ricciardo.blocking.max_blocking_distance_at_race_start *= 1.080
 @daniel_ricciardo.blocking.start_blocking_maximum_time_to_corner *= 1.080
@@ -207,9 +211,10 @@ entrants.drivers.driver_{lando_norris}.driver_characteristics.reaction_speed = 0
 @daniel_ricciardo.exit_fallibility.throttle_error_qualifying_race *= 0.970
 @daniel_ricciardo.offset_variation.max_offset *= 0.985
 @daniel_ricciardo.overtake.attacker_close_enough_car_lengths *= 1.105
-@daniel_ricciardo.overtake.braking_zone_abort_overtake_time *= 0.860
-@daniel_ricciardo.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
+@daniel_ricciardo.overtake.braking_zone_abort_overtake_time *= 0.948
+@daniel_ricciardo.overtake.close_range_car_lengths_to_continue_overtake *= 1.030
 @daniel_ricciardo.overtake.close_range_car_lengths_to_start_overtake *= 1.175
+@daniel_ricciardo.overtake.oppertunist_overtake_time *= 1.350
 @daniel_ricciardo.overtake.oppertunist_overtake_track_speed_difference *= 0.825
 @daniel_ricciardo.race_start.max_bad_start_lower_bound *= 0.900
 @daniel_ricciardo.race_start.max_bad_start_upper_bound *= 0.900
@@ -224,7 +229,7 @@ entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.control = 0.87
 entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.reaction_speed = 0.942   # stock 0.91
 
 # fernando_alonso: racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one
-#   attack +0.6, risk +0.4, defend +1.0, consist +0.6, starts +0.9, ers +0.3, wet +0.6
+#   attack +0.6, risk +0.4, defend +0.8, consist +0.6, starts +0.7, ers +0.3, wet +0.6
 @fernando_alonso.blocking.max_blocking_distance *= 1.250
 @fernando_alonso.blocking.max_blocking_distance_at_race_start *= 1.200
 @fernando_alonso.blocking.start_blocking_maximum_time_to_corner *= 1.200
@@ -240,15 +245,16 @@ entrants.drivers.driver_{daniel_ricciardo}.driver_characteristics.reaction_speed
 @fernando_alonso.overtake.braking_zone_abort_overtake_time *= 0.930
 @fernando_alonso.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @fernando_alonso.overtake.close_range_car_lengths_to_start_overtake *= 1.150
+@fernando_alonso.overtake.oppertunist_overtake_time *= 1.300
 @fernando_alonso.overtake.oppertunist_overtake_track_speed_difference *= 0.850
-@fernando_alonso.race_start.max_bad_start_lower_bound *= 0.775
-@fernando_alonso.race_start.max_bad_start_upper_bound *= 0.775
-@fernando_alonso.race_start.max_reaction_time_lower_bound *= 0.775
-@fernando_alonso.race_start.max_reaction_time_upper_bound *= 0.775
-@fernando_alonso.race_start.min_bad_start_lower_bound *= 0.775
-@fernando_alonso.race_start.min_bad_start_upper_bound *= 0.775
-@fernando_alonso.race_start.min_reaction_time_lower_bound *= 0.775
-@fernando_alonso.race_start.min_reaction_time_upper_bound *= 0.775
+@fernando_alonso.race_start.max_bad_start_lower_bound *= 0.825
+@fernando_alonso.race_start.max_bad_start_upper_bound *= 0.825
+@fernando_alonso.race_start.max_reaction_time_lower_bound *= 0.825
+@fernando_alonso.race_start.max_reaction_time_upper_bound *= 0.825
+@fernando_alonso.race_start.min_bad_start_lower_bound *= 0.825
+@fernando_alonso.race_start.min_bad_start_upper_bound *= 0.825
+@fernando_alonso.race_start.min_reaction_time_lower_bound *= 0.825
+@fernando_alonso.race_start.min_reaction_time_upper_bound *= 0.825
 entrants.drivers.driver_{fernando_alonso}.driver_characteristics.aggression = 1.000   # stock 0.93
 entrants.drivers.driver_{fernando_alonso}.driver_characteristics.control = 1.000   # stock 0.97
 
@@ -267,12 +273,13 @@ entrants.drivers.driver_{fernando_alonso}.driver_characteristics.control = 1.000
 @esteban_ocon.overtake.braking_zone_abort_overtake_time *= 1.070
 @esteban_ocon.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @esteban_ocon.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@esteban_ocon.overtake.oppertunist_overtake_time *= 1.050
 @esteban_ocon.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 entrants.drivers.driver_{esteban_ocon}.driver_characteristics.aggression = 0.886   # stock 0.85
 entrants.drivers.driver_{esteban_ocon}.driver_characteristics.control = 0.816   # stock 0.78
 
 # pierre_gasly: quick and tidy in races but lost the most places on lap 1 of anyone in 2021 (31)
-#   attack +0.4, risk +0.2, defend +0.3, consist +0.3, starts -0.6, ers +0.0, wet +0.3
+#   attack +0.4, risk +0.2, defend +0.3, consist +0.3, starts -0.3, ers +0.0, wet +0.3
 @pierre_gasly.blocking.max_blocking_distance *= 1.150
 @pierre_gasly.blocking.max_blocking_distance_at_race_start *= 1.120
 @pierre_gasly.blocking.start_blocking_maximum_time_to_corner *= 1.120
@@ -284,18 +291,19 @@ entrants.drivers.driver_{esteban_ocon}.driver_characteristics.control = 0.816   
 @pierre_gasly.offset_variation.max_offset *= 0.955
 @pierre_gasly.overtake.attacker_close_enough_car_lengths *= 1.060
 @pierre_gasly.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@pierre_gasly.overtake.oppertunist_overtake_time *= 1.200
 @pierre_gasly.overtake.oppertunist_overtake_track_speed_difference *= 0.900
-@pierre_gasly.race_start.max_bad_start_lower_bound *= 1.150
-@pierre_gasly.race_start.max_bad_start_upper_bound *= 1.150
-@pierre_gasly.race_start.max_reaction_time_lower_bound *= 1.150
-@pierre_gasly.race_start.max_reaction_time_upper_bound *= 1.150
-@pierre_gasly.race_start.min_bad_start_lower_bound *= 1.150
-@pierre_gasly.race_start.min_bad_start_upper_bound *= 1.150
-@pierre_gasly.race_start.min_reaction_time_lower_bound *= 1.150
-@pierre_gasly.race_start.min_reaction_time_upper_bound *= 1.150
+@pierre_gasly.race_start.max_bad_start_lower_bound *= 1.075
+@pierre_gasly.race_start.max_bad_start_upper_bound *= 1.075
+@pierre_gasly.race_start.max_reaction_time_lower_bound *= 1.075
+@pierre_gasly.race_start.max_reaction_time_upper_bound *= 1.075
+@pierre_gasly.race_start.min_bad_start_lower_bound *= 1.075
+@pierre_gasly.race_start.min_bad_start_upper_bound *= 1.075
+@pierre_gasly.race_start.min_reaction_time_lower_bound *= 1.075
+@pierre_gasly.race_start.min_reaction_time_upper_bound *= 1.075
 entrants.drivers.driver_{pierre_gasly}.driver_characteristics.aggression = 0.894   # stock 0.85
 entrants.drivers.driver_{pierre_gasly}.driver_characteristics.control = 0.797   # stock 0.77
-entrants.drivers.driver_{pierre_gasly}.driver_characteristics.reaction_speed = 0.602   # stock 0.65
+entrants.drivers.driver_{pierre_gasly}.driver_characteristics.reaction_speed = 0.626   # stock 0.65
 
 # yuki_tsunoda: rookie: quick and brave but ruined weekends with mistakes (Imola Q1; Baku wall)
 #   attack +0.4, risk +0.6, defend -0.2, consist -0.7, starts +0.0, ers +0.1, wet -0.3
@@ -314,6 +322,7 @@ entrants.drivers.driver_{pierre_gasly}.driver_characteristics.reaction_speed = 0
 @yuki_tsunoda.overtake.braking_zone_abort_overtake_time *= 0.860
 @yuki_tsunoda.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @yuki_tsunoda.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@yuki_tsunoda.overtake.oppertunist_overtake_time *= 1.200
 @yuki_tsunoda.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 entrants.drivers.driver_{yuki_tsunoda}.driver_characteristics.aggression = 0.874   # stock 1.0 (placeholder), real-form base 0.85
 entrants.drivers.driver_{yuki_tsunoda}.driver_characteristics.control = 0.661   # stock 1.0 (placeholder), real-form base 0.70
@@ -337,6 +346,7 @@ entrants.drivers.driver_{yuki_tsunoda}.driver_characteristics.speed_out = 0.750 
 @sebastian_vettel.overtake.braking_zone_abort_overtake_time *= 1.105
 @sebastian_vettel.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @sebastian_vettel.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@sebastian_vettel.overtake.oppertunist_overtake_time *= 1.050
 @sebastian_vettel.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @sebastian_vettel.race_start.max_bad_start_lower_bound *= 0.975
 @sebastian_vettel.race_start.max_bad_start_upper_bound *= 0.975
@@ -349,7 +359,7 @@ entrants.drivers.driver_{yuki_tsunoda}.driver_characteristics.speed_out = 0.750 
 entrants.drivers.driver_{sebastian_vettel}.driver_characteristics.control = 1.000   # stock 0.98
 
 # lance_stroll: serviceable racer; known for good launches; mid-pack crash bill
-#   attack +0.2, risk +0.2, defend +0.0, consist -0.2, starts +0.7, ers +0.0, wet +0.3
+#   attack +0.2, risk +0.2, defend +0.0, consist -0.2, starts +0.5, ers +0.0, wet +0.3
 @lance_stroll.blocking.max_blocking_distance *= 1.075
 @lance_stroll.blocking.max_blocking_distance_at_race_start *= 1.060
 @lance_stroll.blocking.start_blocking_maximum_time_to_corner *= 1.060
@@ -361,21 +371,22 @@ entrants.drivers.driver_{sebastian_vettel}.driver_characteristics.control = 1.00
 @lance_stroll.offset_variation.max_offset *= 1.030
 @lance_stroll.overtake.attacker_close_enough_car_lengths *= 1.030
 @lance_stroll.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@lance_stroll.overtake.oppertunist_overtake_time *= 1.100
 @lance_stroll.overtake.oppertunist_overtake_track_speed_difference *= 0.950
-@lance_stroll.race_start.max_bad_start_lower_bound *= 0.825
-@lance_stroll.race_start.max_bad_start_upper_bound *= 0.825
-@lance_stroll.race_start.max_reaction_time_lower_bound *= 0.825
-@lance_stroll.race_start.max_reaction_time_upper_bound *= 0.825
-@lance_stroll.race_start.min_bad_start_lower_bound *= 0.825
-@lance_stroll.race_start.min_bad_start_upper_bound *= 0.825
-@lance_stroll.race_start.min_reaction_time_lower_bound *= 0.825
-@lance_stroll.race_start.min_reaction_time_upper_bound *= 0.825
+@lance_stroll.race_start.max_bad_start_lower_bound *= 0.887
+@lance_stroll.race_start.max_bad_start_upper_bound *= 0.887
+@lance_stroll.race_start.max_reaction_time_lower_bound *= 0.887
+@lance_stroll.race_start.max_reaction_time_upper_bound *= 0.887
+@lance_stroll.race_start.min_bad_start_lower_bound *= 0.887
+@lance_stroll.race_start.min_bad_start_upper_bound *= 0.887
+@lance_stroll.race_start.min_reaction_time_lower_bound *= 0.887
+@lance_stroll.race_start.min_reaction_time_upper_bound *= 0.887
 entrants.drivers.driver_{lance_stroll}.driver_characteristics.aggression = 0.516   # stock 0.5
 entrants.drivers.driver_{lance_stroll}.driver_characteristics.control = 0.632   # stock 0.62
-entrants.drivers.driver_{lance_stroll}.driver_characteristics.reaction_speed = 0.656   # stock 0.6
+entrants.drivers.driver_{lance_stroll}.driver_characteristics.reaction_speed = 0.636   # stock 0.6
 
 # kimi_raikkonen: gained 46 places at starts in 2021 (20 more than anyone); some needless errors and contact
-#   attack -0.1, risk -0.2, defend +0.3, consist +0.0, starts +1.0, ers +0.0, wet +0.2
+#   attack -0.1, risk -0.2, defend +0.3, consist +0.0, starts +0.7, ers +0.0, wet +0.2
 @kimi_raikkonen.blocking.max_blocking_distance *= 1.150
 @kimi_raikkonen.blocking.max_blocking_distance_at_race_start *= 1.120
 @kimi_raikkonen.blocking.start_blocking_maximum_time_to_corner *= 1.120
@@ -386,17 +397,18 @@ entrants.drivers.driver_{lance_stroll}.driver_characteristics.reaction_speed = 0
 @kimi_raikkonen.overtake.braking_zone_abort_overtake_time *= 1.140
 @kimi_raikkonen.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @kimi_raikkonen.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@kimi_raikkonen.overtake.oppertunist_overtake_time *= 0.950
 @kimi_raikkonen.overtake.oppertunist_overtake_track_speed_difference *= 1.025
-@kimi_raikkonen.race_start.max_bad_start_lower_bound *= 0.750
-@kimi_raikkonen.race_start.max_bad_start_upper_bound *= 0.750
-@kimi_raikkonen.race_start.max_reaction_time_lower_bound *= 0.750
-@kimi_raikkonen.race_start.max_reaction_time_upper_bound *= 0.750
-@kimi_raikkonen.race_start.min_bad_start_lower_bound *= 0.750
-@kimi_raikkonen.race_start.min_bad_start_upper_bound *= 0.750
-@kimi_raikkonen.race_start.min_reaction_time_lower_bound *= 0.750
-@kimi_raikkonen.race_start.min_reaction_time_upper_bound *= 0.750
+@kimi_raikkonen.race_start.max_bad_start_lower_bound *= 0.825
+@kimi_raikkonen.race_start.max_bad_start_upper_bound *= 0.825
+@kimi_raikkonen.race_start.max_reaction_time_lower_bound *= 0.825
+@kimi_raikkonen.race_start.max_reaction_time_upper_bound *= 0.825
+@kimi_raikkonen.race_start.min_bad_start_lower_bound *= 0.825
+@kimi_raikkonen.race_start.min_bad_start_upper_bound *= 0.825
+@kimi_raikkonen.race_start.min_reaction_time_lower_bound *= 0.825
+@kimi_raikkonen.race_start.min_reaction_time_upper_bound *= 0.825
 entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.control = 0.802   # stock 0.79
-entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.reaction_speed = 0.780   # stock 0.7
+entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.reaction_speed = 0.756   # stock 0.7
 
 # antonio_giovinazzi: strong qualifier; race pace not always convincing
 #   attack +0.0, risk +0.0, defend +0.1, consist -0.1, starts +0.0, ers +0.0, wet -0.1
@@ -412,7 +424,7 @@ entrants.drivers.driver_{kimi_raikkonen}.driver_characteristics.reaction_speed =
 entrants.drivers.driver_{antonio_giovinazzi}.driver_characteristics.control = 0.591   # stock 0.6
 
 # george_russell: clever racer; made a slow car hard to pass
-#   attack +0.3, risk +0.2, defend +0.4, consist +0.3, starts +0.0, ers +0.0, wet +0.6
+#   attack +0.3, risk +0.2, defend +0.4, consist +0.3, starts +0.0, ers +0.0, wet +0.3
 @george_russell.blocking.max_blocking_distance *= 1.175
 @george_russell.blocking.max_blocking_distance_at_race_start *= 1.140
 @george_russell.blocking.start_blocking_maximum_time_to_corner *= 1.140
@@ -424,9 +436,10 @@ entrants.drivers.driver_{antonio_giovinazzi}.driver_characteristics.control = 0.
 @george_russell.offset_variation.max_offset *= 0.955
 @george_russell.overtake.attacker_close_enough_car_lengths *= 1.045
 @george_russell.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@george_russell.overtake.oppertunist_overtake_time *= 1.150
 @george_russell.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{george_russell}.driver_characteristics.aggression = 0.790   # stock 0.75
-entrants.drivers.driver_{george_russell}.driver_characteristics.control = 0.845   # stock 0.8
+entrants.drivers.driver_{george_russell}.driver_characteristics.control = 0.830   # stock 0.8
 
 # nicholas_latifi: cautious; gives way easily; fourth-highest crash bill (Abu Dhabi crash)
 #   attack -0.4, risk -0.3, defend -0.2, consist -0.4, starts -0.2, ers -0.2, wet -0.4
@@ -445,6 +458,7 @@ entrants.drivers.driver_{george_russell}.driver_characteristics.control = 0.845 
 @nicholas_latifi.overtake.braking_zone_abort_overtake_time *= 1.175
 @nicholas_latifi.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @nicholas_latifi.overtake.close_range_car_lengths_to_start_overtake *= 0.900
+@nicholas_latifi.overtake.oppertunist_overtake_time *= 0.800
 @nicholas_latifi.overtake.oppertunist_overtake_track_speed_difference *= 1.100
 @nicholas_latifi.race_start.max_bad_start_lower_bound *= 1.050
 @nicholas_latifi.race_start.max_bad_start_upper_bound *= 1.050
@@ -459,43 +473,45 @@ entrants.drivers.driver_{nicholas_latifi}.driver_characteristics.control = 0.564
 entrants.drivers.driver_{nicholas_latifi}.driver_characteristics.reaction_speed = 0.684   # stock 0.7
 
 # mick_schumacher: rookie: intelligent and professional but highest crash bill of 2021 (Monaco; Jeddah)
-#   attack -0.1, risk +0.0, defend +0.2, consist -0.4, starts +0.0, ers +0.0, wet -0.3
+#   attack -0.1, risk +0.0, defend +0.2, consist -0.2, starts +0.0, ers +0.0, wet -0.3
 @mick_schumacher.blocking.max_blocking_distance *= 1.125
 @mick_schumacher.blocking.max_blocking_distance_at_race_start *= 1.100
 @mick_schumacher.blocking.start_blocking_maximum_time_to_corner *= 1.100
 @mick_schumacher.ers_use.push_to_defend_battery_level *= 0.850
 @mick_schumacher.ers_use.push_to_overtake_battery_level *= 1.030
 @mick_schumacher.ers_use.push_to_overtake_speed_differential *= 1.020
-@mick_schumacher.exit_fallibility.throttle_error_practice *= 1.120
-@mick_schumacher.exit_fallibility.throttle_error_qualifying_race *= 1.120
-@mick_schumacher.offset_variation.max_offset *= 1.060
+@mick_schumacher.exit_fallibility.throttle_error_practice *= 1.060
+@mick_schumacher.exit_fallibility.throttle_error_qualifying_race *= 1.060
+@mick_schumacher.offset_variation.max_offset *= 1.030
 @mick_schumacher.overtake.attacker_close_enough_car_lengths *= 0.985
 @mick_schumacher.overtake.braking_zone_abort_overtake_time *= 1.070
 @mick_schumacher.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @mick_schumacher.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@mick_schumacher.overtake.oppertunist_overtake_time *= 0.950
 @mick_schumacher.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 entrants.drivers.driver_{mick_schumacher}.driver_characteristics.aggression = 0.650   # stock 0.5 (placeholder), real-form base 0.65
-entrants.drivers.driver_{mick_schumacher}.driver_characteristics.control = 0.650   # stock 0.5 (placeholder), real-form base 0.68
+entrants.drivers.driver_{mick_schumacher}.driver_characteristics.control = 0.656   # stock 0.5 (placeholder), real-form base 0.68
 entrants.drivers.driver_{mick_schumacher}.driver_characteristics.mistakes = 0.600   # stock 0.5 (placeholder), real-form base 0.60
 entrants.drivers.driver_{mick_schumacher}.driver_characteristics.reaction_speed = 0.700   # stock 0.5 (placeholder), real-form base 0.70
 entrants.drivers.driver_{mick_schumacher}.driver_characteristics.speed_in = 0.620   # stock 0.5 (placeholder), real-form base 0.62
 entrants.drivers.driver_{mick_schumacher}.driver_characteristics.speed_out = 0.660   # stock 0.5 (placeholder), real-form base 0.66
 
 # nikita_mazepin: rookie: frequent spins and unpredictable moves
-#   attack -0.2, risk +0.4, defend +0.1, consist -0.8, starts -0.3, ers +0.0, wet -0.6
+#   attack -0.2, risk +0.4, defend +0.1, consist -0.6, starts -0.3, ers +0.0, wet -0.3
 @nikita_mazepin.blocking.max_blocking_distance *= 1.100
 @nikita_mazepin.blocking.max_blocking_distance_at_race_start *= 1.080
 @nikita_mazepin.blocking.start_blocking_maximum_time_to_corner *= 1.080
 @nikita_mazepin.ers_use.push_to_defend_battery_level *= 0.880
 @nikita_mazepin.ers_use.push_to_overtake_battery_level *= 1.060
 @nikita_mazepin.ers_use.push_to_overtake_speed_differential *= 1.040
-@nikita_mazepin.exit_fallibility.throttle_error_practice *= 1.240
-@nikita_mazepin.exit_fallibility.throttle_error_qualifying_race *= 1.240
-@nikita_mazepin.offset_variation.max_offset *= 1.120
+@nikita_mazepin.exit_fallibility.throttle_error_practice *= 1.180
+@nikita_mazepin.exit_fallibility.throttle_error_qualifying_race *= 1.180
+@nikita_mazepin.offset_variation.max_offset *= 1.090
 @nikita_mazepin.overtake.attacker_close_enough_car_lengths *= 0.970
 @nikita_mazepin.overtake.braking_zone_abort_overtake_time *= 0.930
 @nikita_mazepin.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @nikita_mazepin.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@nikita_mazepin.overtake.oppertunist_overtake_time *= 0.900
 @nikita_mazepin.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @nikita_mazepin.race_start.max_bad_start_lower_bound *= 1.075
 @nikita_mazepin.race_start.max_bad_start_upper_bound *= 1.075
@@ -506,7 +522,7 @@ entrants.drivers.driver_{mick_schumacher}.driver_characteristics.speed_out = 0.6
 @nikita_mazepin.race_start.min_reaction_time_lower_bound *= 1.075
 @nikita_mazepin.race_start.min_reaction_time_upper_bound *= 1.075
 entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.aggression = 0.708   # stock 0.5 (placeholder), real-form base 0.72
-entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.control = 0.460   # stock 0.5 (placeholder), real-form base 0.52
+entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.control = 0.484   # stock 0.5 (placeholder), real-form base 0.52
 entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.mistakes = 0.400   # stock 0.5 (placeholder), real-form base 0.40
 entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.reaction_speed = 0.576   # stock 0.5 (placeholder), real-form base 0.60
 entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.speed_in = 0.500   # stock 0.5 (placeholder), real-form base 0.50
@@ -527,6 +543,7 @@ entrants.drivers.driver_{nikita_mazepin}.driver_characteristics.speed_out = 0.55
 @robert_kubica.overtake.braking_zone_abort_overtake_time *= 1.140
 @robert_kubica.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @robert_kubica.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@robert_kubica.overtake.oppertunist_overtake_time *= 0.900
 @robert_kubica.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 entrants.drivers.driver_{robert_kubica}.driver_characteristics.aggression = 0.638   # stock 0.65
 entrants.drivers.driver_{robert_kubica}.driver_characteristics.control = 0.701   # stock 0.68
@@ -548,6 +565,7 @@ entrants.drivers.driver_{robert_kubica}.driver_characteristics.control = 0.701  
 @kevin_magnussen.overtake.braking_zone_abort_overtake_time *= 0.895
 @kevin_magnussen.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
 @kevin_magnussen.overtake.close_range_car_lengths_to_start_overtake *= 1.125
+@kevin_magnussen.overtake.oppertunist_overtake_time *= 1.250
 @kevin_magnussen.overtake.oppertunist_overtake_track_speed_difference *= 0.875
 @kevin_magnussen.race_start.max_bad_start_lower_bound *= 0.925
 @kevin_magnussen.race_start.max_bad_start_upper_bound *= 0.925
@@ -575,6 +593,7 @@ entrants.drivers.driver_{kevin_magnussen}.driver_characteristics.reaction_speed 
 @romain_grosjean.overtake.braking_zone_abort_overtake_time *= 0.930
 @romain_grosjean.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @romain_grosjean.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@romain_grosjean.overtake.oppertunist_overtake_time *= 1.150
 @romain_grosjean.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @romain_grosjean.race_start.max_bad_start_lower_bound *= 1.125
 @romain_grosjean.race_start.max_bad_start_upper_bound *= 1.125
@@ -603,6 +622,7 @@ entrants.drivers.driver_{romain_grosjean}.driver_characteristics.reaction_speed 
 @nico_hulkenberg.overtake.braking_zone_abort_overtake_time *= 1.070
 @nico_hulkenberg.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @nico_hulkenberg.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@nico_hulkenberg.overtake.oppertunist_overtake_time *= 1.100
 @nico_hulkenberg.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 entrants.drivers.driver_{nico_hulkenberg}.driver_characteristics.aggression = 0.828   # stock 0.8
 entrants.drivers.driver_{nico_hulkenberg}.driver_characteristics.control = 0.855   # stock 0.84
@@ -622,6 +642,7 @@ entrants.drivers.driver_{nico_hulkenberg}.driver_characteristics.control = 0.855
 @daniil_kvyat.overtake.braking_zone_abort_overtake_time *= 0.930
 @daniil_kvyat.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @daniil_kvyat.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@daniil_kvyat.overtake.oppertunist_overtake_time *= 1.200
 @daniil_kvyat.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 @daniil_kvyat.race_start.max_bad_start_lower_bound *= 0.950
 @daniil_kvyat.race_start.max_bad_start_upper_bound *= 0.950
@@ -647,6 +668,7 @@ entrants.drivers.driver_{daniil_kvyat}.driver_characteristics.reaction_speed = 0
 @alexander_albon.overtake.braking_zone_abort_overtake_time *= 0.930
 @alexander_albon.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @alexander_albon.overtake.close_range_car_lengths_to_start_overtake *= 1.125
+@alexander_albon.overtake.oppertunist_overtake_time *= 1.250
 @alexander_albon.overtake.oppertunist_overtake_track_speed_difference *= 0.875
 entrants.drivers.driver_{alexander_albon}.driver_characteristics.aggression = 0.752   # stock 0.7
 
@@ -675,6 +697,7 @@ entrants.drivers.driver_{jolyon_palmer}.driver_characteristics.control = 0.694  
 @marcus_ericsson.overtake.braking_zone_abort_overtake_time *= 1.070
 @marcus_ericsson.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @marcus_ericsson.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@marcus_ericsson.overtake.oppertunist_overtake_time *= 0.950
 @marcus_ericsson.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 
 # pascal_wehrlein: neutral
@@ -689,6 +712,7 @@ entrants.drivers.driver_{jolyon_palmer}.driver_characteristics.control = 0.694  
 @pascal_wehrlein.overtake.braking_zone_abort_overtake_time *= 1.035
 @pascal_wehrlein.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @pascal_wehrlein.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@pascal_wehrlein.overtake.oppertunist_overtake_time *= 1.050
 @pascal_wehrlein.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 entrants.drivers.driver_{pascal_wehrlein}.driver_characteristics.aggression = 0.716   # stock 0.7
 
@@ -707,6 +731,7 @@ entrants.drivers.driver_{pascal_wehrlein}.driver_characteristics.aggression = 0.
 @felipe_massa.overtake.braking_zone_abort_overtake_time *= 1.070
 @felipe_massa.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @felipe_massa.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@felipe_massa.overtake.oppertunist_overtake_time *= 1.050
 @felipe_massa.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @felipe_massa.race_start.max_bad_start_lower_bound *= 0.925
 @felipe_massa.race_start.max_bad_start_upper_bound *= 0.925
@@ -737,6 +762,7 @@ entrants.drivers.driver_{felipe_massa}.driver_characteristics.reaction_speed = 0
 @michael_schumacher.overtake.braking_zone_abort_overtake_time *= 0.860
 @michael_schumacher.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @michael_schumacher.overtake.close_range_car_lengths_to_start_overtake *= 1.175
+@michael_schumacher.overtake.oppertunist_overtake_time *= 1.350
 @michael_schumacher.overtake.oppertunist_overtake_track_speed_difference *= 0.825
 @michael_schumacher.race_start.max_bad_start_lower_bound *= 0.900
 @michael_schumacher.race_start.max_bad_start_upper_bound *= 0.900
@@ -765,6 +791,7 @@ entrants.drivers.driver_{michael_schumacher}.driver_characteristics.aggression =
 @ayrton_senna.overtake.braking_zone_abort_overtake_time *= 0.790
 @ayrton_senna.overtake.close_range_car_lengths_to_continue_overtake *= 1.120
 @ayrton_senna.overtake.close_range_car_lengths_to_start_overtake *= 1.250
+@ayrton_senna.overtake.oppertunist_overtake_time *= 1.400
 @ayrton_senna.overtake.oppertunist_overtake_track_speed_difference *= 0.750
 @ayrton_senna.race_start.max_bad_start_lower_bound *= 0.850
 @ayrton_senna.race_start.max_bad_start_upper_bound *= 0.850
@@ -790,6 +817,7 @@ entrants.drivers.driver_{michael_schumacher}.driver_characteristics.aggression =
 @alain_prost.overtake.braking_zone_abort_overtake_time *= 1.175
 @alain_prost.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @alain_prost.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@alain_prost.overtake.oppertunist_overtake_time *= 1.100
 @alain_prost.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @alain_prost.race_start.max_bad_start_lower_bound *= 0.900
 @alain_prost.race_start.max_bad_start_upper_bound *= 0.900
@@ -816,6 +844,7 @@ entrants.drivers.driver_{alain_prost}.driver_characteristics.aggression = 0.882 
 @jenson_button.overtake.braking_zone_abort_overtake_time *= 1.035
 @jenson_button.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @jenson_button.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@jenson_button.overtake.oppertunist_overtake_time *= 1.150
 @jenson_button.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @jenson_button.race_start.max_bad_start_lower_bound *= 0.875
 @jenson_button.race_start.max_bad_start_upper_bound *= 0.875
@@ -842,6 +871,7 @@ entrants.drivers.driver_{jenson_button}.driver_characteristics.aggression = 0.88
 @david_coulthard.overtake.braking_zone_abort_overtake_time *= 1.070
 @david_coulthard.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @david_coulthard.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@david_coulthard.overtake.oppertunist_overtake_time *= 1.050
 @david_coulthard.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @david_coulthard.race_start.max_bad_start_lower_bound *= 0.950
 @david_coulthard.race_start.max_bad_start_upper_bound *= 0.950
@@ -866,6 +896,7 @@ entrants.drivers.driver_{david_coulthard}.driver_characteristics.aggression = 0.
 @nico_rosberg.offset_variation.max_offset *= 0.910
 @nico_rosberg.overtake.attacker_close_enough_car_lengths *= 1.045
 @nico_rosberg.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@nico_rosberg.overtake.oppertunist_overtake_time *= 1.150
 @nico_rosberg.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{nico_rosberg}.driver_characteristics.aggression = 0.902   # stock 0.85
 
@@ -884,6 +915,7 @@ entrants.drivers.driver_{nico_rosberg}.driver_characteristics.aggression = 0.902
 @oscar_piastri.overtake.braking_zone_abort_overtake_time *= 1.035
 @oscar_piastri.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @oscar_piastri.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@oscar_piastri.overtake.oppertunist_overtake_time *= 1.200
 @oscar_piastri.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 @oscar_piastri.race_start.max_bad_start_lower_bound *= 0.950
 @oscar_piastri.race_start.max_bad_start_upper_bound *= 0.950
@@ -909,6 +941,7 @@ entrants.drivers.driver_{nico_rosberg}.driver_characteristics.aggression = 0.902
 @guanyu_zhou.overtake.braking_zone_abort_overtake_time *= 0.965
 @guanyu_zhou.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @guanyu_zhou.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@guanyu_zhou.overtake.oppertunist_overtake_time *= 1.150
 @guanyu_zhou.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.aggression = 0.528   # stock 0.5
 entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.control = 0.488   # stock 0.5
@@ -928,6 +961,7 @@ entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.control = 0.488   #
 @robert_shwartzman.overtake.braking_zone_abort_overtake_time *= 1.070
 @robert_shwartzman.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @robert_shwartzman.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@robert_shwartzman.overtake.oppertunist_overtake_time *= 1.150
 @robert_shwartzman.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 
 # theo_pourchaire: F2 2021: racecraft beyond his years but often caught in accidents
@@ -945,6 +979,7 @@ entrants.drivers.driver_{guanyu_zhou}.driver_characteristics.control = 0.488   #
 @theo_pourchaire.overtake.braking_zone_abort_overtake_time *= 0.930
 @theo_pourchaire.overtake.close_range_car_lengths_to_continue_overtake *= 1.040
 @theo_pourchaire.overtake.close_range_car_lengths_to_start_overtake *= 1.125
+@theo_pourchaire.overtake.oppertunist_overtake_time *= 1.250
 @theo_pourchaire.overtake.oppertunist_overtake_track_speed_difference *= 0.875
 entrants.drivers.driver_{theo_pourchaire}.driver_characteristics.control = 0.991   # stock 1.0
 
@@ -963,6 +998,7 @@ entrants.drivers.driver_{theo_pourchaire}.driver_characteristics.control = 0.991
 @dan_ticktum.overtake.braking_zone_abort_overtake_time *= 0.895
 @dan_ticktum.overtake.close_range_car_lengths_to_continue_overtake *= 1.060
 @dan_ticktum.overtake.close_range_car_lengths_to_start_overtake *= 1.125
+@dan_ticktum.overtake.oppertunist_overtake_time *= 1.250
 @dan_ticktum.overtake.oppertunist_overtake_track_speed_difference *= 0.875
 entrants.drivers.driver_{dan_ticktum}.driver_characteristics.control = 0.988   # stock 1.0
 
@@ -983,6 +1019,7 @@ entrants.drivers.driver_{dan_ticktum}.driver_characteristics.control = 0.988   #
 @liam_lawson.overtake.braking_zone_abort_overtake_time *= 0.860
 @liam_lawson.overtake.close_range_car_lengths_to_continue_overtake *= 1.080
 @liam_lawson.overtake.close_range_car_lengths_to_start_overtake *= 1.175
+@liam_lawson.overtake.oppertunist_overtake_time *= 1.350
 @liam_lawson.overtake.oppertunist_overtake_track_speed_difference *= 0.825
 
 # juri_vips: F2 2021: solid and consistent
@@ -1000,6 +1037,7 @@ entrants.drivers.driver_{dan_ticktum}.driver_characteristics.control = 0.988   #
 @juri_vips.overtake.braking_zone_abort_overtake_time *= 1.035
 @juri_vips.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @juri_vips.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@juri_vips.overtake.oppertunist_overtake_time *= 1.100
 @juri_vips.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # richard_verschoor: F2 2021: quick; defends well; consistency missing
@@ -1015,6 +1053,7 @@ entrants.drivers.driver_{dan_ticktum}.driver_characteristics.control = 0.988   #
 @richard_verschoor.offset_variation.max_offset *= 1.045
 @richard_verschoor.overtake.attacker_close_enough_car_lengths *= 1.045
 @richard_verschoor.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@richard_verschoor.overtake.oppertunist_overtake_time *= 1.150
 @richard_verschoor.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{richard_verschoor}.driver_characteristics.control = 0.991   # stock 1.0
 
@@ -1042,6 +1081,7 @@ entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494 
 @jehan_daruvala.ers_use.push_to_overtake_speed_differential *= 0.920
 @jehan_daruvala.overtake.attacker_close_enough_car_lengths *= 1.060
 @jehan_daruvala.overtake.close_range_car_lengths_to_start_overtake *= 1.100
+@jehan_daruvala.overtake.oppertunist_overtake_time *= 1.200
 @jehan_daruvala.overtake.oppertunist_overtake_track_speed_difference *= 0.900
 
 # felipe_drugovich: F2 2021: consistent points scorer
@@ -1059,6 +1099,7 @@ entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494 
 @felipe_drugovich.overtake.braking_zone_abort_overtake_time *= 1.070
 @felipe_drugovich.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @felipe_drugovich.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@felipe_drugovich.overtake.oppertunist_overtake_time *= 1.050
 @felipe_drugovich.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # christian_lundgaard: F2 2021: neutral
@@ -1073,6 +1114,7 @@ entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494 
 @christian_lundgaard.overtake.braking_zone_abort_overtake_time *= 1.035
 @christian_lundgaard.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @christian_lundgaard.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@christian_lundgaard.overtake.oppertunist_overtake_time *= 1.100
 @christian_lundgaard.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # marcus_armstrong: F2 2021: neutral
@@ -1087,6 +1129,7 @@ entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494 
 @marcus_armstrong.overtake.braking_zone_abort_overtake_time *= 1.035
 @marcus_armstrong.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @marcus_armstrong.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@marcus_armstrong.overtake.oppertunist_overtake_time *= 1.100
 @marcus_armstrong.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 
 # roy_nissany: F2 2021: off the pace; incident-prone
@@ -1104,6 +1147,7 @@ entrants.drivers.driver_{ralph_boschung}.driver_characteristics.control = 0.494 
 @roy_nissany.overtake.braking_zone_abort_overtake_time *= 1.035
 @roy_nissany.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @roy_nissany.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@roy_nissany.overtake.oppertunist_overtake_time *= 0.900
 @roy_nissany.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @roy_nissany.race_start.max_bad_start_lower_bound *= 1.050
 @roy_nissany.race_start.max_bad_start_upper_bound *= 1.050
@@ -1132,6 +1176,7 @@ entrants.drivers.driver_{roy_nissany}.driver_characteristics.reaction_speed = 0.
 @marino_sato.overtake.braking_zone_abort_overtake_time *= 1.070
 @marino_sato.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @marino_sato.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@marino_sato.overtake.oppertunist_overtake_time *= 0.950
 @marino_sato.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 entrants.drivers.driver_{marino_sato}.driver_characteristics.aggression = 0.992   # stock 1.0
 entrants.drivers.driver_{marino_sato}.driver_characteristics.control = 0.994   # stock 1.0
@@ -1151,6 +1196,7 @@ entrants.drivers.driver_{marino_sato}.driver_characteristics.control = 0.994   #
 @guilherme_samaia.overtake.braking_zone_abort_overtake_time *= 1.070
 @guilherme_samaia.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @guilherme_samaia.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@guilherme_samaia.overtake.oppertunist_overtake_time *= 0.900
 @guilherme_samaia.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.aggression = 0.984   # stock 1.0
 entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.control = 0.991   # stock 1.0
@@ -1167,6 +1213,7 @@ entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.control = 0.99
 @david_beckmann.overtake.braking_zone_abort_overtake_time *= 1.035
 @david_beckmann.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @david_beckmann.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@david_beckmann.overtake.oppertunist_overtake_time *= 1.050
 @david_beckmann.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # lirim_zendeli: F2 2021: neutral
@@ -1184,6 +1231,7 @@ entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.control = 0.99
 @lirim_zendeli.overtake.braking_zone_abort_overtake_time *= 1.035
 @lirim_zendeli.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @lirim_zendeli.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@lirim_zendeli.overtake.oppertunist_overtake_time *= 1.050
 @lirim_zendeli.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # alessio_deledda: F2 2021: off the pace
@@ -1201,6 +1249,7 @@ entrants.drivers.driver_{guilherme_samaia}.driver_characteristics.control = 0.99
 @alessio_deledda.overtake.braking_zone_abort_overtake_time *= 1.070
 @alessio_deledda.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @alessio_deledda.overtake.close_range_car_lengths_to_start_overtake *= 0.925
+@alessio_deledda.overtake.oppertunist_overtake_time *= 0.850
 @alessio_deledda.overtake.oppertunist_overtake_track_speed_difference *= 1.075
 entrants.drivers.driver_{alessio_deledda}.driver_characteristics.aggression = 0.972   # stock 1.0
 entrants.drivers.driver_{alessio_deledda}.driver_characteristics.control = 0.988   # stock 1.0
@@ -1220,6 +1269,7 @@ entrants.drivers.driver_{alessio_deledda}.driver_characteristics.control = 0.988
 @bent_viscaal.overtake.braking_zone_abort_overtake_time *= 1.035
 @bent_viscaal.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @bent_viscaal.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@bent_viscaal.overtake.oppertunist_overtake_time *= 1.050
 @bent_viscaal.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # enzo_fittipaldi: F2 2021: neutral
@@ -1237,6 +1287,7 @@ entrants.drivers.driver_{alessio_deledda}.driver_characteristics.control = 0.988
 @enzo_fittipaldi.overtake.braking_zone_abort_overtake_time *= 1.035
 @enzo_fittipaldi.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @enzo_fittipaldi.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@enzo_fittipaldi.overtake.oppertunist_overtake_time *= 1.050
 @enzo_fittipaldi.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 
 # arron_barnes: no 2021 source: small fixed traits drawn from the name so the field is not identical
@@ -1278,6 +1329,7 @@ entrants.drivers.driver_{arron_barnes}.driver_characteristics.reaction_speed = 0
 @martin_giles.overtake.braking_zone_abort_overtake_time *= 0.965
 @martin_giles.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @martin_giles.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@martin_giles.overtake.oppertunist_overtake_time *= 0.900
 @martin_giles.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @martin_giles.race_start.max_bad_start_lower_bound *= 1.025
 @martin_giles.race_start.max_bad_start_upper_bound *= 1.025
@@ -1305,6 +1357,7 @@ entrants.drivers.driver_{martin_giles}.driver_characteristics.reaction_speed = 0
 @alex_murray.overtake.braking_zone_abort_overtake_time *= 1.070
 @alex_murray.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @alex_murray.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@alex_murray.overtake.oppertunist_overtake_time *= 1.100
 @alex_murray.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @alex_murray.race_start.max_bad_start_lower_bound *= 0.950
 @alex_murray.race_start.max_bad_start_upper_bound *= 0.950
@@ -1355,6 +1408,7 @@ entrants.drivers.driver_{lucas_roth}.driver_characteristics.reaction_speed = 0.9
 @igor_correia.overtake.braking_zone_abort_overtake_time *= 1.105
 @igor_correia.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @igor_correia.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@igor_correia.overtake.oppertunist_overtake_time *= 0.900
 @igor_correia.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @igor_correia.race_start.max_bad_start_lower_bound *= 1.025
 @igor_correia.race_start.max_bad_start_upper_bound *= 1.025
@@ -1384,6 +1438,7 @@ entrants.drivers.driver_{igor_correia}.driver_characteristics.reaction_speed = 0
 @sophie_levasseur.overtake.braking_zone_abort_overtake_time *= 1.140
 @sophie_levasseur.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @sophie_levasseur.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@sophie_levasseur.overtake.oppertunist_overtake_time *= 1.100
 @sophie_levasseur.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @sophie_levasseur.race_start.max_bad_start_lower_bound *= 1.075
 @sophie_levasseur.race_start.max_bad_start_upper_bound *= 1.075
@@ -1408,6 +1463,7 @@ entrants.drivers.driver_{sophie_levasseur}.driver_characteristics.reaction_speed
 @jonas_schiffer.ers_use.push_to_overtake_speed_differential *= 1.020
 @jonas_schiffer.overtake.attacker_close_enough_car_lengths *= 0.985
 @jonas_schiffer.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@jonas_schiffer.overtake.oppertunist_overtake_time *= 0.950
 @jonas_schiffer.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @jonas_schiffer.race_start.max_bad_start_lower_bound *= 1.025
 @jonas_schiffer.race_start.max_bad_start_upper_bound *= 1.025
@@ -1460,6 +1516,7 @@ entrants.drivers.driver_{alain_forest}.driver_characteristics.reaction_speed = 0
 @jay_letourneau.overtake.braking_zone_abort_overtake_time *= 1.140
 @jay_letourneau.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @jay_letourneau.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@jay_letourneau.overtake.oppertunist_overtake_time *= 1.150
 @jay_letourneau.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{jay_letourneau}.driver_characteristics.aggression = 0.632   # stock 0.6
 
@@ -1480,6 +1537,7 @@ entrants.drivers.driver_{jay_letourneau}.driver_characteristics.aggression = 0.6
 @esto_saari.overtake.braking_zone_abort_overtake_time *= 1.140
 @esto_saari.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @esto_saari.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@esto_saari.overtake.oppertunist_overtake_time *= 1.050
 @esto_saari.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @esto_saari.race_start.max_bad_start_lower_bound *= 0.925
 @esto_saari.race_start.max_bad_start_upper_bound *= 0.925
@@ -1506,6 +1564,7 @@ entrants.drivers.driver_{esto_saari}.driver_characteristics.control = 0.864   # 
 @yasar_atiyeh.overtake.braking_zone_abort_overtake_time *= 1.035
 @yasar_atiyeh.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @yasar_atiyeh.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@yasar_atiyeh.overtake.oppertunist_overtake_time *= 1.100
 @yasar_atiyeh.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @yasar_atiyeh.race_start.max_bad_start_lower_bound *= 1.075
 @yasar_atiyeh.race_start.max_bad_start_upper_bound *= 1.075
@@ -1535,6 +1594,7 @@ entrants.drivers.driver_{yasar_atiyeh}.driver_characteristics.reaction_speed = 0
 @callisto_calabresi.overtake.braking_zone_abort_overtake_time *= 1.035
 @callisto_calabresi.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @callisto_calabresi.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@callisto_calabresi.overtake.oppertunist_overtake_time *= 1.150
 @callisto_calabresi.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 entrants.drivers.driver_{callisto_calabresi}.driver_characteristics.aggression = 0.820   # stock 0.8
 entrants.drivers.driver_{callisto_calabresi}.driver_characteristics.control = 0.394   # stock 0.4
@@ -1556,6 +1616,7 @@ entrants.drivers.driver_{callisto_calabresi}.driver_characteristics.control = 0.
 @naota_izumi.overtake.braking_zone_abort_overtake_time *= 1.140
 @naota_izumi.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @naota_izumi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@naota_izumi.overtake.oppertunist_overtake_time *= 0.950
 @naota_izumi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @naota_izumi.race_start.max_bad_start_lower_bound *= 0.950
 @naota_izumi.race_start.max_bad_start_upper_bound *= 0.950
@@ -1583,6 +1644,7 @@ entrants.drivers.driver_{naota_izumi}.driver_characteristics.reaction_speed = 0.
 @howard_clarke.offset_variation.max_offset *= 1.015
 @howard_clarke.overtake.attacker_close_enough_car_lengths *= 0.985
 @howard_clarke.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@howard_clarke.overtake.oppertunist_overtake_time *= 0.950
 @howard_clarke.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @howard_clarke.race_start.max_bad_start_lower_bound *= 1.025
 @howard_clarke.race_start.max_bad_start_upper_bound *= 1.025
@@ -1609,6 +1671,7 @@ entrants.drivers.driver_{howard_clarke}.driver_characteristics.reaction_speed = 
 @lars_kaufmann.overtake.braking_zone_abort_overtake_time *= 0.965
 @lars_kaufmann.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @lars_kaufmann.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@lars_kaufmann.overtake.oppertunist_overtake_time *= 1.150
 @lars_kaufmann.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @lars_kaufmann.race_start.max_bad_start_lower_bound *= 1.050
 @lars_kaufmann.race_start.max_bad_start_upper_bound *= 1.050
@@ -1639,6 +1702,7 @@ entrants.drivers.driver_{lars_kaufmann}.driver_characteristics.reaction_speed = 
 @marie_laursen.overtake.braking_zone_abort_overtake_time *= 0.965
 @marie_laursen.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @marie_laursen.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@marie_laursen.overtake.oppertunist_overtake_time *= 0.950
 @marie_laursen.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @marie_laursen.race_start.max_bad_start_lower_bound *= 0.950
 @marie_laursen.race_start.max_bad_start_upper_bound *= 0.950
@@ -1667,6 +1731,7 @@ entrants.drivers.driver_{marie_laursen}.driver_characteristics.aggression = 0.98
 @flavio_nieves.overtake.braking_zone_abort_overtake_time *= 0.965
 @flavio_nieves.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @flavio_nieves.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@flavio_nieves.overtake.oppertunist_overtake_time *= 1.050
 @flavio_nieves.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @flavio_nieves.race_start.max_bad_start_lower_bound *= 1.025
 @flavio_nieves.race_start.max_bad_start_upper_bound *= 1.025
@@ -1745,6 +1810,7 @@ entrants.drivers.driver_{santiago_moreno}.driver_characteristics.reaction_speed 
 @benjamin_coppens.offset_variation.max_offset *= 1.015
 @benjamin_coppens.overtake.attacker_close_enough_car_lengths *= 1.030
 @benjamin_coppens.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@benjamin_coppens.overtake.oppertunist_overtake_time *= 1.100
 @benjamin_coppens.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @benjamin_coppens.race_start.max_bad_start_lower_bound *= 1.050
 @benjamin_coppens.race_start.max_bad_start_upper_bound *= 1.050
@@ -1794,6 +1860,7 @@ entrants.drivers.driver_{noah_visser}.driver_characteristics.reaction_speed = 0.
 @gert_waldmuller.overtake.braking_zone_abort_overtake_time *= 0.965
 @gert_waldmuller.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @gert_waldmuller.overtake.close_range_car_lengths_to_start_overtake *= 0.925
+@gert_waldmuller.overtake.oppertunist_overtake_time *= 0.850
 @gert_waldmuller.overtake.oppertunist_overtake_track_speed_difference *= 1.075
 @gert_waldmuller.race_start.max_bad_start_lower_bound *= 1.025
 @gert_waldmuller.race_start.max_bad_start_upper_bound *= 1.025
@@ -1823,6 +1890,7 @@ entrants.drivers.driver_{gert_waldmuller}.driver_characteristics.reaction_speed 
 @julian_quesada.overtake.braking_zone_abort_overtake_time *= 1.105
 @julian_quesada.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @julian_quesada.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@julian_quesada.overtake.oppertunist_overtake_time *= 0.900
 @julian_quesada.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @julian_quesada.race_start.max_bad_start_lower_bound *= 1.050
 @julian_quesada.race_start.max_bad_start_upper_bound *= 1.050
@@ -1848,6 +1916,7 @@ entrants.drivers.driver_{julian_quesada}.driver_characteristics.reaction_speed =
 @daniel_jones.ers_use.push_to_overtake_speed_differential *= 1.020
 @daniel_jones.overtake.attacker_close_enough_car_lengths *= 0.985
 @daniel_jones.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@daniel_jones.overtake.oppertunist_overtake_time *= 0.950
 @daniel_jones.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @daniel_jones.race_start.max_bad_start_lower_bound *= 1.050
 @daniel_jones.race_start.max_bad_start_upper_bound *= 1.050
@@ -1874,6 +1943,7 @@ entrants.drivers.driver_{daniel_jones}.driver_characteristics.reaction_speed = 0
 @artem_markelov.overtake.braking_zone_abort_overtake_time *= 1.140
 @artem_markelov.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @artem_markelov.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@artem_markelov.overtake.oppertunist_overtake_time *= 1.100
 @artem_markelov.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 entrants.drivers.driver_{artem_markelov}.driver_characteristics.aggression = 0.692   # stock 0.68
 
@@ -1894,6 +1964,7 @@ entrants.drivers.driver_{artem_markelov}.driver_characteristics.aggression = 0.6
 @tadasuke_makino.overtake.braking_zone_abort_overtake_time *= 1.105
 @tadasuke_makino.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @tadasuke_makino.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@tadasuke_makino.overtake.oppertunist_overtake_time *= 0.950
 @tadasuke_makino.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @tadasuke_makino.race_start.max_bad_start_lower_bound *= 0.950
 @tadasuke_makino.race_start.max_bad_start_upper_bound *= 0.950
@@ -1919,6 +1990,7 @@ entrants.drivers.driver_{tadasuke_makino}.driver_characteristics.reaction_speed 
 @sean_gelael.overtake.braking_zone_abort_overtake_time *= 1.105
 @sean_gelael.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @sean_gelael.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@sean_gelael.overtake.oppertunist_overtake_time *= 1.050
 @sean_gelael.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @sean_gelael.race_start.max_bad_start_lower_bound *= 1.050
 @sean_gelael.race_start.max_bad_start_upper_bound *= 1.050
@@ -1966,6 +2038,7 @@ entrants.drivers.driver_{nyck_de-vries}.driver_characteristics.reaction_speed = 
 @jack_aitken.overtake.braking_zone_abort_overtake_time *= 1.105
 @jack_aitken.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @jack_aitken.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@jack_aitken.overtake.oppertunist_overtake_time *= 1.050
 @jack_aitken.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @jack_aitken.race_start.max_bad_start_lower_bound *= 1.050
 @jack_aitken.race_start.max_bad_start_upper_bound *= 1.050
@@ -2008,6 +2081,7 @@ entrants.drivers.driver_{maximilian_gunther}.driver_characteristics.reaction_spe
 @nirei_fukuzumi.overtake.braking_zone_abort_overtake_time *= 0.965
 @nirei_fukuzumi.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @nirei_fukuzumi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@nirei_fukuzumi.overtake.oppertunist_overtake_time *= 0.950
 @nirei_fukuzumi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 entrants.drivers.driver_{nirei_fukuzumi}.driver_characteristics.aggression = 0.530   # stock 0.55
 
@@ -2052,6 +2126,7 @@ entrants.drivers.driver_{luca_ghiotto}.driver_characteristics.reaction_speed = 0
 @sergio_sette-camara.overtake.braking_zone_abort_overtake_time *= 1.140
 @sergio_sette-camara.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @sergio_sette-camara.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@sergio_sette-camara.overtake.oppertunist_overtake_time *= 0.950
 @sergio_sette-camara.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @sergio_sette-camara.race_start.max_bad_start_lower_bound *= 1.050
 @sergio_sette-camara.race_start.max_bad_start_upper_bound *= 1.050
@@ -2081,6 +2156,7 @@ entrants.drivers.driver_{sergio_sette-camara}.driver_characteristics.reaction_sp
 @louis_deletraz.overtake.braking_zone_abort_overtake_time *= 1.070
 @louis_deletraz.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @louis_deletraz.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@louis_deletraz.overtake.oppertunist_overtake_time *= 1.100
 @louis_deletraz.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 entrants.drivers.driver_{louis_deletraz}.driver_characteristics.aggression = 0.612   # stock 0.6
 entrants.drivers.driver_{louis_deletraz}.driver_characteristics.control = 0.594   # stock 0.6
@@ -2100,6 +2176,7 @@ entrants.drivers.driver_{louis_deletraz}.driver_characteristics.control = 0.594 
 @antonio_fuoco.overtake.braking_zone_abort_overtake_time *= 1.070
 @antonio_fuoco.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @antonio_fuoco.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@antonio_fuoco.overtake.oppertunist_overtake_time *= 1.050
 @antonio_fuoco.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 entrants.drivers.driver_{antonio_fuoco}.driver_characteristics.control = 0.656   # stock 0.65
 
@@ -2116,6 +2193,7 @@ entrants.drivers.driver_{antonio_fuoco}.driver_characteristics.control = 0.656  
 @dorian_boccolacci.overtake.braking_zone_abort_overtake_time *= 1.070
 @dorian_boccolacci.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @dorian_boccolacci.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@dorian_boccolacci.overtake.oppertunist_overtake_time *= 1.050
 @dorian_boccolacci.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @dorian_boccolacci.race_start.max_bad_start_lower_bound *= 1.050
 @dorian_boccolacci.race_start.max_bad_start_upper_bound *= 1.050
@@ -2145,6 +2223,7 @@ entrants.drivers.driver_{dorian_boccolacci}.driver_characteristics.reaction_spee
 @niko_kari.overtake.braking_zone_abort_overtake_time *= 1.175
 @niko_kari.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @niko_kari.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@niko_kari.overtake.oppertunist_overtake_time *= 0.900
 @niko_kari.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @niko_kari.race_start.max_bad_start_lower_bound *= 1.050
 @niko_kari.race_start.max_bad_start_upper_bound *= 1.050
@@ -2168,6 +2247,7 @@ entrants.drivers.driver_{dorian_boccolacci}.driver_characteristics.reaction_spee
 @roberto_merhi.offset_variation.max_offset *= 0.955
 @roberto_merhi.overtake.attacker_close_enough_car_lengths *= 0.985
 @roberto_merhi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@roberto_merhi.overtake.oppertunist_overtake_time *= 0.950
 @roberto_merhi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @roberto_merhi.race_start.max_bad_start_lower_bound *= 0.950
 @roberto_merhi.race_start.max_bad_start_upper_bound *= 0.950
@@ -2194,6 +2274,7 @@ entrants.drivers.driver_{roberto_merhi}.driver_characteristics.reaction_speed = 
 @arjun_maini.overtake.braking_zone_abort_overtake_time *= 1.175
 @arjun_maini.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @arjun_maini.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@arjun_maini.overtake.oppertunist_overtake_time *= 0.950
 @arjun_maini.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @arjun_maini.race_start.max_bad_start_lower_bound *= 1.025
 @arjun_maini.race_start.max_bad_start_upper_bound *= 1.025
@@ -2224,6 +2305,7 @@ entrants.drivers.driver_{arjun_maini}.driver_characteristics.reaction_speed = 0.
 @alessio_lorandi.overtake.braking_zone_abort_overtake_time *= 1.070
 @alessio_lorandi.overtake.close_range_car_lengths_to_continue_overtake *= 0.960
 @alessio_lorandi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@alessio_lorandi.overtake.oppertunist_overtake_time *= 0.950
 @alessio_lorandi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @alessio_lorandi.race_start.max_bad_start_lower_bound *= 1.050
 @alessio_lorandi.race_start.max_bad_start_upper_bound *= 1.050
@@ -2245,6 +2327,7 @@ entrants.drivers.driver_{alessio_lorandi}.driver_characteristics.reaction_speed 
 @ruben_meijer.overtake.braking_zone_abort_overtake_time *= 1.175
 @ruben_meijer.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @ruben_meijer.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@ruben_meijer.overtake.oppertunist_overtake_time *= 1.100
 @ruben_meijer.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @ruben_meijer.race_start.max_bad_start_lower_bound *= 1.025
 @ruben_meijer.race_start.max_bad_start_upper_bound *= 1.025
@@ -2280,6 +2363,7 @@ entrants.drivers.driver_{ruben_meijer}.driver_characteristics.reaction_speed = 0
 @jack_tremblay.overtake.braking_zone_abort_overtake_time *= 1.105
 @jack_tremblay.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @jack_tremblay.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@jack_tremblay.overtake.oppertunist_overtake_time *= 1.050
 @jack_tremblay.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @jack_tremblay.race_start.max_bad_start_lower_bound *= 1.025
 @jack_tremblay.race_start.max_bad_start_upper_bound *= 1.025
@@ -2303,6 +2387,7 @@ entrants.drivers.driver_{jack_tremblay}.driver_characteristics.reaction_speed = 
 @devon_butler.overtake.braking_zone_abort_overtake_time *= 1.175
 @devon_butler.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @devon_butler.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@devon_butler.overtake.oppertunist_overtake_time *= 1.150
 @devon_butler.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @devon_butler.race_start.max_bad_start_lower_bound *= 0.950
 @devon_butler.race_start.max_bad_start_upper_bound *= 0.950
@@ -2328,6 +2413,7 @@ entrants.drivers.driver_{devon_butler}.driver_characteristics.reaction_speed = 0
 @lukas_weber.overtake.braking_zone_abort_overtake_time *= 1.035
 @lukas_weber.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @lukas_weber.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@lukas_weber.overtake.oppertunist_overtake_time *= 0.900
 @lukas_weber.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 entrants.drivers.driver_{lukas_weber}.driver_characteristics.aggression = 0.980   # stock 1
 
@@ -2348,6 +2434,7 @@ entrants.drivers.driver_{lukas_weber}.driver_characteristics.aggression = 0.980 
 @nobuharu_matsushita.overtake.braking_zone_abort_overtake_time *= 1.105
 @nobuharu_matsushita.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @nobuharu_matsushita.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@nobuharu_matsushita.overtake.oppertunist_overtake_time *= 0.900
 @nobuharu_matsushita.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @nobuharu_matsushita.race_start.max_bad_start_lower_bound *= 1.075
 @nobuharu_matsushita.race_start.max_bad_start_upper_bound *= 1.075
@@ -2378,6 +2465,7 @@ entrants.drivers.driver_{nobuharu_matsushita}.driver_characteristics.reaction_sp
 @callum_ilott.overtake.braking_zone_abort_overtake_time *= 1.140
 @callum_ilott.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @callum_ilott.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@callum_ilott.overtake.oppertunist_overtake_time *= 1.100
 @callum_ilott.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @callum_ilott.race_start.max_bad_start_lower_bound *= 0.975
 @callum_ilott.race_start.max_bad_start_upper_bound *= 0.975
@@ -2405,6 +2493,7 @@ entrants.drivers.driver_{callum_ilott}.driver_characteristics.reaction_speed = 0
 @juan-manuel_correa.offset_variation.max_offset *= 1.045
 @juan-manuel_correa.overtake.attacker_close_enough_car_lengths *= 0.970
 @juan-manuel_correa.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@juan-manuel_correa.overtake.oppertunist_overtake_time *= 0.900
 @juan-manuel_correa.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 entrants.drivers.driver_{juan-manuel_correa}.driver_characteristics.control = 0.491   # stock 0.5
 
@@ -2425,6 +2514,7 @@ entrants.drivers.driver_{juan-manuel_correa}.driver_characteristics.control = 0.
 @jordan_king.overtake.braking_zone_abort_overtake_time *= 1.140
 @jordan_king.overtake.close_range_car_lengths_to_continue_overtake *= 0.920
 @jordan_king.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@jordan_king.overtake.oppertunist_overtake_time *= 1.100
 @jordan_king.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 entrants.drivers.driver_{jordan_king}.driver_characteristics.aggression = 0.520   # stock 0.5
 entrants.drivers.driver_{jordan_king}.driver_characteristics.control = 0.506   # stock 0.5
@@ -2444,6 +2534,7 @@ entrants.drivers.driver_{jordan_king}.driver_characteristics.control = 0.506   #
 @mahaveer_raghunathan.overtake.braking_zone_abort_overtake_time *= 0.965
 @mahaveer_raghunathan.overtake.close_range_car_lengths_to_continue_overtake *= 1.020
 @mahaveer_raghunathan.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@mahaveer_raghunathan.overtake.oppertunist_overtake_time *= 1.150
 @mahaveer_raghunathan.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @mahaveer_raghunathan.race_start.max_bad_start_lower_bound *= 0.950
 @mahaveer_raghunathan.race_start.max_bad_start_upper_bound *= 0.950
@@ -2469,6 +2560,7 @@ entrants.drivers.driver_{mahaveer_raghunathan}.driver_characteristics.reaction_s
 @tatiana_calderon.overtake.braking_zone_abort_overtake_time *= 1.175
 @tatiana_calderon.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @tatiana_calderon.overtake.close_range_car_lengths_to_start_overtake *= 1.025
+@tatiana_calderon.overtake.oppertunist_overtake_time *= 1.050
 @tatiana_calderon.overtake.oppertunist_overtake_track_speed_difference *= 0.975
 @tatiana_calderon.race_start.max_bad_start_lower_bound *= 0.975
 @tatiana_calderon.race_start.max_bad_start_upper_bound *= 0.975
@@ -2497,6 +2589,7 @@ entrants.drivers.driver_{tatiana_calderon}.driver_characteristics.reaction_speed
 @anthoine_hubert.overtake.braking_zone_abort_overtake_time *= 1.035
 @anthoine_hubert.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @anthoine_hubert.overtake.close_range_car_lengths_to_start_overtake *= 1.050
+@anthoine_hubert.overtake.oppertunist_overtake_time *= 1.100
 @anthoine_hubert.overtake.oppertunist_overtake_track_speed_difference *= 0.950
 @anthoine_hubert.race_start.max_bad_start_lower_bound *= 1.050
 @anthoine_hubert.race_start.max_bad_start_upper_bound *= 1.050
@@ -2526,6 +2619,7 @@ entrants.drivers.driver_{anthoine_hubert}.driver_characteristics.reaction_speed 
 @giuliano_alesi.overtake.braking_zone_abort_overtake_time *= 1.035
 @giuliano_alesi.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @giuliano_alesi.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@giuliano_alesi.overtake.oppertunist_overtake_time *= 0.950
 @giuliano_alesi.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 @giuliano_alesi.race_start.max_bad_start_lower_bound *= 0.950
 @giuliano_alesi.race_start.max_bad_start_upper_bound *= 0.950
@@ -2554,6 +2648,7 @@ entrants.drivers.driver_{giuliano_alesi}.driver_characteristics.reaction_speed =
 @pedro_piquet.overtake.braking_zone_abort_overtake_time *= 1.035
 @pedro_piquet.overtake.close_range_car_lengths_to_continue_overtake *= 0.980
 @pedro_piquet.overtake.close_range_car_lengths_to_start_overtake *= 0.950
+@pedro_piquet.overtake.oppertunist_overtake_time *= 0.900
 @pedro_piquet.overtake.oppertunist_overtake_track_speed_difference *= 1.050
 @pedro_piquet.race_start.max_bad_start_lower_bound *= 1.050
 @pedro_piquet.race_start.max_bad_start_upper_bound *= 1.050
@@ -2583,6 +2678,7 @@ entrants.drivers.driver_{pedro_piquet}.driver_characteristics.reaction_speed = 0
 @aiden_jackson.overtake.braking_zone_abort_overtake_time *= 1.105
 @aiden_jackson.overtake.close_range_car_lengths_to_continue_overtake *= 0.940
 @aiden_jackson.overtake.close_range_car_lengths_to_start_overtake *= 1.075
+@aiden_jackson.overtake.oppertunist_overtake_time *= 1.150
 @aiden_jackson.overtake.oppertunist_overtake_track_speed_difference *= 0.925
 @aiden_jackson.race_start.max_bad_start_lower_bound *= 1.075
 @aiden_jackson.race_start.max_bad_start_upper_bound *= 1.075
@@ -2612,6 +2708,7 @@ entrants.drivers.driver_{aiden_jackson}.driver_characteristics.reaction_speed = 
 @casper_akkerman.overtake.braking_zone_abort_overtake_time *= 1.175
 @casper_akkerman.overtake.close_range_car_lengths_to_continue_overtake *= 0.900
 @casper_akkerman.overtake.close_range_car_lengths_to_start_overtake *= 0.975
+@casper_akkerman.overtake.oppertunist_overtake_time *= 0.950
 @casper_akkerman.overtake.oppertunist_overtake_track_speed_difference *= 1.025
 entrants.drivers.driver_{casper_akkerman}.driver_characteristics.aggression = 0.984   # stock 1
 entrants.drivers.driver_{casper_akkerman}.driver_characteristics.control = 0.994   # stock 1

@@ -129,11 +129,11 @@ Function roles come from which keys each function reads together. Full per-key d
 | `vehicle_danger_space` | 0.25 | `0x1401FB004` | extra no-go zone painted round other cars |
 | `vehicle_buffer` (graph) | 0.4 -> 0.3 | `0x1401FBBE0` | side clearance wanted to other cars |
 | `track_edge_buffer` (graph) | 0.55 -> 0.13 | `0x1401FBC80` | clearance to the track edge |
-| `pull_out_avoidance_level` | 0.5 | `0x1401F8860`, `0x1401F8B90`, `0x1401F8D87`, `0x1401FD5C0` | "is it safe to pull out" threshold |
-| `min/maximum_follow_buffer_distance`, `follow_buffer_speed_percentage` | 0.5 m, 10 m, 0.05 | `0x1401FB8C0` | following gap = clamp(min, speed x pct, max) |
+| `pull_out_avoidance_level` | 0.5 | `0x1401F8860`, `0x1401F8B90`, `0x1401F8D87`, `0x1401FD5C0` | "is it safe to pull out" threshold: heat at or above it blocks the move, so lower = more careful |
+| `min/maximum_follow_buffer_distance`, `follow_buffer_speed_percentage` | 0.5 m, 10 m, 0.05 | `0x1401FB8C0` | following gap = clamp(min, closing speed x pct, max) |
 | `draft_time_to_move`, `draft_time_before_braking_zone_to_start/stop_drafting` | 1.15, 3.5, 2.5 s | `0x1401ECD2A`, `0x1401ECA79`, `0x1401EC970` | when to take, hold and leave a tow |
 | `alongside.offset_limiter_to_vehicle_blend_graph` | ramp 0.4-0.6 | `0x1401FCDF4` | how much a car alongside limits your line |
-| `too_fast_closing_speed_to_yield`, `yielding.*` | 11.2 m/s ... | `0x1401F415F`, `0x14020BB43` | blue-flag style yielding |
+| `too_fast_closing_speed_to_yield`, `yielding.*` | 11.2 m/s ... | `0x1401F415F`, `0x14020BB43` | only used while letting a faster car by (blue-flag style yielding), not in a fight |
 | `heat_vision_swerve_settings.*` | | `0x1401F30C0` | weaving; values (speed cap 160, never in the wet, 4-6 weaves) point to tyre-warming, not defending (inferred) |
 | `race_start_time` | 4 s | `0x1401F0BA2`, `0x1401F0C50` | lap-1 start phase |
 | `not_racing_settings.*`, `time_before_look_for_retirement_gate` | | `0x1401F39BC`, `0x1401F3B73`, `0x1401DF163`, `0x1401F1CFF` | slow/retiring/punctured cars |
@@ -217,14 +217,14 @@ Function roles come from which keys each function reads together. Full per-key d
 | `variety_v1.txt` | OK. Wet/slide/throttle-confidence spread by control; race pace pool 40 -> 42 shapes with 2 flat ones left. Random per race, no lap gates. |
 | Zone presets | Installed Bahrain/Monza/Hungaroring files match the current build and keep their lock-up zones (needed by natural mistakes). The repo's `*_changes.txt` and manifests were stale (said lock-up zones were removed); now synced from the PC. |
 
-Still to check: `canned_events.Faults/Failures.MinimumLapCount = 10` (stock) means mechanical faults and failures can
-never happen before lap 10, so in 5-lap test races they never happen. That is a stock lap gate; changing it is a
-decision for the person (mechanical failures are random, not scripted crashes).
+`canned_events.Faults/Failures.MinimumLapCount = 10` (stock) is the shortest race that can have faults or failures, so a
+5-lap race never has any. It is not a first lap: the lap of each one is drawn at random over the whole race. How the count
+is worked out: docs/OVERHAUL.md, v11.
 
 ## 7. Suggested next presets
 
 1. **Awareness pass 2** after the first test results: `pull_out_avoidance_level`, `follow_buffer_*`, `alongside.offset_limiter_to_vehicle_blend_graph` (all confirmed readers).
 2. **Opportunist passes after mistakes**: `overtake.oppertunist_overtake_track_speed_difference` and `oppertunist_overtake_time` (personalities v3 already spreads the first per driver).
-3. **Faults/failures lap gate** (needs the person's decision, see above).
+3. Faults and failures: done in v11.
 
 Each needs the usual A/B test against stock (logger, same setup). Values are starting points, not tuned results.
