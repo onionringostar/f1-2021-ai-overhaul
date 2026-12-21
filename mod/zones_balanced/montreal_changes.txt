@@ -1,2 +1,0 @@
-ai_override_01 -> 0.8672-0.902 {'overtake': 'Default'} : Final chicane braking at the end of the back-straight DRS zone is the main real overtaking spot
-ai_override_03 -> 0.918-0.985  : T1-T2: allow defending from the researched defend window (0.985) into the T1 braking zone (0.015-0.088); no weaving earlier on the straight

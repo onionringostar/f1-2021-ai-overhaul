@@ -7,6 +7,9 @@ Builds the presets on top of the stock database in memory (nothing is written) a
   * the result re-reads cleanly (encode -> decode round trip, byte identical);
   * nothing scripted or lap-gated is switched ON or raised: canned_events Accidents (SpinOut/SideSwipe) and every
     MinimumLapCount must end at their stock value or lower / zero;
+  * mechanical failures stay random: no track forces one, and a 25% race can have none, one or more than one;
+  * no "peak attraction" curve lands on (or within 0.02 of) another one's height unless stock already has them equal.
+    v5 to v10 put the run-off curve on the track-edge curve and the game crashed (endless recursion);
   * the human driver slot (default_driver = entrants.drivers.driver_1) is untouched;
   * every driver_characteristics value is inside 0..1 and the 20 F1 2021 race drivers do not all share one value
     for any characteristic (driver differences kept);
@@ -66,6 +69,20 @@ def main(argv):
                 problems.append("big jump %s %s -> %s (%s)" % (name, old, new, src))
         if "lap_time_variations" in name and name.endswith(".value") and not 0.5 <= float(new) <= 3.0:
             problems.append("lap-time variation out of range: %s = %s" % (name, new))
+
+    peaks = [n for n in g.load_names(patched).values()
+             if n.startswith("ai.heat_vision_settings.") and n.endswith("_peak_attraction")]
+    for i, a in enumerate(peaks):
+        for b in peaks[i + 1:]:
+            was, now = (abs(float(db.get(a)) - float(db.get(b))) for db in (stock, patched))
+            if now < 0.02 <= was:
+                problems.append("crash risk: %s and %s are now both about %s" % (a, b, patched.get(a)))
+
+    share = float(patched.get("canned_events.Failures.RaceLengthPercentages.25Percent"))
+    for name in patched.expand("canned_events.Per-race DNFs.Per-race DNF_*.Failures.maximum"):
+        low, high = (int(float(patched.get(n)) * share + 0.5) for n in (name[:-len("maximum")] + "minimum", name))
+        if low != 0 or high < 2:
+            problems.append("failures at 25%% race length are not random (%d to %d per race): %s" % (low, high, name))
 
     for c in CHARS:
         vals = []

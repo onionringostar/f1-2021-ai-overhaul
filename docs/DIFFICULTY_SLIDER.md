@@ -56,7 +56,7 @@ H4. The slider does not enable or disable the mod's per-driver `ai_driver_config
 Not claimed: the exact blend formula, whether 100 is the top of the blend (110 "ultimate" may extrapolate), or how the pace tier
 is picked. Those stay unknown unless the races show them.
 
-## The test (run by COLLECT_DATA.bat, results in `collected_difficulty\`)
+## The test (finished 2026-12-12; results in `collected_difficulty\`; COLLECT_DATA.bat now runs a different test)
 
 Everything is the same in every race: Bahrain, Grand Prix, same team, start P10, 5 laps, Clear weather, Damage Simulation on, same
 assists. Only the AI Difficulty slider changes. The v2 full overhaul is installed (the test started on v2 and stays on it: `racecraft.txt`, `variety.txt`,
@@ -124,6 +124,8 @@ What this says (still small samples, 1-2 races per cell):
 * **Feedback from the user (v3, at 100/110):** a late-braking dive on the inside at speed got no yield from the AI, which kept its line and turned in.
 
 ### Fix applied in v4
+
+**Undone in v11:** the game only reads this setting while a car is letting another one by, so it did nothing for dives.
 
 `too_fast_closing_speed_to_yield` (stock 11.176 m/s): above this closing speed the AI holds its line instead of yielding. A dive on the
 inside at speed is above it, so the AI turns in. Raised by 1.3x to 14.5 m/s, still inside the 8-15 range in `tools/engine_analysis/ai_key_notes.py`.

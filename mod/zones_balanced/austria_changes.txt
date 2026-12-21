@@ -1,1 +1,0 @@
-no changes: stock restrictions kept (see balanced_rules.json)

@@ -34,6 +34,14 @@ def overrides(root):
         if me.tag=='MarkupElement':
             for a in me.iter():
                 if a.tag=='Attribute' and a.get('Type')=='ai_override': yield me,a
+def new_override(name,start,end,block,overtake):
+    """A new ai_override zone, laid out exactly like the stock ones. Works on tracks whose stock file has none."""
+    me=bxml.E('MarkupElement',[('Name',name),('Start',start),('End',end),('SplineName','maintrack')])
+    at=bxml.E('Attributes'); a=bxml.E('Attribute',[('Type','ai_override')]); ps=bxml.E('Properties')
+    for k,v in (('block',block),('overtake',overtake),('blue_flag','Default')):
+        ps.children.append(bxml.E('Property',[('Type',k),('Value',v)]))
+    a.children.append(ps); at.children.append(a); me.children.append(at)
+    return me
 def remove_lockups(root,log):
     ml=root.children[0]
     for me in list(ml.children):
@@ -57,11 +65,7 @@ def research_zones(root,track,log):
     walled/blind sections where nobody passes (overtake 0, incident >= 2, position not 'low' confidence, at most 0.1 of a lap).
     Game geometry is untouched: positions come from the game's own braking and corner zones (see build_track_table.py)."""
     path=os.path.join(os.path.dirname(here),'data','track_zones.csv')
-    ml=root.children[0]; tmpl=None
-    for me,a in overrides(root):
-        vals={p.get('Type'):p.get('Value') for p in a.iter() if p.tag=='Property'}
-        if all(vals.get(k) for k in ('block','overtake','blue_flag')): tmpl=me; break
-    if tmpl is None: log.append('research zones skipped: no template ai_override zone'); return
+    ml=root.children[0]
     cuts=[x for me,a in overrides(root) for x in _segs(float(me.get('Start')),float(me.get('End')))]
     n=0
     for r in csv.DictReader(open(path)):
@@ -73,11 +77,8 @@ def research_zones(root,track,log):
         else: continue
         for a,b in _minus((s,e),cuts):
             if b-a<0.01: continue
-            n+=1; cp=copy.deepcopy(tmpl); cp.set('Name','ai_override_r%02d'%n); cp.set('Start','%.4f'%a); cp.set('End','%.4f'%b)
-            for p in cp.iter():
-                if p.tag=='Property' and p.get('Type') in vals: p.set('Value',vals[p.get('Type')])
-            ml.children.append(cp)
-            log.append('added %s %.4f-%.4f block=%s overtake=%s (%s %s: %s)'%(cp.get('Name'),a,b,vals['block'],vals['overtake'],track,r['spot'],why))
+            n+=1; me=new_override('ai_override_r%02d'%n,'%.4f'%a,'%.4f'%b,vals['block'],vals['overtake']); ml.children.append(me)
+            log.append('added %s %.4f-%.4f block=%s overtake=%s (%s %s: %s)'%(me.get('Name'),a,b,vals['block'],vals['overtake'],track,r['spot'],why))
 def apply(root,preset,log):
     if preset=='none':
         log.append('no changes (repack test)')
@@ -87,7 +88,7 @@ def apply(root,preset,log):
                 if p.tag=='Property' and p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
                     p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
     elif preset=='pressure':
-        ml=root.children[0]; tmpl=None
+        ml=root.children[0]
         for me,a in list(overrides(root)):
             props=[p for p in a.iter() if p.tag=='Property']
             keep=[p for p in props if p.get('Type') not in ('block','overtake') and p.get('Value') not in ('Default','')]
@@ -97,11 +98,7 @@ def apply(root,preset,log):
                 for p in props:
                     if p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
                         p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default (zone kept for blue flags)'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
-        me=bxml.E('MarkupElement',[('Name','ai_override_lap'),('Start','0.00'),('End','0.9999'),('SplineName','maintrack')])
-        at=bxml.E('Attributes'); a=bxml.E('Attribute',[('Type','ai_override')]); ps=bxml.E('Properties')
-        for k,v in (('block','Pressure'),('overtake','Pressure'),('blue_flag','Default')):
-            ps.children.append(bxml.E('Property',[('Type',k),('Value',v)]))
-        a.children.append(ps); at.children.append(a); me.children.append(at); ml.children.append(me)
+        ml.children.append(new_override('ai_override_lap','0.00','0.9999','Pressure','Pressure'))
         log.append('added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure')
     elif preset=='balanced':
         rules=json.load(open(os.path.join(here,'balanced_rules.json'))).get(TRACK,[])
@@ -129,7 +126,7 @@ if __name__=='__main__':
         global TRACK; TRACK=t
         log=[]; apply(root,preset,log)
         if REMOVE_LOCKUPS and preset!='none': remove_lockups(root,log)
-        new=bxml.dumps(root,tail)
+        new=bxml.dumps(root,tail); again,_=bxml.loads(new); assert bxml.toxml(again)==bxml.toxml(root),'zone file does not re-read: '+t
         base=os.path.join(out,t+'_common.trackmarkup')
         open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
         try:

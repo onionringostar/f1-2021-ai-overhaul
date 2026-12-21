@@ -1,1 +1,0 @@
-ai_override_01 -> 0.88-0.004  : T1-T3 snail (0.034-0.168): allow defending from the researched defend window (0.004) through the corner; blocking stays banned on the start/finish straight before it

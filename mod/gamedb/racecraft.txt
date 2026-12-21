@@ -1,3 +1,5 @@
+# v11: pulling out is now MORE careful than stock (section 4), launches are stock again (section 6) and the "yield to a
+#   fast dive" line is gone, because that setting only works when a car lets another one by (section 3).
 # v8 (contact fixes from player feedback, section 7 at the end): more following distance behind slower cars, more room
 #   when a car dives alongside, and slides that are given up sooner. Engine limits are stated in section 7.
 # Racecraft "aware" v4 (2026-12-11; was v2 2026-12-10): v1.1 plus changes from the first test races (Bahrain x2 per preset, Monza stock x1).
@@ -7,7 +9,7 @@
 #    "does not defend" note. Room to leave (need_to_leave_space_offset x1.25) is kept.
 #  - alongside_space_factor (difficulty map 1, driven by aggression): more room given when side by side, everybody a
 #    little, the spread between timid and aggressive drivers is kept (stock corners 1.5/1.25/1.15/1.0).
-#  - pull_out_avoidance_level 0.5 -> 0.55: a bit more care before pulling out to pass or defend (confirmed readers).
+#  - pull_out_avoidance_level: v2 to v10.1 raised it, which was the wrong way round. Corrected in v11, see section 4.
 # No overtaking aggression, pace, ERS or lock-up values are lowered here.
 # Racecraft "aware" v1.1: global and car-type settings only (per-driver personalities are separate).
 # v1.1 (2026-12-05, checked against docs/ENGINE_AI_REFERENCE.md): dropped the side-swipe merge rate (only used by the
@@ -29,7 +31,8 @@ entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance *=
 entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance_at_race_start *= 1.15   # 1.5 -> 1.725 (lap-1 squeezes; read by the blocking code 0x1401EADDB), unchanged
 #
 # 3) A little more side clearance to other cars at every speed (read by 0x1401FBBE0)
-ai.heat_vision_settings.too_fast_closing_speed_to_yield *= 1.3          # 11.176 -> 14.5 m/s (~52 km/h closing). Test feedback (v3, D3 at 100/110): a late-braking dive on the inside at speed got no yield and the AI turned in. Above this closing speed the AI holds its line; raising it makes the AI give room to fast dives. Inside the 8-15 range in ai_key_notes.py
+#    (too_fast_closing_speed_to_yield is left at stock since v11: the game only reads it while a car is letting another
+#    one by, for example under blue flags, so v4's change did nothing for a dive in a fight. Section 7b covers dives.)
 ai.heat_vision_settings.vehicle_buffer *= 1.1                   # 0.40-0.30 -> 0.44-0.33 of a car width
 
 # 4) v2: more room alongside, a bit more care when pulling out
@@ -37,11 +40,13 @@ ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficu
 ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficulty_low_characteristic_mapping = 1.22    # stock 1.15
 ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_high_characteristic_mapping = 1.30    # stock 1.25
 ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_low_characteristic_mapping = 1.55      # stock 1.5
-ai.heat_vision_settings.pull_out_avoidance_level *= 1.1                                                                    # 0.5 -> 0.55
+# v11: a neighbouring car's space blocks a pull-out once its heat reaches this level, so LOWER is more careful. The AI
+# notices a car beside or coming up behind it earlier and waits instead of swerving into it.
+ai.heat_vision_settings.pull_out_avoidance_level = 0.45                                                                    # stock 0.5 (v2-v10.1: 0.55)
 
-# 5) v5: stay out of the run-off when squeezed (stock 0.2; "lower = more willing to use run-off"). Stops AIs cutting
-#    the corner or going off track to get past a defending car; they stay on track and may touch instead.
-ai.heat_vision_settings.runoff_extent_peak_attraction = 0.3
+# 5) v10.1: run-off attraction back to stock. It must stay below track_extent_peak_attraction (0.3): v5-v10 set it to
+#    0.3, which made two near-identical curves that crashed the game (endless recursion, stack overflow).
+ai.heat_vision_settings.runoff_extent_peak_attraction = 0.2
 
 # 6) v7: lapped / hot-lap traffic gets out of the way earlier (also practice and qualifying), no AI-only traction help
 #    Engine limit: no per-session switch for "do not attack" exists in the database; these only change how readily an
@@ -54,14 +59,15 @@ entrants.drivers.driver_1.ai_driver_config.cede_position.flying_lap_yield_to_hum
 entrants.vehicles.vehicle_*.ai_vehicle_config.traction_control.grip_atc_strength *= 0.9           # AI traction control 10% weaker: exits show wheelspin like a real car
 entrants.vehicles.vehicle_*.ai_vehicle_config.traction_control.throttle_fallibility_scalar *= 0.9
 entrants.vehicles.vehicle_*.ai_vehicle_config.pedal_controller.traction_peak_slip_ratio_scalar *= 1.04
-entrants.vehicles.vehicle_*.ai_vehicle_config.race_start.random_to_traction_scalar_mod *= 1.2     # more varied launches
+
+# v11: launch traction spread is stock again. The per-driver "starts" trait still separates good and bad starters.
 
 # 7) v8: contact fixes (player feedback: AI rear-ends me when I am slow in a corner; AI turns in on my dive)
-#    (a) Following behind a slower car: keep a bigger gap that grows with speed. The AI's own follow-gap logic (0x1401FB8C0)
-#        then brakes earlier. Engine limit: there is no separate "react to a car that is much slower" key; this is the lever.
+#    (a) Closing on a slower car: keep a bigger gap that grows with the CLOSING speed (0x1401FB8C0), so the AI brakes
+#        earlier. Two cars at the same speed only see the minimum (0.8 m), so close racing and slipstreaming are kept.
 ai.heat_vision_settings.minimum_follow_buffer_distance = 0.8        # stock 0.5 m
 ai.heat_vision_settings.maximum_follow_buffer_distance = 12         # stock 10 m
-ai.heat_vision_settings.follow_buffer_speed_percentage = 0.065      # stock 0.05 of speed
+ai.heat_vision_settings.follow_buffer_speed_percentage = 0.065      # stock 0.05 of the closing speed
 #    (b) Car alongside / diving up the inside: the AI never steers through less-occupied space, keeps more room for a
 #        wide exit, and the "keep station beside a car" limit starts earlier (ramp 0.3-0.5 instead of 0.4-0.6).
 ai.heat_vision_settings.do_not_cross_avoidance_level = 0.97          # stock 0.99: other cars' space counts as a wall sooner

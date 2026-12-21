@@ -10,6 +10,8 @@ What it measures (all inferred from telemetry, the game has no collision event i
   side_by_side = seconds two cars above 108 km/h spend overlapped (under 4 m apart along the track, 6 m apart in space)
   battle       = adjacent cars within 0.5 s for at least one full lap after lap 1 (per pair, per stint)
   retirement   = RTMT event
+  real pass (logger v5) = AI-AI overtake after lap 1 with neither car in the pits on that lap or the laps next to it, so
+                 places that change hands through pit stops are left out (overtakes_real_AI_AI)
   pace (logger v4) = completed lap times per car from the lap-data packet. AI laps 2+ with no pit visit are used (lap 1 is a
                  standing start). Summary gets ai_lap_median_s, ai_lap_best_s, ai_driver_median_spread_s (slowest minus fastest
                  AI driver median) and ai_driver_median_stdev_s, so AI pace can be compared between difficulty levels.
@@ -142,6 +144,10 @@ class Logger:
            'ai_driver_medians_s':{s.name(i):round(v,3) for i,v in sorted(meds.items(),key=lambda kv:kv[1])},
            'player_lap_median_s':round(st.median(hum),3) if hum else None}
         return r
+    def real_passes(s):
+        pits={(s.name(i),l+d) for i,l in s.pitted for d in (-1,0,1)}
+        return sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1 and e['pairing']=='AI-AI'
+                   and (e['car'],e['lap']) not in pits and (e['other'],e['lap']) not in pits)
     def summary(s):
         c=lambda t,k=None:sum(1 for e in s.events if e['type']==t and (k is None or e['pairing']==k))
         return {'track':s.track,'label':s.label,'race_time_s':round(getattr(s,'tmax',s.t)),'contacts_AI_AI':c('contact','AI-AI'),'contacts_AI_player':c('contact','AI-player'),
@@ -149,11 +155,13 @@ class Logger:
                 'side_by_side_seconds':round(sum(s.sbs.values()),1),'retirements':c('retirement'),'collision_penalties':c('collision_penalty'),'collision_penalties_AI_AI':c('collision_penalty','AI-AI'),'laps':max(s.lap.values() or [0]),
                 # AI-only versions (anything involving the player car left out) and player-involved counts
                 'overtakes_after_lap1_AI_AI':sum(1 for e in s.events if e['type']=='overtake' and e['lap']>1 and e['pairing']=='AI-AI'),
+                'overtakes_real_AI_AI':s.real_passes(),
+                'contacts_AI_AI_lap1':sum(1 for e in s.events if e['type']=='contact' and e['lap']<=1 and e['pairing']=='AI-AI'),
                 'battles_1lap_AI_AI':c('battle_1lap','AI-AI'),
                 'side_by_side_seconds_AI_AI':round(sum(v for k,v in s.sbs.items() if not (s.human(k[0]) or s.human(k[1]))),1),
                 'solo_damage_AI':sum(1 for e in s.events if e['type']=='solo_damage' and e['car'] not in {s.name(i) for i in s.ai if s.human(i)}),
                 'player_involved':{t:c(t,'AI-player') for t in ('overtake','contact','collision_penalty','battle_1lap')},
-                'flashbacks':getattr(s,'flashbacks',0),'rewinds':getattr(s,'rewinds',[]),**s.pace(),'logger_version':4}
+                'flashbacks':getattr(s,'flashbacks',0),'rewinds':getattr(s,'rewinds',[]),**s.pace(),'logger_version':5}
 LAPLEN={}
 def self_lap(s): return LAPLEN.get(s.track,5000)
 

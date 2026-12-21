@@ -12,6 +12,8 @@ backups/
 staging/
 research/*/
 mod/*/*.xml
+# Track zone files and their change logs: rebuilt by every INSTALL
+mod/zones_balanced/
 logs/
 __pycache__/
 *.zst

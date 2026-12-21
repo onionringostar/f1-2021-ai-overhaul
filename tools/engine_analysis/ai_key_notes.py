@@ -12,7 +12,7 @@ DRV = "entrants.drivers.driver_N.ai_driver_config."
 NOTES = {
 # ---------------- global heat vision (one copy for every AI car) ----------------
 HV+"allow_to_pass_gap": ("s", "Gap behind a faster car (lapping / quicker strategy) inside which an AI starts to think about letting it by.", "1.5-3", "name+value"),
-HV+"too_fast_closing_speed_to_yield": ("m/s (11.176 = 25 mph)", "Closing speed above which the AI does not try to yield in front of the faster car (it just holds its line so the faster car can go round).", "8-15", "code"),
+HV+"too_fast_closing_speed_to_yield": ("m/s (11.176 = 25 mph)", "While letting a faster car by (not in a fight): closing speed above which the AI just holds its line so the faster car can go round.", "8-15", "code"),
 HV+"allow_to_pass_peak_interest": ("0-1 heat-map weight", "Strength of the 'make room for the car behind' pull in the steering heat map while yielding.", "0.6-0.95", "name+value"),
 HV+"attraction_degredation": ("weight per tick", "How fast a heat-map attraction (racing line, overtake side, draft) fades once its cause goes away. Higher = AI lets go of a target line sooner.", "0.003-0.012", "name+value"),
 HV+"blocking.block_peak_attraction": ("0-1 heat-map weight", "Strength of the pull toward the defensive (blocking) position once the driver decides to block. With the per-driver blocking keys this sets how hard defending is.", "0.5-0.8", "name+value"),

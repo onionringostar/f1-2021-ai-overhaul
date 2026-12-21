@@ -1,4 +1,4 @@
-# The AI overhaul (current version: v3, 2026-12-10)
+# The AI overhaul (current version: v11, 2026-12-21)
 
 There is one overhaul and one set of files. `INSTALL.bat` installs it, `RESTORE.bat` puts the original game files back.
 A new version changes the files below in place and updates this page; old versions live only in git history
@@ -7,6 +7,8 @@ A new version changes the files below in place and updates this page; old versio
 Install (game closed): `INSTALL.bat`. Every install starts again from the backed-up stock `gamedatabases.bin`, so
 installing twice never stacks. It regenerates `personalities.txt` from `personality_traits.csv` and
 `driver_base_ratings.csv`, runs the rules check `tools/gamedb/check_overhaul.py` on the whole build, then installs:
+
+The table and sections 1 to 4 describe v3; each later version has its own section below, and v11 corrects a few earlier claims.
 
 | File (`mod/gamedb/`) | What | Changed in v3 |
 |---|---|---|
@@ -76,9 +78,9 @@ cars run side by side into corners, number of solo exit slides and the incidents
 Mick Schumacher and Mazepin finish relative to their team-mates.
 
 ## v5 (25% races, incidents, no corner cutting)
-- `runoff_extent_peak_attraction` 0.2 -> 0.3: AI prefers staying on track when squeezed instead of using the run-off (cutting corners to get past a defender). Side effect: more genuine contact.
+- `runoff_extent_peak_attraction` 0.2 -> 0.3 (reverted in v10.1: equal to `track_extent_peak_attraction` it crashed the game).
 - Pressure lock-ups x1.35 and unforced ones x0.8 (short races have few braking duels). Contact only comes from physics after a lock-up.
-- Faults/Failures `MinimumLapCount` 10 -> 2 (a 25% race is often 10-15 laps) and per-race retirements 0-1 (stock 2-3). Engine limit: the fault chances themselves are game-internal; only the gate and count are tunable here.
+- Faults/Failures `MinimumLapCount` 10 -> 2 (a 25% race is often 10-15 laps) and per-race retirements 0-1 (stock 2-3). **Wrong, corrected in v11:** the gate is a minimum race length, not a first lap, and 0-1 rounds down to none at 25%.
 
 ## v6 (researched zones, opportunists)
 - **Track zones:** INSTALL.bat now also installs the researched passing/defending zones (`mod/zones_balanced`, rules in `tools/balanced_rules.json`) on Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1-T3), Monaco (nouvelle chicane) and Abu Dhabi (hairpin). Other tracks keep their stock zones, which don't ban passing at real spots. RESTORE.bat puts the original track files back.
@@ -96,8 +98,8 @@ Not reachable (no key in the database; the logic is in protected code): switchin
 
 ## v8 (contact fixes, review-doc personality and zone edits)
 **Driving, from player feedback (all in `mod/gamedb/racecraft.txt` section 7 and `natural_mistakes.txt`):**
-- *AI hits you from behind when you are slow in a corner:* following gap behind a car ahead raised (`minimum_follow_buffer_distance` 0.5 -> 0.8 m, `maximum` 10 -> 12 m, speed term 0.05 -> 0.065). The AI's follow logic brakes earlier for a bigger gap. Engine limit: there is no separate "much slower car ahead" key.
-- *AI turns in on your dive:* other cars' space counts as a wall sooner (`do_not_cross_avoidance_level` 0.99 -> 0.97), more room kept for a wide exit when alongside (`steering_understeer_offset` 0.3 -> 0.4), and the keep-station limit starts earlier. Builds on v4's `too_fast_closing_speed_to_yield`.
+- *AI hits you from behind when you are slow in a corner:* gap to a slower car ahead raised (it depends on the closing speed, see v11) (`minimum_follow_buffer_distance` 0.5 -> 0.8 m, `maximum` 10 -> 12 m, speed term 0.05 -> 0.065). The AI's follow logic brakes earlier for a bigger gap. Engine limit: there is no separate "much slower car ahead" key.
+- *AI turns in on your dive:* other cars' space counts as a wall sooner (`do_not_cross_avoidance_level` 0.99 -> 0.97), more room kept for a wide exit when alongside (`steering_understeer_offset` 0.3 -> 0.4), and the keep-station limit starts earlier. (v4's `too_fast_closing_speed_to_yield` does not affect this, see v11.)
 - *AI forced off line brakes perfectly:* no key exists for off-line or dirty-track braking; tyre grip there is the game's physics and the AI's brake point ignores it. Levers used: pressure lock-up range x1.5 (was x1.3) so a car braking close to a rival is in the lock-up window more often, and `lost_control.angle` 0.4 -> 0.36 so a slide is given up sooner. Lock-ups stay random rolls; nothing is scripted.
 
 **Personalities (review docs):** Alonso defend 0.8 and starts 0.7, Raikkonen starts 0.7, Gasly starts -0.3, Russell wet 0.35, Ricciardo risk 0.35, Stroll starts 0.45, Leclerc consist 0.0, Schumacher consist -0.2, Mazepin consist -0.6 and wet -0.3. The CSV has a new `population` column (f1_2021, f1_2021_standin, historical, f2_2021, synthetic). Other review suggestions (Norris wet, Sainz starts, Tsunoda) were left for in-game testing, as the reviews advised.
@@ -105,10 +107,15 @@ Not reachable (no key in the database; the logic is in protected code): switchin
 **Track research (`data/track_spots.tsv`, rebuilt tables):** Bahrain T8 is a downhill left-hander, Jeddah T13 a banked left-hander, Jeddah T22 note clarifies T22 loss of control and T23 impact; ratings Hungaroring T4 overtake 2, Zandvoort T1 overtake 2, Zandvoort T3 incident 2, Monaco T1 overtake 1, Singapore T7 overtake 2. Coordinates untouched. Abu Dhabi and Melbourne keep their game layouts. Mexico/Catalunya DRS flags and Hungary T6 numbering were checked in v10 (see the v10 section). None of these rating changes alters an installed zone file (the installed zone set only covers Monza, Montreal, Suzuka, Shanghai, Monaco chicane, Abu Dhabi).
 
 ## v9 (researched zones on all 24 tracks)
+**Corrected in v11:** the build skipped the eight tracks that have no stock `ai_override` zone (Imola, Jeddah, Paul Ricard, Portimao, Sochi, Spa, Austin, Zandvoort), so v9 to v10.1 changed 16 tracks.
+
 INSTALL.bat now builds and installs zone files for every track (it used to do six). I checked every stock `ai_override` zone on all 24 tracks against the research table: the only places where stock bans real passing or defending are the six already handled in `tools/balanced_rules.json` (Monza, Montreal, Suzuka, Shanghai, Monaco, Abu Dhabi), so no other stock bans needed lifting. What the other 18 tracks (and the six) get instead, from `data/track_zones.csv`, which holds the review-doc fixes (Hungaroring T4, Zandvoort T1/T3, Monaco T1, Singapore T7):
 - **Main passing spots** (overtake weight 3, 24 spots such as Bahrain T1/T4, Imola Tamburello, Baku T1/T3, Spa Les Combes, Silverstone Brooklands/Stowe): a new zone over the braking area with overtake = `Pressure`, block left at `Default`. Cut back so it never overlaps a stock zone.
 - **Walled or blind no-pass sections** (overtake 0, incident 2+, up to 0.1 of a lap, not low confidence: Melbourne T11, Monaco Piscine, Singapore T10, Spa Pouhon, Suzuka Degner, Baku Castle remainder): block and overtake = `Disable`.
 Game geometry is not changed; positions come from the game's own braking and corner zones. Honest limits: what `Pressure` does exactly is not documented (F1 22 "Improved AI" uses it to make the AI attack harder at that spot) and it is untested in this game. If a track fails to load, run `RESTORE.bat`. Each install rebuilds the zone files from the original game files, so old built files never linger.
+
+## v10.1 (crash fix)
+`runoff_extent_peak_attraction` is back to the stock 0.2. At 0.3 it equalled `track_extent_peak_attraction`; the game merges those curves and, when rounding leaves them a hair apart, recurses until the stack overflows (exe RVA 0x1f9780; seen as a crash in F1_2021_dx12.exe or in the NVIDIA driver). Keep it below 0.3.
 
 ## v10 (tyres, pit strategy, damage response, grip; findings on what cannot be changed)
 New file `mod/gamedb/tyres_pit_damage.txt` (90 values, all in the game database, nothing scripted). All effects are untested in the game.
@@ -129,3 +136,33 @@ New file `mod/gamedb/tyres_pit_damage.txt` (90 values, all in the game database,
 
 **Zone flags (`data/track_zones.csv`)** `after_drs_zone` is now also true when a game DRS zone ends inside the spot's window: Mexico T1 (DRS ends at 0.27, window 0.23-0.2865), Catalunya T10 (0.74, window 0.70-0.7625), plus Shanghai T1 and T14, which were also missed. The flag is descriptive only; no installed zone depends on it. The game's track data has no corner numbers, only lap-fraction zones: Hungaroring's chicane is two gear zones (0.50-0.55 and 0.554-0.596), about 0.55 of a lap in, which is where real T6-T7 sits, so the T6 label stands.
 
+## v11 (audit fixes: failures, pulling out, skipped tracks, installer)
+Goal set by the user: realism first, above all spatial awareness and competitive racing. The number of passes is not a target. Failures are random or come from damage, and several can happen in one race. "Read in code" below means the F1 2020 exe, which has the same keys and no protection; F1 2021 is assumed to work the same way.
+
+**Mechanical failures** (`natural_mistakes.txt` section 5)
+- Read in code: at the start of a session the game draws the number of failures between minimum and maximum, each first multiplied by `RaceLengthPercentages` and rounded, then gives each one a random car (weighted by engine and gearbox wear) and a random lap. `MinimumLapCount` is the shortest race that can have them. It is not a first lap: both failures in the stock AI-only test races were on lap 7 of 14-15.
+- So v5's "0 to 1 per race" became 0 at 25% length (1 x 0.4 rounds to 0). There were no mechanical retirements at all in 25% races from v5 to v10.1.
+- Now minimum 0 and maximum 3 on every track, and the 25% factor is 0.6: 0, 1 or 2 at 25% and 50%, 0 to 3 at full length. Stock forces 1 or 2 on many tracks at full length; nothing is forced any more. `MinimumLapCount` is back to stock (10).
+- `PlayerSelectChanceMultiplier` 2 -> 1: by its name the player's car was twice as likely to be picked.
+- Mild faults: the per-track counts exist under `Faults.Engine` (power loss of 2 to 10 s) and `Faults.Tyre` (puncture), names found in this version. Stock has exactly one tyre fault per race on most tracks; now 0 to 2 (0 or 1 at 25%). Monaco and Singapore have none in stock and keep it that way.
+- Damage: retirements from contact are the game's own physics. The mod does not add or script any.
+
+**Spatial awareness** (`racecraft.txt`)
+- `pull_out_avoidance_level` 0.55 -> 0.45 (stock 0.5). Read in code: a neighbour's space blocks the pull-out when its heat is at or above this level, so lower is more careful. v2 to v10.1 had moved it the wrong way.
+- `too_fast_closing_speed_to_yield` back to stock. Read in code: it is only used while a car is letting another by, so v4's change did nothing for a dive in a fight. v8's levers (`do_not_cross_avoidance_level`, understeer offset, side room) are the ones that act there.
+- The v8 follow gap stays. Read in code: gap = clamp(share x closing speed, minimum, maximum). Cars at equal speed only see the 0.8 m minimum, so it acts when closing on a slower car and does not hold back slipstreaming.
+
+**Lap 1**
+- Almost all contact between AI cars in the modded test races was on lap 1, so the lap-1 lock-up odds are halved (extra over stock) and launch traction spread is back to stock. Later laps are unchanged.
+
+**Track zones:** `build_zones.py` now writes a new zone itself instead of copying a stock one, so Imola, Jeddah, Paul Ricard, Portimao, Sochi, Spa and Austin get their researched zones too. Zandvoort has no spot that meets the rules and stays stock.
+
+**Installer and restore**
+- A new version in a new folder now works: install and restore find the earlier copy (or ask for it), put its saved originals back, checked by checksum, and go on from there.
+- Track files that already hold this mod's zones are never saved as originals (`tools/stock_tracks.tsv` holds the known checksums).
+- The rules check also runs on the first install, and has two new rules: no `*_peak_attraction` value may land on another one (the v5 to v10 crash), and failures must stay random at 25%.
+- If only the track zones fail, the installer says so and puts the original track files back.
+
+**Test tools:** `COLLECT_DATA.bat` compares the original game with the overhaul at 25% length. The logger counts passes that are not just pit-stop position changes (`overtakes_real_AI_AI`) and lap-1 contact separately.
+
+Not raced yet. Database build: 3991 values, sha256 `bc064645...5e8d`.

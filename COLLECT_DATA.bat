@@ -1,7 +1,7 @@
 @echo off
-rem AI Difficulty slider test on Bahrain: guides you race by race, installs each setup, runs the race logger and
-rem puts the original game files back at the end (or when you stop). Safe to close and run again: it resumes.
-rem Results go to collected_difficulty\ .
+rem Original game against the overhaul: guides you race by race, puts each setup in the game, runs the race logger and
+rem leaves the game as it was at the end (or when you stop). Safe to close and run again: it resumes.
+rem Results go to collected_compare\ .
 cd /d "%~dp0"
 if not exist "%~dp0tools\python\python.exe" (
   echo The bundled Python is missing from tools\python. Unzip the whole release zip again, then run this file again.
