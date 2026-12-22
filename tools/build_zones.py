@@ -4,8 +4,9 @@ presets:
   none      - no changes; tests that a repacked archive loads
   open      - remove stock 'Disable' on block/overtake zones (blue flags untouched)
   balanced  - stock kept except tuned real overtaking/defending spots (rules in balanced_rules.json) plus researched
-              zones on every track (research_zones: Pressure on main passing spots, Disable on walled no-pass sections)
-  pressure  - experimental: one whole-lap zone block=Pressure, overtake=Pressure (F1 22 Improved AI style)
+              no-pass zones on walled or blind sections (research_zones)
+Passing is allowed wherever no zone bans it, so real passing spots need no zone of their own. There is no value that makes
+the AI attack harder: see OVERTAKE_VALUES. Every build is checked by check_zones before anything is written.
 Every preset except 'none' can also remove the wheel lock-up zones
 (canned_event_wheel_lockup) only with --remove-lockups. They are kept by default: race_type Pressure lock-ups fire
 only when braking close to a rival, which the natural-mistakes gamedb preset relies on.
@@ -59,26 +60,55 @@ def _minus(iv,cuts):
             if b<e: n.append((b,e))
         out=n
     return out
+# What the game accepts in an ai_override zone, read in the F1 2021 code (0x141E7C3B0 and 0x141E82430; F1 2020 is the same).
+#   overtake, blue_flag: Default, No and Yes all mean "allowed". ANY other text means "not allowed": Disable, but also an
+#                        empty value or a word the game does not know, such as Pressure.
+#   block:               Default, Left, Right, or Disable (No is the same as Disable). Any other text drops the whole zone.
+# v9 to v12 used overtake=Pressure on the main passing spots, which banned passing there.
+ALLOWED=('Default','No','Yes')
+OVERTAKE_VALUES=ALLOWED+('Disable',)
+BLOCK_VALUES=('Default','Left','Right','Disable','No')
+def is_no_pass(r):
+    """A researched spot where real drivers never pass and accidents happen: the only places this mod may ban passing."""
+    s,e=float(r['start']),float(r['end'])
+    return int(r['overtake_weight'])==0 and int(r['incident_weight'])>=2 and r['position_confidence']!='low' and 0<=e-s<=0.1
+def research(track):
+    with open(os.path.join(os.path.dirname(here),'data','track_zones.csv'),encoding='utf-8') as f:
+        return [r for r in csv.DictReader(f) if r['track']==track]
 def research_zones(root,track,log):
-    """Add zones from the track research (data/track_zones.csv) for every track, never overlapping a stock zone:
-    overtake=Pressure on a track's main passing spots (weight 3, block stays Default), and block+overtake=Disable on short
-    walled/blind sections where nobody passes (overtake 0, incident >= 2, position not 'low' confidence, at most 0.1 of a lap).
+    """Add no-pass zones from the track research (data/track_zones.csv), never overlapping a stock zone: block and overtake =
+    Disable on short walled/blind sections where nobody passes (see is_no_pass).
     Game geometry is untouched: positions come from the game's own braking and corner zones (see build_track_table.py)."""
-    path=os.path.join(os.path.dirname(here),'data','track_zones.csv')
     ml=root.children[0]
     cuts=[x for me,a in overrides(root) for x in _segs(float(me.get('Start')),float(me.get('End')))]
     n=0
-    for r in csv.DictReader(open(path)):
-        if r['track']!=track: continue
-        ot,inc=int(r['overtake_weight']),int(r['incident_weight']); s,e=float(r['start']),float(r['end'])
-        if s>e: continue
-        if ot>=3: vals={'block':'Default','overtake':'Pressure'}; why='main passing spot'
-        elif ot==0 and inc>=2 and r['position_confidence']!='low' and e-s<=0.1: vals={'block':'Disable','overtake':'Disable'}; why='no-pass walled/blind section'
-        else: continue
-        for a,b in _minus((s,e),cuts):
+    for r in research(track):
+        if not is_no_pass(r): continue
+        for a,b in _minus((float(r['start']),float(r['end'])),cuts):
             if b-a<0.01: continue
-            n+=1; me=new_override('ai_override_r%02d'%n,'%.4f'%a,'%.4f'%b,vals['block'],vals['overtake']); ml.children.append(me)
-            log.append('added %s %.4f-%.4f block=%s overtake=%s (%s %s: %s)'%(me.get('Name'),a,b,vals['block'],vals['overtake'],track,r['spot'],why))
+            n+=1; me=new_override('ai_override_r%02d'%n,'%.4f'%a,'%.4f'%b,'Disable','Disable'); ml.children.append(me)
+            log.append('added %s %.4f-%.4f block=Disable overtake=Disable (%s %s: no-pass walled/blind section)'%(me.get('Name'),a,b,track,r['spot']))
+def zone_values(root):
+    """[(name, start, end, {property: value})] for every ai_override zone."""
+    return [(me.get('Name'),float(me.get('Start')),float(me.get('End')),
+             {p.get('Type'):p.get('Value') for p in a.iter() if p.tag=='Property'}) for me,a in overrides(root)]
+def pass_bans(root):
+    """Lap sections where the game will not let the AI pass, by the game's own reading of the values."""
+    return [x for _,s,e,v in zone_values(root) if v.get('overtake') not in ALLOWED and v.get('block') in BLOCK_VALUES for x in _segs(s,e)]
+def check_zones(stock,new,rows):
+    """Compare a built zone file with the original. rows = the track's research rows. Returns a list of problems:
+    a value the game does not know, or passing banned somewhere the research does not call a no-pass section."""
+    problems=[]
+    original={(n,k,v) for n,_,_,vals in zone_values(stock) for k,v in vals.items()}
+    for name,s,e,vals in zone_values(new):
+        for k,good in (('block',BLOCK_VALUES),('overtake',OVERTAKE_VALUES),('blue_flag',OVERTAKE_VALUES)):
+            if vals.get(k) not in good and (name,k,vals.get(k)) not in original:
+                problems.append('%s %.4f-%.4f: the game does not know %s=%r'%(name,s,e,k,vals.get(k)))
+    known=pass_bans(stock)+[(float(r['start'])-1e-4,float(r['end'])+1e-4) for r in rows if is_no_pass(r)]
+    for ban in pass_bans(new):
+        for a,b in _minus(ban,known):
+            if b-a>1e-6: problems.append('passing is banned at %.4f-%.4f, which is not a researched no-pass section'%(a,b))
+    return problems
 def apply(root,preset,log):
     if preset=='none':
         log.append('no changes (repack test)')
@@ -87,19 +117,6 @@ def apply(root,preset,log):
             for p in a.iter():
                 if p.tag=='Property' and p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
                     p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
-    elif preset=='pressure':
-        ml=root.children[0]
-        for me,a in list(overrides(root)):
-            props=[p for p in a.iter() if p.tag=='Property']
-            keep=[p for p in props if p.get('Type') not in ('block','overtake') and p.get('Value') not in ('Default','')]
-            if not keep:
-                ml.children.remove(me); log.append('removed %s %s-%s'%(me.get('Name'),me.get('Start'),me.get('End')))
-            else:
-                for p in props:
-                    if p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
-                        p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default (zone kept for blue flags)'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
-        ml.children.append(new_override('ai_override_lap','0.00','0.9999','Pressure','Pressure'))
-        log.append('added ai_override_lap 0.00-0.9999 block=Pressure overtake=Pressure')
     elif preset=='balanced':
         rules=json.load(open(os.path.join(here,'balanced_rules.json'))).get(TRACK,[])
         for rule in rules:
@@ -122,10 +139,12 @@ if __name__=='__main__':
     game,preset,out=args[0:3]; tracks=args[3:] or sorted({l.split('\t')[0] for l in open(os.path.join(here,'track_files.tsv'))})
     os.makedirs(out,exist_ok=True); summary=[]
     for t in tracks:
-        erp,name,raw=load(game,t); root,tail=bxml.loads(raw); assert bxml.dumps(root,tail)==raw
+        erp,name,raw=load(game,t); root,tail=bxml.loads(raw); stock,_=bxml.loads(raw); assert bxml.dumps(root,tail)==raw
         global TRACK; TRACK=t
         log=[]; apply(root,preset,log)
         if REMOVE_LOCKUPS and preset!='none': remove_lockups(root,log)
+        problems=check_zones(stock,root,research(t))
+        if problems: raise SystemExit('ERROR: bad zones for %s, nothing installed:\n  %s'%(t,'\n  '.join(problems)))
         new=bxml.dumps(root,tail); again,_=bxml.loads(new); assert bxml.toxml(again)==bxml.toxml(root),'zone file does not re-read: '+t
         base=os.path.join(out,t+'_common.trackmarkup')
         open(base+'.bxml','wb').write(new); open(base+'.xml','w').write(bxml.toxml(root))
