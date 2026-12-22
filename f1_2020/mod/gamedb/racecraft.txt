@@ -1,0 +1,62 @@
+# F1 2020 racecraft: spatial awareness, room when side by side, following and defending.
+# Ported from the F1 2021 mod, but every line was checked against F1 2020's own values and program code. Lines that F1 2020
+# does not have are left out; lines where F1 2020 already ships the better value are left at stock.
+# Values are multiplied from STOCK; a later line for the same setting replaces an earlier one.
+#
+# 1) See other cars sooner and keep them in mind longer
+ai.heat_vision_settings.vehicle_awareness_time *= 1.25          # 4 s -> 5 s
+ai.heat_vision_settings.vehicle_analysis_buffer *= 1.5          # 0.1 -> 0.15
+ai.heat_vision_settings.vehicle_danger_space *= 1.3             # 0.25 -> 0.325
+ai.heat_vision_settings.pull_out_avoidance_level = 0.45         # stock 0.5: lower = more careful before pulling out
+ai.heat_vision_settings.do_not_cross_avoidance_level = 0.97     # stock 0.99: other cars' space counts as a wall sooner
+#
+# 2) The space kept around every other car, as a share of a car's width. Read by code 0x1401C2A30, which 30 awareness checks use.
+#    max_ is the value in tight corners (radius up to 100 m), min_ the value in fast corners and on straights (500 m and up).
+#    F1 2020 keeps LESS room in tight corners than on straights, so cars turn in on each other at hairpins. Codemasters
+#    turned this around in F1 2021 (0.40 tight, 0.30 fast); these are the F1 2021 mod's figures, close to that shape.
+ai.heat_vision_settings.max_vehicle_buffer_space = 0.40         # stock 0.25
+ai.heat_vision_settings.min_vehicle_buffer_space = 0.33         # stock 0.30
+#
+# 3) Side by side: lift earlier when the car understeers towards a rival, settle in behind instead of leaning on it
+entrants.drivers.driver_*.ai_driver_config.alongside.steering_understeer_offset = 0.4              # stock 0.3
+entrants.drivers.driver_{default_driver}.ai_driver_config.alongside.steering_understeer_offset = 0.3   # human slot stays stock
+ai.heat_vision_settings.alongside.offset_limiter_to_vehicle_blend_graph = @v2@minx:0,maxx:500,miny:0,maxy:1,0:0,0:0,0.298:0,0.3:0,0.4:0.5,0.5:1,0.502:1,1:1,1:1
+#
+# 4) Defending. safe_blocking_distance is already 2 car lengths here (F1 2021: 1.75), so only the room left and the start change.
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.need_to_leave_space_offset *= 1.25             # 2 -> 2.5
+entrants.vehicles.vehicle_*.ai_vehicle_config.blocking.safe_blocking_distance_at_race_start *= 1.15   # 1.5 -> 1.725
+#    Both values are 0 here: a car behind counts as a threat even when it is no faster. F1 2021 shipped 0.5 and 0.05: react to a
+#    car that is really closing. Same settings, same type, so the later game's own values are used.
+entrants.drivers.driver_*.ai_driver_config.blocking.blocking_speed_differential = 0.5
+entrants.drivers.driver_*.ai_driver_config.blocking.blocking_threat_time_modifier = 0.05
+entrants.drivers.driver_{default_driver}.ai_driver_config.blocking.blocking_speed_differential = 0
+entrants.drivers.driver_{default_driver}.ai_driver_config.blocking.blocking_threat_time_modifier = 0
+#    Defensive moves 20% calmer. F1 2021 cut these far more; its values are a different type, so only a small step is taken.
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.steering_heat_map.blocking_starting_merge_rate *= 0.8   # 1.5 -> 1.2
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.steering_heat_map.blocking_ending_merge_rate *= 0.8     # 3 -> 2.4
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.vehicle_heat_map.blocking_starting_merge_rate *= 0.8    # 1.5 -> 1.2
+entrants.vehicles.vehicle_*.ai_vehicle_config.merge_rates.vehicle_heat_map.blocking_ending_merge_rate *= 0.8      # 2.5 -> 2.0
+#
+# 5) Following. Gap = share of the closing speed, held between the minimum and the maximum (code 0x1401C2720). It grows only
+#    when a car arrives fast, so slipstreaming is not hurt.
+ai.heat_vision_settings.minimum_follow_buffer_distance = 0.8        # stock 0.5 m
+ai.heat_vision_settings.maximum_follow_buffer_distance = 12         # stock 10 m
+ai.heat_vision_settings.follow_buffer_speed_percentage = 0.065      # stock 0.05
+#
+# 6) Distances kept by driver type at high and low difficulty (a driver's aggression moves him between them)
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficulty_high_characteristic_mapping = 1.08   # stock 1.0
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.high_difficulty_low_characteristic_mapping = 1.22    # stock 1.15
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_high_characteristic_mapping = 1.30    # stock 1.25
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_1.low_difficulty_low_characteristic_mapping = 1.55     # stock 1.5
+#
+# 7) Letting faster cars by (blue flags, much quicker cars)
+ai.heat_vision_settings.allow_to_pass_gap *= 1.25                                         # 2 -> 2.5
+entrants.vehicles.vehicle_*.ai_vehicle_config.allow_to_pass.time_behind_end *= 1.3        # 1.0 -> 1.3: yields until the car is clear
+entrants.vehicles.vehicle_*.ai_vehicle_config.allow_to_pass.max_look_ahead_dist *= 1.25   # 200 -> 250 m
+#
+# 8) Car control: AI traction control 10% weaker, and a slide counts as "lost control" a little sooner so it is caught, not ignored
+entrants.vehicles.vehicle_*.ai_vehicle_config.traction_control.grip_atc_strength *= 0.9
+entrants.vehicles.vehicle_*.ai_vehicle_config.lost_control.angle = 0.36      # stock 0.4 rad
+#
+# Never raise runoff_extent_peak_attraction to track_extent_peak_attraction's 0.3: equal heights crashed F1 2021, and F1 2020
+# has the same two settings. The rules check at install refuses it.

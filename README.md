@@ -6,6 +6,8 @@ It edits the game's own AI database (and a few per-track AI zone files). It is a
 checked by script, but only partly raced in the game, so expect rough edges and please report what feels wrong.
 **Never use modified files online.**
 
+**F1 2020** has its own version of this mod in [`f1_2020/`](f1_2020/README.md), with its own release zip, installer and backups.
+
 ## Requirements
 - F1 2021 for PC, build **1.18.874931** (any install folder: the tools ask where yours is).
 - Windows 10 or 11. Nothing else to install: Python 3.12 (in `tools/python`) and zstd (in `tools/bin`) come with the release zip and are used only from the mod's own folder. Nothing is installed on Windows.

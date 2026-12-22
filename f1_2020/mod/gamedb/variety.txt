@@ -1,0 +1,23 @@
+# F1 2020 variety: global switches that let per-driver differences and race-to-race randomness show. Nothing is scripted.
+# Owned by the personalities work; apply together with personalities.txt (the wet spread is driven by each
+# driver's control rating, which personalities.txt sets from the "wet" and "consist" traits).
+#
+# 1) Wet and slide skill. Stock: all four corners are 1.0, so every driver is equally good in the wet.
+#    Now a low-control driver gets less wet ability, slide and throttle confidence; a high-control driver keeps 1.0.
+#    Corners: low/high difficulty x low/high characteristic. The game blends between them (formula in protected code).
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_6.low_difficulty_low_characteristic_mapping = 0.94    # wet_weather_ability
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_6.high_difficulty_low_characteristic_mapping = 0.94
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_7.low_difficulty_low_characteristic_mapping = 0.90    # slide_confidence
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_7.high_difficulty_low_characteristic_mapping = 0.90
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_8.low_difficulty_low_characteristic_mapping = 0.92    # throttle_confidence
+ai.difficulty.driver_data.parameter_maps.driver_parameter_mapping_8.high_difficulty_low_characteristic_mapping = 0.92
+#
+# 2) Race-pace shapes. Each AI driver draws one shape at random every race. F1 2020 already has the peak, slump and poor-start
+#    shapes in its race pool (F1 2021 took them out), and its pace swings are already 2 s on every track, so the only change
+#    is to take three of the flat "no_variation" shapes out. The others stay: a perfectly even race still happens.
+ai.driver_variation.in_race.graphs.driver_variation_in_race_2.available_for_random_race = False   # no_variation_100_3
+ai.driver_variation.in_race.graphs.driver_variation_in_race_3.available_for_random_race = False   # no_variation_100_4
+ai.driver_variation.in_race.graphs.driver_variation_in_race_4.available_for_random_race = False   # no_variation_100_5
+#
+# Left at stock on purpose, because F1 2020 is already at or past what the F1 2021 mod aims for: line spread at corner entry
+# (0.25 m over 200 m), corner-exit throttle errors in the dry (up to 0.48), pace swings per track (2 s).

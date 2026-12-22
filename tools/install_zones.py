@@ -9,8 +9,7 @@ is never taken as an original: stock_tracks.tsv lists the checksums of the unmod
 accepted only if it has none of our zones in it.
 Uninstall: copies the backup back and checks the SHA-256 matches the original."""
 import sys,os,shutil,hashlib,json,subprocess
-here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here); proj=os.path.dirname(here)
-import erp_patch, bxml
+here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here); import erp_patch, bxml, game as gm; proj=gm.HOME
 from erp_extract import parse
 BK=os.path.join(proj,'backups'); STATE=os.path.join(BK,'installed.json')
 def sha(p):
@@ -27,7 +26,7 @@ def manifest(pdir):
         t,rel,name,_=l.rstrip('\n').split('\t'); m[t]=(rel,name)
     return m
 def stock_shas():
-    with open(os.path.join(here,'stock_tracks.tsv'),encoding='utf-8') as f:
+    with open(os.path.join(gm.TABLES,'stock_tracks.tsv'),encoding='utf-8') as f:
         return dict(l.rstrip('\n').split('\t') for l in f if l.strip())
 def has_our_zones(erp,name=None):
     d,res=parse(erp)
@@ -48,8 +47,8 @@ def check_original(t,rel,g,name):
     print('note: the %s track file is not the version this mod knows; saving it as your original'%t)
 def leftovers(game):
     """Tracks changed by another copy of this mod, which this folder cannot put back."""
-    s=state(); base='2021_asset_groups/environment_package/tracks/'
-    with open(os.path.join(here,'track_files.tsv'),encoding='utf-8') as f: rows=[l.rstrip('\n').split('\t') for l in f if l.strip()]
+    s=state(); base=gm.TRACKS+'/'
+    with open(os.path.join(gm.TABLES,'track_files.tsv'),encoding='utf-8') as f: rows=[l.rstrip('\n').split('\t') for l in f if l.strip()]
     return [t for t,rt,p,_ in rows if rt=='TM' and t not in s and os.path.exists(os.path.join(game,base+p)) and has_our_zones(os.path.join(game,base+p))]
 def install(game,pdir,tracks):
     s=state(); m=manifest(pdir)

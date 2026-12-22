@@ -13,14 +13,14 @@ only when braking close to a rival, which the natural-mistakes gamedb preset rel
 Writes <track>_common.trackmarkup.bxml + readable .xml + changes.txt. Never touches the game dir."""
 import sys,os,subprocess,copy,json,csv
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
-from erp_extract import parse; import bxml
+from erp_extract import parse; import bxml, game as gm
 from erp_patch import zstd_cmd
 def load(game,track):
-    for line in open(os.path.join(here,'track_files.tsv')):
+    for line in open(os.path.join(gm.TABLES,'track_files.tsv')):
         t,rt,p,n=line.rstrip('\n').split('\t')
         if t==track and rt=='TM':
-            erp=os.path.join(game,'2021_asset_groups/environment_package/tracks',p)
-            bk=os.path.join(os.path.dirname(here),'backups','2021_asset_groups/environment_package/tracks',p)
+            erp=os.path.join(game,gm.TRACKS,p)
+            bk=os.path.join(gm.HOME,'backups',gm.TRACKS,p)
             src=bk if os.path.exists(bk) else erp   # always build from the untouched original
             d,res=parse(src)
             for name,typ,fr in res:
@@ -73,7 +73,7 @@ def is_no_pass(r):
     s,e=float(r['start']),float(r['end'])
     return int(r['overtake_weight'])==0 and int(r['incident_weight'])>=2 and r['position_confidence']!='low' and 0<=e-s<=0.1
 def research(track):
-    with open(os.path.join(os.path.dirname(here),'data','track_zones.csv'),encoding='utf-8') as f:
+    with open(os.path.join(gm.HOME,'data','track_zones.csv'),encoding='utf-8') as f:
         return [r for r in csv.DictReader(f) if r['track']==track]
 def research_zones(root,track,log):
     """Add no-pass zones from the track research (data/track_zones.csv), never overlapping a stock zone: block and overtake =
@@ -118,7 +118,7 @@ def apply(root,preset,log):
                 if p.tag=='Property' and p.get('Type') in ('block','overtake') and p.get('Value')=='Disable':
                     p.set('Value','Default'); log.append('%s %s-%s: %s Disable -> Default'%(me.get('Name'),me.get('Start'),me.get('End'),p.get('Type')))
     elif preset=='balanced':
-        rules=json.load(open(os.path.join(here,'balanced_rules.json'))).get(TRACK,[])
+        rules=json.load(open(os.path.join(gm.TABLES,'balanced_rules.json'))).get(TRACK,[])
         for rule in rules:
             for me in [m for m in root.iter() if m.tag=='MarkupElement' and m.get('Name')==rule['zone']]:
                 if True:
@@ -136,7 +136,7 @@ def apply(root,preset,log):
     else: raise SystemExit('unknown preset '+preset)
 if __name__=='__main__':
     args=[a for a in sys.argv[1:] if a not in ('--keep-lockups','--remove-lockups')]; REMOVE_LOCKUPS='--remove-lockups' in sys.argv
-    game,preset,out=args[0:3]; tracks=args[3:] or sorted({l.split('\t')[0] for l in open(os.path.join(here,'track_files.tsv'))})
+    game,preset,out=args[0:3]; tracks=args[3:] or sorted({l.split('\t')[0] for l in open(os.path.join(gm.TABLES,'track_files.tsv'))})
     os.makedirs(out,exist_ok=True); summary=[]
     for t in tracks:
         erp,name,raw=load(game,t); root,tail=bxml.loads(raw); stock,_=bxml.loads(raw); assert bxml.dumps(root,tail)==raw

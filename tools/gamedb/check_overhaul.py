@@ -10,8 +10,8 @@ Builds the presets on top of the stock database in memory (nothing is written) a
   * mechanical failures stay random: no track forces one, and a 25% race can have none, one or more than one;
   * no "peak attraction" curve lands on (or within 0.02 of) another one's height unless stock already has them equal.
     v5 to v10 put the run-off curve on the track-edge curve and the game crashed (endless recursion);
-  * the human driver slot (default_driver = entrants.drivers.driver_1) is untouched;
-  * every driver_characteristics value is inside 0..1 and the 20 F1 2021 race drivers do not all share one value
+  * the human driver slot (default_driver, entrants.drivers.driver_1 in F1 2021) is untouched;
+  * every driver_characteristics value is inside 0..1 and the 20 race drivers of the season do not all share one value
     for any characteristic (driver differences kept);
   * no number outside canned_events changes by more than x3 or below x0.33 of stock (catches typos; canned events
     are covered by the rule above: natural_mistakes deliberately zeroes scripted spin-outs and multiplies lock-up odds);
@@ -26,9 +26,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gamedb as g  # noqa: E402
 
-GRID_2021 = ("lewis_hamilton valtteri_bottas max_verstappen sergio_perez lando_norris daniel_ricciardo charles_leclerc "
-             "carlos_sainz-jr pierre_gasly yuki_tsunoda fernando_alonso esteban_ocon sebastian_vettel lance_stroll "
-             "kimi_raikkonen antonio_giovinazzi george_russell nicholas_latifi mick_schumacher nikita_mazepin").split()
+GRID = g.game.GRID
 CHARS = ("aggression", "control", "mistakes", "reaction_speed", "speed_in", "speed_out")
 
 
@@ -55,7 +53,7 @@ def main(argv):
 
     for name, old, new, src in changes:
         low = name.lower()
-        if name.startswith("entrants.drivers.driver_1."):
+        if name.startswith(g.game.HUMAN_SLOT):
             problems.append("human slot changed: %s (%s)" % (name, src))
         if "canned_events" in low and (".accidents." in low or "minimumlapcount" in low):
             try:
@@ -71,7 +69,7 @@ def main(argv):
             problems.append("lap-time variation out of range: %s = %s" % (name, new))
 
     peaks = [n for n in g.load_names(patched).values()
-             if n.startswith("ai.heat_vision_settings.") and n.endswith("_peak_attraction")]
+             if n.startswith("ai.heat_vision_settings.") and n.endswith("_peak_attraction") and stock.get(n) is not None]
     for i, a in enumerate(peaks):
         for b in peaks[i + 1:]:
             was, now = (abs(float(db.get(a)) - float(db.get(b))) for db in (stock, patched))
@@ -86,14 +84,14 @@ def main(argv):
 
     for c in CHARS:
         vals = []
-        for d in GRID_2021:
+        for d in GRID:
             slot = patched.element_by_id("entrants.drivers.driver_", d)
             v = float(patched.get("%s.driver_characteristics.%s" % (slot, c)))
             if not 0.0 <= v <= 1.0:
                 problems.append("%s %s = %s outside 0..1" % (d, c, v))
             vals.append(v)
         if len(set(vals)) < 5:
-            problems.append("characteristic %s has fewer than 5 distinct values on the 2021 grid" % c)
+            problems.append("characteristic %s has fewer than 5 distinct values on the grid" % c)
 
     print("%d values changed by %s" % (len(changes), ", ".join(os.path.basename(p) for p in argv[2:])))
     for p in problems:
