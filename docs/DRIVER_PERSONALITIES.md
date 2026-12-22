@@ -91,6 +91,9 @@ by the developers and are separate from this preset.
 11. Formula Scout, top 10 Formula 2 drivers of 2021: https://formulascout.com/?p=87692
 12. Sportskeeda, the 5 best drivers in wet conditions in 2021: https://sportskeeda.com/f1/ranking-5-best-f1-drivers-wet-conditions-2021
 13. Formula1.com, Hamilton's best wet-weather drives: https://www.formula1.com/en/latest/article/ranking-hamiltons-best-wet-weather-drives-from-10-to-1.7Ib6rElvGCrMTgcApdnnA5
+14. Lap-by-lap 2021 race data (FastF1 export, https://huggingface.co/datasets/SeanKuo2006/F1-Telemetry-Data): places gained or lost on lap 1 against the grid, and lap-time scatter in clean running.
+15. Overtake Award 2021, on-track overtakes (Vettel 132, Alonso 128, Raikkonen 127, Stroll 118, Sainz 116, Perez 115, Ricciardo 112, Tsunoda 110): https://en.wikipedia.org/wiki/Overtake_Award
+16. RacingNews365, 2021 penalty points (Tsunoda 8, Perez and Verstappen 7, Vettel, Latifi and Mazepin 6; none for Ricciardo, Leclerc, Sainz and Schumacher): https://racingnews365.com/who-scored-the-most-penalty-points-during-the-2021-f1-season
 Wet values for legends and drivers outside 2021 are general reputation (Senna, Schumacher, Button strongest; Prost weakest).
 
 ## Possible v2 levers

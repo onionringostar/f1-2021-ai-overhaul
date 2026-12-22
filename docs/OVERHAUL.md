@@ -1,4 +1,4 @@
-# The AI overhaul (current version: v11, 2026-12-21)
+# The AI overhaul (current version: v12, 2026-12-22)
 
 There is one overhaul and one set of files. `INSTALL.bat` installs it, `RESTORE.bat` puts the original game files back.
 A new version changes the files below in place and updates this page; old versions live only in git history
@@ -166,3 +166,25 @@ Goal set by the user: realism first, above all spatial awareness and competitive
 **Test tools:** `COLLECT_DATA.bat` compares the original game with the overhaul at 25% length. The logger counts passes that are not just pit-stop position changes (`overtakes_real_AI_AI`) and lap-1 contact separately.
 
 Not raced yet. Database build: 3991 values, sha256 `bc064645...5e8d`.
+
+## v12 (everything checked against real data)
+Every track spot, driver trait and failure number was compared with outside data. Nothing here has been raced yet.
+
+**Track positions.** Measured corner positions for all 24 layouts (F1 car positioning data, 2018-2021) were lined up with the game's own corner zones. Most spots were right. These were on the wrong corner or had the wrong description:
+- Silverstone Copse (was on Woodcote) and Becketts (was on Copse); Spa Eau Rouge (was on the straight before it); Suzuka 130R; Jeddah T13 and T22; Zandvoort's final corner (was on T13); Monaco Mirabeau, hairpin and Rascasse (each one corner early); Singapore T10 (was on T8-T9).
+- Bahrain T8 and T13 are right-handers. v8 had "corrected" T8 to a left-hander, which was wrong.
+- Abu Dhabi: the game has the pre-2021 layout with 21 corners, but the research described the new one. The main spot is the T8-T9 chicane.
+- Imola 2021: Latifi's crash was at Variante Alta after running wide at Acque Minerali.
+
+**What that changes in the game's zones**
+- New no-pass sections: Jeddah T22, Spa Blanchimont, Monaco Swimming Pool exit. Singapore's moves from T8-T9 to T10.
+- Pressure removed where real passing is rare: Imola Tamburello (about 9 on-track position changes a race), Melbourne T3 on the old layout (5), Abu Dhabi T11 (16 for the whole track; T8 keeps it). AI can still pass there normally.
+- Pressure added at Zandvoort Tarzan (21 a race, more than Hungary or Barcelona). Zandvoort gets a zone for the first time; Imola has no spot that qualifies any more and keeps its stock file. 41 zones in total (v11: 40), checked with the zone builder on the stock zone positions.
+
+**Lap 1.** First-lap lock-up odds now follow real lap-1 retirements per circuit (2010-2023). Hungaroring went from the highest to near the lowest: its 2021 pile-up is the exception, not the rule. Sochi, Spa, Suzuka and Silverstone are highest. The average over all tracks is about the same (2.31 to 2.27 times stock).
+
+**Drivers** (16 changed). Vettel made the most overtakes of 2021 (132) but had almost no attack trait: 0.1 to 0.4. Raikkonen (127) goes from -0.1 to 0.2, Sainz and Stroll to 0.3. Lap-1 data: Leclerc, Perez and Vettel start better than the mod had them, Alonso and Norris less well. Leclerc's race laps were the steadiest on the grid, so his consistency goes up; Schumacher's scatter was second worst, so his goes down. Ricciardo and Leclerc had no penalty points, so slightly less risk.
+
+**Failures.** 2021 had about one mechanical retirement a race (roughly 1.9 a race over 2018-2022), with up to four in one race. v11's random 0 to 3 at full length (1.5 on average) and 0 to 2 at 25% fits that, so the counts stay. `GearboxChance` 0.5 -> 0.25: gearboxes are about one in five of real engine and gearbox failures. What the key does is read from its name.
+
+**Rejected.** One public corner list (an npm package) was dropped because it gave Bahrain 20 corners. Penalty points and overtakes also depend on the car and grid position, so traits only moved part of the way.
