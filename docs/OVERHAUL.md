@@ -200,6 +200,6 @@ Every track spot, driver trait and failure number was compared with outside data
 - Kept: the no-pass sections (walls, blind corners) and the lifted stock bans in `tools/balanced_rules.json`.
 - `build_zones.py` now checks every file it builds and stops if a value is one the game does not know, or if passing is banned anywhere the research does not call a no-pass section. `tools/test_build_zones.py` tests that check.
 
-**Checked.** Built all 24 tracks from the saved original files: no unknown values, and the only passing bans added are 10 no-pass sections (Baku castle, Jeddah T22, Melbourne T11, Monaco Swimming Pool, Singapore T10, Pouhon, Blanchimont, Degner). Everything else is allowed or is the original game's own ban. Monza's Ascari keeps its ban inside the chicane, after the braking zone.
+**Checked.** Built all 24 tracks from the saved original files: no unknown values, and the only passing bans added are 11 zones on no-pass sections (Baku castle, Jeddah T22, Melbourne T11, Monaco Swimming Pool, Singapore T10, Pouhon, Blanchimont, Degner). Everything else is allowed or is the original game's own ban. Monza's Ascari keeps its ban inside the chicane, after the braking zone.
 
 Test results from v9 to v12 say nothing useful about passing. The database part of the mod is the same as v12.
