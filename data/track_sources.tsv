@@ -6,7 +6,7 @@ pirelli_2021	https://www.motorsport.com/f1/news/pirelli-reveals-30-increase-in-f
 f1_melb_t1	https://formula1.com/en/video/top-10-turn-1-melees-in-melbourne.1762445157788978190	Melbourne turn 1 melees (lap-1 funnel)
 bhr_2020	https://en.wikipedia.org/wiki/2020_Bahrain_Grand_Prix	Grosjean lap-1 crash after T3 on the run to T4 after moving across into Kvyat
 bhr_2021	https://en.wikipedia.org/wiki/2021_Bahrain_Grand_Prix	Verstappen passes Hamilton off track at T4 and gives it back; T4 track-limits policing
-imola_2021	https://www.formula1.com/en/latest/article/verstappen-takes-victory-from-hamilton-and-norris-in-action-packed-grand.4skUwE9rxHf7BE1xI2M1AG	Start contact at Tamburello, Latifi/Mazepin at Acque Minerali, Hamilton lock-up at Tosa, Russell/Bottas wet-grass crash at Tamburello, restart spins, Perez spin at Villeneuve
+imola_2021	https://www.formula1.com/en/latest/article/verstappen-takes-victory-from-hamilton-and-norris-in-action-packed-grand.4skUwE9rxHf7BE1xI2M1AG	Start contact at Tamburello, Latifi wide at Acque Minerali then hit by Mazepin, Hamilton lock-up at Tosa, Russell/Bottas wet-grass crash at Tamburello, restart spins, Perez spin at Villeneuve
 por_2021	https://www.motorsport.com/f1/news/10-things-we-learned-2021-portuguese-gp/6502025/	T14 track limits, restart lost by looking in mirrors, Mazepin ignoring blue flags
 por_2021_wiki	https://en.wikipedia.org/wiki/2021_Portuguese_Grand_Prix	Hamilton passes Verstappen and Bottas into T1
 sau_2021	https://en.wikipedia.org/wiki/2021_Saudi_Arabian_Grand_Prix	Schumacher T22 crash, restart pile-up approaching T3, Verstappen dive and Hamilton outside move at T1, contact at T26/27
@@ -39,3 +39,6 @@ jpn_2005	https://en.wikipedia.org/wiki/2005_Japanese_Grand_Prix	Alonso passes Sc
 usa_2021	https://en.wikipedia.org/wiki/2021_United_States_Grand_Prix	Hamilton takes the lead into the wide uphill T1 at the start; late DRS chase into T12
 ned_2021	https://en.wikipedia.org/wiki/2021_Dutch_Grand_Prix	Tarzan (T1) is the main overtaking spot; banked corners make passing hard elsewhere
 abu_2021	https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix	New layout: lap-1 dive into T6 and cut chicane, last-lap pass into T5 hairpin
+mv_corners	https://api.multiviewer.app/api/v1/circuits	Measured corner positions and directions for every layout in the game (2018-2021 F1 car positioning data); every spot was checked against it
+pass_rate	https://huggingface.co/datasets/open-data-benchmarks/formula1-world-championship-history	Lap-by-lap positions 2017-2021: on-track position changes per race away from pit stops, lap 1-2 and slow laps (Monaco 2, old Melbourne 5, Imola 9, old Abu Dhabi 16, Zandvoort 21, Monza 27, Bahrain 31, Interlagos 35)
+abu_layout	https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix	What changed at Yas Marina for 2021; the F1 2021 track file still has the 21-corner layout

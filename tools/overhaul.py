@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'gamedb'))
 import gamedb  # noqa: E402  (checksums of the known original database)
 
-VERSION = 'v11'
+VERSION = 'v12'
 
 ROOT = os.path.dirname(HERE)
 EXE = 'F1_2021_dx12.exe'
