@@ -20,14 +20,15 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 Installing again never stacks: every install starts from the backed-up original. To update, unzip the new version over the old folder. A new folder works too: `INSTALL.bat` finds the earlier copy next to it (or asks where it is), puts your original files back from there and then installs.
 
-## What it does (v1 to v12)
+## What it does (v1 to v12.1)
 **Awareness and racing room**
 - AI looks further ahead, keeps a bigger safety bubble, leaves a car's width when defending, and gives more room side by side and when pulling out.
 - v11: AI checks more carefully for a car beside or behind before it pulls out to pass or defend (earlier versions had this setting the wrong way round).
 - AI gives way to faster cars earlier (lapped cars, and you on a flying lap in practice and qualifying).
 - v10.1: fixes a random game crash introduced in v5 (run-off setting returned to stock).
 - v10: AI tyre wear 1.3, distinct pit strategy and safety-car stop windows for the 2021 newcomers, damaged wings cost the AI more pace, slipperier marbles off the racing line.
-- Researched zones (Pressure overtaking at main passing spots, no-pass walled sections kept closed). v12: every spot checked against measured corner positions and real passing rates, which fixed spots that sat on the wrong corner and added Zandvoort.
+- **v12.1 fixes a mistake in v9 to v12: those versions stopped the AI from passing at the main overtaking spots** (Bahrain T1 and T4, Monza T1 and so on). Passing is open there again.
+- Researched zones: walled and blind sections where nobody passes are kept closed. v12: every spot checked against measured corner positions and real passing rates.
 - v8: AI brakes earlier when it closes on a slower car (fewer rear-end hits), gives more room to a car diving alongside, and a car forced off line gives up slides sooner and can lock up more often.
 
 **Drivers and variety**
@@ -42,7 +43,7 @@ Installing again never stacks: every install starts from the backed-up original.
 - AI traction control is 10% weaker so exits show some wheelspin.
 
 **Track zones** (installed by INSTALL.bat)
-- Researched passing and defending zones at real overtaking spots where stock bans them: Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1 to T3), Monaco (chicane after the tunnel), Abu Dhabi (hairpin).
+- The original game's bans are lifted at real overtaking spots: Monza (Roggia, Ascari), Montreal (final chicane, T1), Suzuka (T1), Shanghai (T1 to T3), Monaco (chicane after the tunnel), Abu Dhabi (hairpin).
 
 **Tools**: a UDP race logger and comparison scripts, a guided comparison of the original game against the overhaul (`COLLECT_DATA.bat`), unattended AI-only test races, and the research and engine analysis behind it (see `docs/`).
 
@@ -54,7 +55,7 @@ AI pace in this game comes from a target lap time set by the AI Difficulty slide
 - Dirty air and slipstream strength live in the car physics files and are not edited.
 - Pit strategy and safety-car restart variety are not reachable (the strategy settings only drive your race engineer's advice).
 - Which car fails and when is a random draw inside the game; the mod sets how many there can be.
-- v8 to v12 have not been raced in a measured test yet. Report anything odd, including a crash on a track load (then run `RESTORE.bat`).
+- v8 to v12.1 have not been raced in a measured test yet. Report anything odd, including a crash on a track load (then run `RESTORE.bat`).
 
 ## Files
 | File | What it does |

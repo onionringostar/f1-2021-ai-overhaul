@@ -39,9 +39,9 @@ This is the research behind the next zone preset. For each of the 24 tracks in F
 
 ## 2. What this means for the mod (honest version)
 
-The game gives us one per-track lever: zones on the lap that set AI `block` and `overtake` to `Default`, `Disable`, `Pressure` or `Both` (plus blue flags). It also has its own heavy-braking zones where a scripted lock-up can play. The table maps each real spot to those zones:
+The game gives us one per-track lever: zones on the lap that allow or ban AI `block` and `overtake` (plus blue flags). It also has its own heavy-braking zones where a scripted lock-up can play. The table maps each real spot to those zones:
 
-- `suggested_overtake = Pressure` only at each track's top passing spots (weight 3). `Default` at regular and occasional spots. What `Pressure` does exactly is not documented; F1 22's "Improved AI" uses it to make the AI attack and defend harder, so it should be tested before relying on it.
+- `suggested_overtake = Default` at every spot where real drivers pass. It means "allowed". No value makes the AI attack harder: v9 to v12 used `Pressure` for that, but the game reads any word it does not know as a ban (see v12.1 in OVERHAUL.md).
 - `suggested_block = Default` around every real passing spot, so the AI defends where real drivers defend. `defend_window_start` marks roughly where a real driver makes their one defensive move (about 0.03 of a lap before braking).
 - `Disable` only for blind, walled or flat-out sections where real drivers essentially never attack or weave (Jeddah esses, Jeddah T22, Baku castle, Monaco Piscine, Pouhon, Blanchimont and similar). This matches what the game already does at Baku's castle and Monaco's tunnel.
 - Nothing in the table makes an incident happen at a place or lap. Contact should come from cars being side by side in the right places (lap-1 funnels, long DRS straights) and from the racecraft and personality settings (braking errors under pressure, exit mistakes). `incident_weight`, `lap1_risk` and `wet_risk` are there so a preset can loosen the AI where real cars do touch, never to script a crash. This follows the project rule that mistakes must emerge naturally.

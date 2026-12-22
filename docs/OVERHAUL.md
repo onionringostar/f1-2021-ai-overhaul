@@ -1,4 +1,4 @@
-# The AI overhaul (current version: v12, 2026-12-22)
+# The AI overhaul (current version: v12.1, 2026-12-22)
 
 There is one overhaul and one set of files. `INSTALL.bat` installs it, `RESTORE.bat` puts the original game files back.
 A new version changes the files below in place and updates this page; old versions live only in git history
@@ -107,12 +107,14 @@ Not reachable (no key in the database; the logic is in protected code): switchin
 **Track research (`data/track_spots.tsv`, rebuilt tables):** Bahrain T8 is a downhill left-hander, Jeddah T13 a banked left-hander, Jeddah T22 note clarifies T22 loss of control and T23 impact; ratings Hungaroring T4 overtake 2, Zandvoort T1 overtake 2, Zandvoort T3 incident 2, Monaco T1 overtake 1, Singapore T7 overtake 2. Coordinates untouched. Abu Dhabi and Melbourne keep their game layouts. Mexico/Catalunya DRS flags and Hungary T6 numbering were checked in v10 (see the v10 section). None of these rating changes alters an installed zone file (the installed zone set only covers Monza, Montreal, Suzuka, Shanghai, Monaco chicane, Abu Dhabi).
 
 ## v9 (researched zones on all 24 tracks)
+**Corrected in v12.1:** the `Pressure` zones described here banned passing instead of encouraging it. They are gone.
+
 **Corrected in v11:** the build skipped the eight tracks that have no stock `ai_override` zone (Imola, Jeddah, Paul Ricard, Portimao, Sochi, Spa, Austin, Zandvoort), so v9 to v10.1 changed 16 tracks.
 
 INSTALL.bat now builds and installs zone files for every track (it used to do six). I checked every stock `ai_override` zone on all 24 tracks against the research table: the only places where stock bans real passing or defending are the six already handled in `tools/balanced_rules.json` (Monza, Montreal, Suzuka, Shanghai, Monaco, Abu Dhabi), so no other stock bans needed lifting. What the other 18 tracks (and the six) get instead, from `data/track_zones.csv`, which holds the review-doc fixes (Hungaroring T4, Zandvoort T1/T3, Monaco T1, Singapore T7):
-- **Main passing spots** (overtake weight 3, 24 spots such as Bahrain T1/T4, Imola Tamburello, Baku T1/T3, Spa Les Combes, Silverstone Brooklands/Stowe): a new zone over the braking area with overtake = `Pressure`, block left at `Default`. Cut back so it never overlaps a stock zone.
+- **Main passing spots** (overtake weight 3, 24 spots such as Bahrain T1/T4, Imola Tamburello, Baku T1/T3, Spa Les Combes, Silverstone Brooklands/Stowe): a new zone over the braking area with overtake = `Pressure`, block left at `Default` (removed in v12.1).
 - **Walled or blind no-pass sections** (overtake 0, incident 2+, up to 0.1 of a lap, not low confidence: Melbourne T11, Monaco Piscine, Singapore T10, Spa Pouhon, Suzuka Degner, Baku Castle remainder): block and overtake = `Disable`.
-Game geometry is not changed; positions come from the game's own braking and corner zones. Honest limits: what `Pressure` does exactly is not documented (F1 22 "Improved AI" uses it to make the AI attack harder at that spot) and it is untested in this game. If a track fails to load, run `RESTORE.bat`. Each install rebuilds the zone files from the original game files, so old built files never linger.
+Game geometry is not changed; positions come from the game's own braking and corner zones. If a track fails to load, run `RESTORE.bat`. Each install rebuilds the zone files from the original game files, so old built files never linger.
 
 ## v10.1 (crash fix)
 `runoff_extent_peak_attraction` is back to the stock 0.2. At 0.3 it equalled `track_extent_peak_attraction`; the game merges those curves and, when rounding leaves them a hair apart, recurses until the stack overflows (exe RVA 0x1f9780; seen as a crash in F1_2021_dx12.exe or in the NVIDIA driver). Keep it below 0.3.
@@ -188,3 +190,16 @@ Every track spot, driver trait and failure number was compared with outside data
 **Failures.** 2021 had about one mechanical retirement a race (roughly 1.9 a race over 2018-2022), with up to four in one race. v11's random 0 to 3 at full length (1.5 on average) and 0 to 2 at 25% fits that, so the counts stay. `GearboxChance` 0.5 -> 0.25: gearboxes are about one in five of real engine and gearbox failures. What the key does is read from its name.
 
 **Rejected.** One public corner list (an npm package) was dropped because it gave Bahrain 20 corners. Penalty points and overtakes also depend on the car and grid position, so traits only moved part of the way.
+
+## v12.1 (passing zones fixed)
+**What was wrong.** v9 to v12 put a zone with overtake = `Pressure` on every track's main passing spots, expecting harder attacks. The game does not know that word. Read in F1 2021's own code (the zone reader at `0x141E7C3B0`, and a second copy at `0x141E82430`; F1 2020 has the same code): for `overtake` and `blue_flag`, only `Default`, `No` and `Yes` mean allowed, and any other text means not allowed. So `Pressure` did exactly what `Disable` does: it banned passing in 30 zones on 20 tracks, at almost every main passing spot (Imola, Melbourne, Monaco and Singapore had none). For `block` the known words are `Default`, `Left`, `Right`, `Disable` and `No`; anything else makes the game drop the zone.
+
+**What changed.**
+- The `Pressure` zones are gone. A spot without a zone allows passing, as in the original game. No zone value makes the AI attack harder; that is what the racecraft and personality settings are for.
+- The `pressure` preset is removed from `build_zones.py` (its one whole-lap zone was dropped by the game, because `Pressure` is not a `block` value).
+- Kept: the no-pass sections (walls, blind corners) and the lifted stock bans in `tools/balanced_rules.json`.
+- `build_zones.py` now checks every file it builds and stops if a value is one the game does not know, or if passing is banned anywhere the research does not call a no-pass section. `tools/test_build_zones.py` tests that check.
+
+**Checked.** Built all 24 tracks from the saved original files: no unknown values, and the only passing bans added are 11 zones on no-pass sections (Baku castle, Jeddah T22, Melbourne T11, Monaco Swimming Pool, Singapore T10, Pouhon, Blanchimont, Degner). Everything else is allowed or is the original game's own ban. Monza's Ascari keeps its ban inside the chicane, after the braking zone.
+
+Test results from v9 to v12 say nothing useful about passing. The database part of the mod is the same as v12.

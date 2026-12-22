@@ -20,10 +20,9 @@ def pos(track, expr):
     return round((v + float(off or 0)) % 1.0, 4)
 
 def suggest(ot, inc, lap1):
-    """Map research weights onto the game's ai_override values (Default / Disable / Pressure).
-    Pressure is used only for a track's top passing spots; Disable only where real drivers essentially never try."""
+    """Map research weights onto the game's ai_override values. Default allows blocking and passing; Disable is used only where
+    real drivers essentially never try. No value makes the AI attack harder (see OVERTAKE_VALUES in build_zones.py)."""
     ot, inc = int(ot), int(inc)
-    if ot >= 3: return 'Default', 'Pressure'
     if ot >= 1: return 'Default', 'Default'
     if inc >= 2: return 'Disable', 'Disable'   # blind / walled / flat-out: nobody attacks or weaves here
     return 'Default', 'Default'

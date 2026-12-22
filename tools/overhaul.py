@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'gamedb'))
 import gamedb  # noqa: E402  (checksums of the known original database)
 
-VERSION = 'v12'
+VERSION = 'v12.1'
 
 ROOT = os.path.dirname(HERE)
 EXE = 'F1_2021_dx12.exe'
@@ -199,8 +199,8 @@ def zone_tracks():
 
 
 def install_zones(game):
-    """Researched zones on all 24 tracks: stock bans lifted at real passing spots (tools/balanced_rules.json), Pressure
-    overtaking at each track's main passing spot and no-pass walled sections kept closed (data/track_zones.csv).
+    """Researched zones on all 24 tracks: stock bans lifted at real passing spots (tools/balanced_rules.json) and
+    no-pass walled sections kept closed (data/track_zones.csv). Passing is allowed everywhere else, as in the original.
     Always rebuilt from the original game files (needs zstd, bundled) so old built files never linger."""
     tracks = zone_tracks()
     zdir = 'mod/zones_balanced'
