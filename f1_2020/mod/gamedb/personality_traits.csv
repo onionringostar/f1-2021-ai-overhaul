@@ -1,0 +1,115 @@
+# F1 2020 driver personality traits, each from -1 to +1 (0 = stock game behaviour). Every driver slot in the game.
+# attack  : overtaking confidence (starts moves from further back, takes smaller openings, uses battery to pass)
+# risk    : how late a move is committed or abandoned in the braking zone
+# defend  : how far back a threat is defended and how readily battery is spent defending
+# consist : steadier corner exits and line (negative = bigger random throttle errors and more line wander)
+# starts  : launch reaction and how often a start goes wrong
+# ers     : general battery aggressiveness (closing and building gaps)
+# wet     : wet-weather and slide skill, through the control rating and the wet maps in variety.txt
+# The 20 full-time drivers are set from the real 2020 season: lap-1 places, passes made and suffered (lap charts, pit laps left
+# out), retirement causes, penalty points and season reviews. Sources: f1_2020/README.md.
+# Nothing here is scripted: every start, exit error and line offset is still a random roll inside these ranges.
+# Edit freely, then run INSTALL.bat (it regenerates personalities.txt).
+driver,attack,risk,defend,consist,starts,ers,wet,note,sources,population
+lewis_hamilton,0.4,0.1,0.5,0.8,0.0,0.0,0.9,champion; patient but decisive; won Turkey in the wet on worn tyres; clumsy moment with Albon in Austria,2020,f1_2020
+valtteri_bottas,-0.4,-0.3,-0.2,0.3,-0.6,-0.2,-0.6,quick alone and hesitant in traffic; lost the most places on lap 1 (-21); spun six times in Turkey,2020,f1_2020
+max_verstappen,0.9,0.5,0.8,0.5,0.1,0.3,0.5,attacks everything and defends hard; no penalty points in 2020; impatient spin in Turkey,2020,f1_2020
+alexander_albon,0.6,0.4,-0.2,-0.35,-0.4,0.1,-0.2,most passes in the 2020 lap charts; often after a bad start; most penalty points of the listed drivers (7); spins at Imola and in Turkey,2020,f1_2020
+charles_leclerc,0.7,0.5,0.5,0.2,0.3,0.1,0.3,drags a slow Ferrari up the order; first-lap contact in Styria and Sakhir; crash at Monza,2020,f1_2020
+sebastian_vettel,0.0,0.1,0.2,-0.4,-0.3,0.0,0.5,uncomfortable year with several spins and poor starts; podium in wet Turkey,2020,f1_2020
+lando_norris,0.3,0.05,0.2,0.4,0.0,0.0,0.2,measured; strong late-race moves in Austria and Styria,2020,f1_2020
+carlos_sainz-jr,0.45,0.1,0.3,0.35,0.5,0.0,0.4,gained 16 to 17 places on lap 1; passed four times more than he was passed; crashed in Russia,2020,f1_2020
+daniel_ricciardo,0.65,0.25,0.2,0.5,0.4,0.0,0.0,late clean lunges; steady points; good first laps (+14),2020,f1_2020
+esteban_ocon,0.1,0.0,0.45,0.2,-0.25,0.0,0.1,back after a year out; stubborn defender; lost places on lap 1,2020,f1_2020
+sergio_perez,0.65,0.2,0.6,0.5,-0.1,0.0,0.5,passed 49 times and lost 15; last to first at Sakhir; second in wet Turkey; saves tyres,2020,f1_2020
+lance_stroll,0.3,0.35,0.0,-0.3,0.35,0.0,0.6,good launches; pole in wet Turkey; clumsy hits on Norris in Portugal,2020,f1_2020
+pierre_gasly,0.5,0.15,0.4,0.5,0.2,0.0,0.1,one of the best of 2020; Monza win; no penalty points,2020,f1_2020
+daniil_kvyat,0.3,0.2,0.1,0.1,-0.25,0.0,0.1,solid in races; good restart pass at Imola; loses places on lap 1,2020,f1_2020
+kimi_raikkonen,0.1,-0.15,0.3,0.0,0.45,0.0,0.2,gains at starts (+17 to 19) and races cleanly; late-braking mistake into Russell at the Nurburgring,2020,f1_2020
+antonio_giovinazzi,0.1,0.2,0.2,-0.2,0.9,0.0,0.1,most places gained on lap 1 of anyone (+46); crash at Spa,2020,f1_2020
+romain_grosjean,0.2,0.5,0.5,-0.6,0.0,0.0,-0.1,frequent spins and contact; moves around when defending,2020,f1_2020
+kevin_magnussen,0.5,0.5,0.9,-0.1,0.8,0.0,0.1,second most lap-1 gains (+36 to 41); the hardest defender in the midfield,2020,f1_2020
+george_russell,0.35,0.15,0.4,0.1,-0.15,0.0,0.2,gets a slow car into fights; crashed behind the safety car at Imola,2020,f1_2020
+nicholas_latifi,-0.2,-0.1,0.0,-0.1,0.4,0.0,-0.2,rookie; careful; decent first laps (+22),2020,f1_2020
+fernando_alonso,0.6,0.4,0.8,0.6,0.5,0.3,0.6,racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one,1;3;4;5;14,historical
+felipe_massa,0.1,0.0,0.4,0.1,0.3,0.0,0.3,legend: solid defender,9,historical
+jolyon_palmer,0.0,0.0,0.0,-0.2,0.0,0.0,0.0,neutral; average error rate,8,historical
+marcus_ericsson,-0.1,0.0,0.1,0.0,0.0,0.0,0.0,neutral; steady,8,historical
+nico_hulkenberg,0.2,0.0,0.3,0.3,0.0,0.0,0.1,consistent; tidy midfield racer,8,historical
+pascal_wehrlein,0.1,0.1,0.2,0.0,0.0,0.0,0.0,neutral,8,historical
+stoffel_vandoorne,-0.1,-0.1,0.0,0.1,0.0,0.0,0.0,2017-18 F1 driver: tidy; estimate,2020,historical
+arron_barnes,0.0,-0.3,-0.2,0.3,0.3,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+martin_giles,-0.2,0.3,0.1,-0.0,-0.1,-0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+alex_murray,0.2,-0.0,0.3,0.1,0.2,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+lucas_roth,0.0,0.3,-0.1,-0.3,0.1,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+igor_correia,-0.2,-0.1,0.1,0.0,-0.1,-0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+sophie_levasseur,0.2,-0.2,-0.1,0.1,-0.3,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+jonas_schiffer,-0.1,0.2,-0.2,0.0,-0.1,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+alain_forest,-0.0,-0.1,0.0,-0.1,-0.2,-0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+jay_letourneau,0.3,-0.2,0.2,0.1,0.0,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+esto_saari,0.1,-0.2,-0.2,-0.2,0.3,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+yasar_atiyeh,0.2,0.1,-0.1,0.1,-0.3,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+callisto_calabresi,0.3,0.1,-0.1,-0.2,0.0,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+naota_izumi,-0.1,-0.2,-0.2,-0.3,0.2,-0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+howard_clarke,-0.1,0.2,0.1,-0.1,-0.1,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+lars_kaufmann,0.3,0.3,-0.1,-0.2,-0.2,0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+marie_laursen,-0.1,0.3,-0.2,0.1,0.2,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+flavio_nieves,0.1,0.3,-0.1,-0.3,-0.1,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+peter_belousov,0.0,0.3,0.1,0.3,-0.0,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+klimek_michalski,-0.0,-0.1,-0.1,0.0,-0.1,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+santiago_moreno,-0.0,-0.0,-0.3,0.1,0.2,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+benjamin_coppens,0.2,0.2,0.2,-0.1,-0.2,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+noah_visser,-0.0,-0.0,0.3,0.3,-0.2,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+gert_waldmuller,-0.3,0.3,-0.3,-0.1,-0.1,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+julian_quesada,-0.2,-0.1,-0.2,-0.2,-0.2,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+daniel_jones,-0.1,0.2,-0.2,0.0,-0.2,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+artem_markelov,0.2,-0.2,-0.1,0.0,0.0,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+tadasuke_makino,-0.1,-0.1,0.1,-0.2,0.2,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+sean_gelael,0.1,-0.1,-0.3,0.1,-0.2,0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+nyck_de-vries,0.0,0.2,0.2,-0.1,-0.3,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+jack_aitken,0.1,-0.1,-0.1,0.0,-0.2,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+maximilian_gunther,-0.0,-0.2,0.1,0.0,0.1,0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+nirei_fukuzumi,-0.1,0.3,-0.3,0.1,-0.0,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+luca_ghiotto,-0.0,-0.1,0.1,0.3,-0.1,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+sergio_sette-camara,-0.1,-0.2,0.3,0.2,-0.2,0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+louis_deletraz,0.2,0.0,-0.1,-0.2,0.0,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+antonio_fuoco,0.1,0.0,-0.1,0.2,0.0,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+brendon_hartley,-0.1,0.1,0.0,-0.1,-0.1,0.0,0.0,2018 F1 driver: endurance racer; estimate,2020,historical
+sergey_sirotkin,0.0,0.1,0.2,0.0,0.0,0.0,0.0,2018 F1 driver: hard to pass in a slow car; estimate,2020,historical
+dorian_boccolacci,0.1,-0.0,-0.3,-0.2,-0.2,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+niko_kari,-0.2,-0.3,0.1,-0.2,-0.2,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+roberto_merhi,-0.1,0.2,-0.2,0.3,0.2,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+arjun_maini,-0.1,-0.3,-0.3,-0.3,-0.1,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+alessio_lorandi,-0.1,0.0,0.2,-0.1,-0.2,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+ruben_meijer,0.2,-0.3,-0.3,-0.0,-0.1,0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+rashid_nair,0.0,-0.3,-0.1,0.0,0.0,-0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+jack_tremblay,0.1,-0.1,-0.3,0.1,-0.1,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+devon_butler,0.3,-0.3,0.2,-0.0,0.2,0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+lukas_weber,-0.2,0.1,-0.1,0.0,-0.0,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+robert_kubica,-0.2,-0.2,0.1,0.3,0.0,0.0,0.2,two stand-in weekends in 2021; decent and tidy,1,f1_2020_reserve
+alain_prost,0.2,-0.3,0.4,0.9,0.4,0.0,-0.3,legend: The Professor; smooth; calculated moves,9,historical
+ayrton_senna,1.0,0.8,0.8,0.4,0.6,0.3,1.0,legend: if you no longer go for a gap... the archetypal attacker,9,historical
+nobuharu_matsushita,-0.2,-0.1,-0.0,0.2,-0.3,-0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+nikita_mazepin,0.6,0.7,0.7,-0.1,0.3,0.0,0.0,2020 F2: fast and rough; repeated penalties for blocking; estimate from results,2020,f2_2020
+guanyu_zhou,0.3,0.3,0.1,-0.4,0.0,0.0,0.0,F2 2021: fast but inconsistent; spins at Silverstone and Sochi,10;11,f2_2020
+mick_schumacher,0.3,0.0,0.3,0.5,0.7,0.0,0.1,2020 F2 champion through consistency and excellent starts; estimate from results,2020,f2_2020
+callum_ilott,0.2,-0.2,0.2,0.1,0.1,-0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+juan-manuel_correa,-0.2,0.2,0.3,-0.3,0.0,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+jordan_king,0.2,-0.2,0.1,0.2,0.0,-0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+mahaveer_raghunathan,0.3,0.3,-0.0,0.1,0.2,-0.0,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+tatiana_calderon,0.1,-0.3,-0.3,0.1,0.1,-0.1,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+anthoine_hubert,0.2,0.1,0.1,0.1,-0.2,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+giuliano_alesi,-0.1,0.1,0.2,0.1,0.2,0.3,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+ralph_boschung,0.0,0.0,0.2,-0.2,0.0,0.0,0.0,F2 2021: kept it off the barriers in Monaco but some self-inflicted errors,11,f2_2020
+michael_schumacher,0.7,0.6,1.0,0.6,0.4,0.2,1.0,legend: ruthless defender and attacker,9,historical
+dan_ticktum,0.5,0.5,0.4,-0.4,0.0,0.0,0.0,F2 2021: regular podiums but many on-track scrapes,10;11,f2_2020
+marcus_armstrong,0.2,0.1,0.1,0.0,0.0,0.0,0.0,F2 2021: neutral,10,f2_2020
+christian_lundgaard,0.2,0.1,0.2,0.0,0.0,0.0,0.0,F2 2021: neutral,10,f2_2020
+yuki_tsunoda,0.6,0.3,0.2,0.1,-0.1,0.0,0.4,2020 F2: third as a rookie; strong tyre use and late charges; estimate from results,2020,f2_2020
+jehan_daruvala,0.4,0.2,0.1,0.0,0.0,0.0,0.0,F2 2021: strong sprint-race attacks; faded late season,10;11,f2_2020
+guilherme_samaia,-0.2,0.0,0.0,-0.3,0.0,0.0,0.0,F2 2021: neutral-low,10,f2_2020
+pedro_piquet,-0.2,0.1,-0.1,0.2,-0.2,0.2,0.0,no source: small fixed traits drawn from the name so the field is not identical,-,synthetic
+felipe_drugovich,0.1,0.0,0.2,0.4,0.0,0.0,0.0,F2 2021: consistent points scorer,10,f2_2020
+robert_shwartzman,0.3,0.0,0.3,0.6,0.0,0.0,0.0,F2 2021: metronomically consistent; strong sprint racer,10;11,f2_2020
+roy_nissany,-0.2,0.1,0.0,-0.5,-0.2,0.0,0.0,F2 2021: off the pace; incident-prone,10,f2_2020
+marino_sato,-0.1,0.0,0.0,-0.2,0.0,0.0,0.0,F2 2021: neutral-low,10,f2_2020

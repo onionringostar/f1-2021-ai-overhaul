@@ -153,10 +153,9 @@ cannot tell us about them:
 
 **[2020 confirmed]** In F1 2020, the car-to-car buffer came from four heat-vision keys (`min/max_vehicle_buffer_space`,
 `min/max_vehicle_buffer_radius`). Function `0x1401C2A30` blends space between min and max by the current corner radius,
-then scales it. None of the four is in F1 2020's database, so every one reads as 0, and **F1 2020's AI ran with no extra
-vehicle buffer at all**. F1 2021 replaced them with the speed-based `vehicle_buffer` graph (0.4 at low speed to 0.3 at
-high speed). **[2021 likely]** that graph is the main car-to-car spacing value for awareness, which supports the
-racecraft preset's use of it.
+then scales it by the car's width. **Corrected 2026-12-22:** all four are in F1 2020's database (this page used to say they
+were missing and read as 0; they were only absent from `names.txt`). Stock is 0.25 up to 100 m radius rising to 0.30 from 500 m, so
+F1 2020 keeps less room in tight corners. F1 2021's `vehicle_buffer` graph runs the other way (0.4 down to 0.3).
 
 ### Which code reads each key (F1 2020)
 

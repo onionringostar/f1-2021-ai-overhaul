@@ -50,15 +50,18 @@ import shutil
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import game  # noqa: E402  (F1 2021 unless F1_MOD_GAME=2020)
+
 KEY = b"01AA2A44c7PxA6v23AL0INY7sA1Ab7"
 KEY_START = 10
 FNV_BASIS = 0xCBF29CE484222325
 FNV_PRIME = 0x100000001B3
 MASK64 = (1 << 64) - 1
 DB_REL = os.path.join("game_package", "gamedatabases", "gamedatabases.bin")
-STOCK_SHA256 = {"f14e5178ad0d6f231863cbe9b3adc7b4f6d78612a1d108f95a53805992c0d4e2": "1.18.874931"}
+STOCK_SHA256 = game.STOCK_DB
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT = os.path.dirname(os.path.dirname(HERE))
+PROJECT = game.HOME
 BACKUP_DIR = os.path.join(PROJECT, "backups", "gamedb")
 TYPE_NAMES = {0: "int", 1: "float", 2: "string", 3: "text", 4: "id", 5: "bool", 6: "bool", 8: "numlist",
               9: "graph", 11: "int", 12: "int", 13: "strlist", 14: "vector", 17: "list", 18: "list"}
