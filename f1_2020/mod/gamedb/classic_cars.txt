@@ -1,0 +1,227 @@
+# F1 2020 classic cars: one block per car. Stock gives all of them the same AI driving values, whatever the year.
+# These lines replace the general car lines of the other files, for the classic cars only. Factors are on the original value.
+# Only the 20 cars that ship with the game are here. The sources are in docs/F1_2020_CLASSICS.md.
+#
+#   traction_control.grip_atc_strength   how much the AI's hidden traction control helps, by grip. Stock: full help up to 80% grip and
+#                                        none at 100%, on every classic, so most of it shows in the wet and on worn tyres.
+#                                          years with traction control (1992, 2003-07): help stays on at high grip too
+#                                          years without it: x0.75 (1988-2000), x0.70 (2008-10: standard control unit)
+#                                          (modern cars in this mod are at 0.61, so no classic is made wilder than those)
+#   exit_fallibility.max_throttle_error  biggest throttle mistake on a corner exit. Manual gearbox and no aids: more. Traction control: less.
+#   downforce_loss.speed_removal         corner speed the AI gives up in another car's dirty air (up to 4.6% in stock, read in code
+#                                        0x1401930E8). Set by how many passes a race really had: 1990-91 31, 1992 25, 1994-95 18,
+#                                        1996-98 12-16, 2000 16, 2003 19, 2004-08 11-16, 2009 13, 2010 24.
+#   drafting_an_ai...gain_needed         speed gain that makes it worth moving into the tow. No classic has DRS, so in the years when the
+#                                        tow decided races the AI uses it for a smaller gain.
+#   damage_settings.aero_*               pace lost with a broken wing. Grows with how much the cars of that year leaned on their wings.
+#
+# 1988 McLaren MP4/4: turbo, H-pattern manual gearbox, no traction control
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.25
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.45
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_88}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.15
+#
+# 1990 McLaren MP4/5B: V10, H-pattern manual gearbox, no traction control
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.25
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.45
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_90}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.15
+#
+# 1990 Ferrari 641: V12, paddle-shift gearbox, no traction control
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.75
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.15
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.15
+entrants.vehicles.vehicle_{c_ferrari_90}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.15
+#
+# 1991 McLaren MP4/6: V12, last title won with a manual gearbox
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.25
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.45
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_91}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.15
+#
+# 1991 Jordan 191: V8 with less power, manual gearbox
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.75
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.15
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.15
+entrants.vehicles.vehicle_{c_jordan_91}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.15
+#
+# 1992 Williams FW14B: active suspension, paddle shift and traction control
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.traction_control.grip_atc_strength = @v2@minx:0,maxx:1,miny:0,maxy:1,0:1,0:1,0.1:1,0.2:1,0.3:1,0.4:1,0.5:1,0.6:1,0.7:1,0.8000001:1,0.9000001:0.8,1:0.6,1:0.6
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 0.75
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 0.95
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 0.85
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.2
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.2
+entrants.vehicles.vehicle_{c_williams_92}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.2
+#
+# 1994 Benetton B194: driver aids banned; use of hidden software was never proven at the time
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.2
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.4
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4.5
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.25
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.25
+entrants.vehicles.vehicle_{c_benetton_94}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.25
+# Stock marks this one classic as having DRS, which came in 2011. No other classic has it.
+entrants.vehicles.vehicle_{c_benetton_94}.drs_capable = False
+#
+# 1995 Benetton B195: driver aids banned, 3-litre engine
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4.5
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.25
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.25
+entrants.vehicles.vehicle_{c_benetton_95}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.25
+#
+# 1996 Williams FW18: driver aids banned; the hardest years to pass start here
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.2
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.25
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.25
+entrants.vehicles.vehicle_{c_williams_96}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.25
+#
+# 1998 McLaren MP4-13: first year of narrow cars and grooved tyres
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.2
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.4
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.25
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.25
+entrants.vehicles.vehicle_{c_mclaren_98}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.25
+#
+# 2000 Ferrari F1-2000: V10, grooved tyres, the last full year of the ban
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.75
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.1
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.3
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.3
+entrants.vehicles.vehicle_{c_ferrari_00}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.3
+#
+# 2003 Williams FW25: 900 hp V10, traction control legal
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.traction_control.grip_atc_strength = @v2@minx:0,maxx:1,miny:0,maxy:1,0:1,0:1,0.1:1,0.2:1,0.3:1,0.4:1,0.5:1,0.6:1,0.7:1,0.8000001:1,0.9000001:0.8,1:0.6,1:0.6
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 0.8
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.0
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_williams_03}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2004 Ferrari F2004: traction control legal, launch control gone
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.traction_control.grip_atc_strength = @v2@minx:0,maxx:1,miny:0,maxy:1,0:1,0:1,0.1:1,0.2:1,0.3:1,0.4:1,0.5:1,0.6:1,0.7:1,0.8000001:1,0.9000001:0.8,1:0.6,1:0.6
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 0.75
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 0.95
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.1
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_04}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2006 Renault R26: V8, traction control legal
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.traction_control.grip_atc_strength = @v2@minx:0,maxx:1,miny:0,maxy:1,0:1,0:1,0.1:1,0.2:1,0.3:1,0.4:1,0.5:1,0.6:1,0.7:1,0.8000001:1,0.9000001:0.8,1:0.6,1:0.6
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 0.7
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 0.9
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.1
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_renault_06}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2007 Ferrari F2007: last year of traction control
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.traction_control.grip_atc_strength = @v2@minx:0,maxx:1,miny:0,maxy:1,0:1,0:1,0.1:1,0.2:1,0.3:1,0.4:1,0.5:1,0.6:1,0.7:1,0.8000001:1,0.9000001:0.8,1:0.6,1:0.6
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 0.7
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 0.9
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.15
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_07}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2008 McLaren MP4-23: traction control banned again, grooved tyres, most wings and flaps
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.7
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.15
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.35
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.2
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_mclaren_08}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2009 Brawn BGP 001: slicks back, wings cut, double diffuser
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.7
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.05
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.3
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.downforce_loss.speed_removal_percentage *= 1.1
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_brawn_09}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2010 Red Bull RB6: slicks, full fuel tanks at the start
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.7
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.05
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.3
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4.5
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_redbull_10}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2010 McLaren MP4-25: as above, F-duct
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.7
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.05
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.3
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4.5
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_mclaren_10}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# 2010 Ferrari F10: as above
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.traction_control.grip_atc_strength *= 0.7
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_dry *= 1.05
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.exit_fallibility.max_throttle_error_by_grip_wet *= 1.3
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.drafting.drafting_an_ai.draft_potential_speed_gain_needed = 4.5
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.damage_settings.aero_speed_reduction_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.damage_settings.aero_brake_distance_increase_factor *= 1.35
+entrants.vehicles.vehicle_{c_ferrari_10}.ai_vehicle_config.damage_settings.aero_radius_modifier *= 1.35
+#
+# Tyre life per track, classic table only (modern and F2 races use their own tables). The numbers are laps. In the classic table the four
+# short layouts have a copy of the full circuit's laps, so tyres last only half the distance there. Scaled with the same
+# short/full ratio as the modern table. This also applies to the player's classic car.
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_21.Softer = 40    # bahrain_pad, was 31
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_21.Medium = 35
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_21.Harder = 34
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_21.Intermediate = 46
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_21.Wet = 45
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_22.Softer = 34    # silverstone_int, was 30
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_22.Medium = 33
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_22.Harder = 32
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_22.Intermediate = 44
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_22.Wet = 43
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_23.Softer = 57    # texas_nat, was 44
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_23.Medium = 57
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_23.Harder = 57
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_23.Intermediate = 70
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_23.Wet = 65
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_24.Softer = 45    # suzuka_east, was 28
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_24.Medium = 38
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_24.Harder = 38
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_24.Intermediate = 52
+tyres.tyre_wear_scales.TrackTyreWearScaleSet_2.track_tyre_wear_scale_24.Wet = 51

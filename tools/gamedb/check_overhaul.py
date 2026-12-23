@@ -15,6 +15,7 @@ Builds the presets on top of the stock database in memory (nothing is written) a
     for any characteristic (driver differences kept);
   * no number outside canned_events changes by more than x3 or below x0.33 of stock (catches typos; canned events
     are covered by the rule above: natural_mistakes deliberately zeroes scripted spin-outs and multiplies lock-up odds);
+  * classic_cars.txt (F1 2020) only touches classic cars and the classic tyre table, never a modern car;
   * in-race lap-time variations are between 0.5 and 3 s.
 Exit code 0 = all checks passed.
 """
@@ -65,6 +66,12 @@ def main(argv):
             a, b = float(old), float(new)
             if a != 0 and not (0.33 <= b / a <= 3.0):
                 problems.append("big jump %s %s -> %s (%s)" % (name, old, new, src))
+        if src.startswith("classic_cars.txt"):
+            car = re.match(r"entrants\.vehicles\.vehicle_\d+\.", name)
+            table = re.match(r"tyres\.tyre_wear_scales\.TrackTyreWearScaleSet_\d+\.", name)
+            ident = stock.get((car or table).group(0) + "_metadata_") if car or table else ""
+            if not (ident.startswith("c_") if car else ident == "classic"):
+                problems.append("classic setting reaches a modern race: %s (%s)" % (name, src))
         if "lap_time_variations" in name and name.endswith(".value") and not 0.5 <= float(new) <= 3.0:
             problems.append("lap-time variation out of range: %s = %s" % (name, new))
 

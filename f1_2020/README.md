@@ -1,4 +1,4 @@
-# F1 2020 AI overhaul v1 (beta)
+# F1 2020 AI overhaul v1.1 (beta)
 
 The F1 2021 mod's idea, rebuilt for **F1 2020 (PC, offline single-player only)**: AI drivers that see each other, race hard
 but leave room, make mistakes under pressure, and break down now and then. Nothing is scripted. Every value was checked
@@ -7,13 +7,13 @@ against F1 2020's own database and program code. **It has not been raced yet.** 
 ## Install
 1. Close F1 2020. Unzip the release into a folder that is not read-only. It needs about 2.5 GB free for the saved originals.
 2. Double-click `INSTALL.bat`, then type or paste your F1 2020 folder (the one that holds `F1_2020_dx12.exe` or `F1_2020.exe`).
-3. Wait for `check_overhaul: OK` and `Installed: overhaul v1`. Keep the AI difficulty slider at 100 or lower: above that the
+3. Wait for `check_overhaul: OK` and `Installed: overhaul v1.1`. Keep the AI difficulty slider at 100 or lower: above that the
    game makes AI cars lighter. 25% races were the tuning target.
 4. To undo everything, close the game and double-click `RESTORE.bat`.
 
 Nothing is installed on Windows. F1 2021 and its mod are not touched. Installing twice never stacks.
 
-## What it changes (3637 database values, 11 track files)
+## What it changes (3763 database values, 11 track files)
 **Awareness and room**
 - The space the AI keeps around other cars was smallest in tight corners (0.25 of a car's width, 0.30 on straights), so cars
   turned in on each other at hairpins. It is now 0.40 and 0.33. F1 2021 made the same turn-around.
@@ -33,6 +33,14 @@ Nothing is installed on Windows. F1 2021 and its mod are not touched. Installing
 - Mechanical retirements are random: 0 to 2 in a 25% or 50% race, 0 to 3 in a full one. The real season had 29 in 17 races.
   Stock forced at least one at many tracks. A race can also have one random slow puncture or burst; stock has none.
 - Damaged wings cost the AI more pace. Off the racing line there is a little less grip, for you too.
+
+**Classic cars (new in v1.1)**
+- Each of the 20 classic cars has its own AI settings, based on its season. Cars with real traction control (1992, 2003-07) leave corners
+  cleanly. The others make more mistakes on the throttle, most of all the manual-gearbox McLarens of 1988-91.
+- Following closely is easiest in the 1988-92 cars and hardest in 1996-98 and 2008, in the order of real passes per race.
+- Tyres on the four short layouts now last the right number of laps for classics (yours too), and the 1994 Benetton loses the DRS it never had.
+- Passing zones, lock-up odds and the number of breakdowns are shared by all cars in this game, so they are the same as in modern races.
+  Modern cars are exactly as in v1. Facts and sources: `docs/F1_2020_CLASSICS.md` in the repository.
 
 **Tracks**
 - F1 2020 bans passing or defending at real passing spots on six circuits, exactly like F1 2021: Monza Roggia and Ascari, Montreal's final
