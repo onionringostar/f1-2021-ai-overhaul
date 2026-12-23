@@ -43,6 +43,7 @@ PRESETS = [p for p in (
     'mod/gamedb/natural_mistakes.txt',  # scripted spin-outs off, pressure lock-ups by track
     'mod/gamedb/organic.txt',           # bigger in-race pace swings, line variety, exit slides
     'mod/gamedb/tyres_pit_damage.txt',  # AI tyre wear, per-driver pit strategy, wing-damage response, off-line grip
+    'mod/gamedb/classic_cars.txt',      # F1 2020 only: each classic car by its year; stays last
 ) if p not in gm.NOT_USED]
 DB_BACKUP = os.path.join(ROOT, 'backups', 'gamedb', 'gamedatabases.bin.original')
 ZONE_BACKUP = os.path.join(ROOT, 'backups', gm.ASSETS)

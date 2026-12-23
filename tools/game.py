@@ -23,10 +23,10 @@ if KEY == '2021':
             'carlos_sainz-jr pierre_gasly yuki_tsunoda fernando_alonso esteban_ocon sebastian_vettel lance_stroll '
             'kimi_raikkonen antonio_giovinazzi george_russell nicholas_latifi mick_schumacher nikita_mazepin').split()
     ONLY_CHANGED_TRACKS = False
-    NOT_USED = ()
+    NOT_USED = ('mod/gamedb/classic_cars.txt',)  # F1 2021 has no drivable classic cars
 elif KEY == '2020':
     TITLE = 'F1 2020'
-    VERSION = 'v1'
+    VERSION = 'v1.1'
     EXES = ('F1_2020_dx12.exe', 'F1_2020.exe')
     ASSETS = '2020_asset_groups'
     STOCK_DB = {'3c140ef3bad0e20d537df7fe0bbb3f740693bd33acc89b06f2071d4560c39a7f': 'F1 2020, last version'}
