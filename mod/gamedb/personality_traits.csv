@@ -13,20 +13,20 @@
 driver,attack,risk,defend,consist,starts,ers,wet,note,sources,population
 lewis_hamilton,0.4,0.1,0.5,0.7,0.3,0.0,0.7,complete racer; patient but decisive; a few errors in 2021 (Imola gravel; Baku brake switch),1;4;12;13;14,f1_2021
 valtteri_bottas,-0.3,-0.3,-0.1,0.4,-0.4,-0.2,-0.2,tidy but reluctant attacker; poor launches cost him (Imola crash; Hungary T1 pile-up),1;4;12,f1_2021
-max_verstappen,0.9,0.6,0.9,0.4,0.3,0.3,0.9,relentless attacker and uncompromising defender; contact-heavy title fight (Monza; Jeddah),1;4;12;14,f1_2021
-sergio_perez,0.5,0.35,0.8,0.0,0.4,0.0,-0.1,strong racecraft; time-sapping defence vs Hamilton in Abu Dhabi; inconsistent qualifying,1;12;14;16,f1_2021
-charles_leclerc,0.6,0.4,0.3,0.2,0.4,0.1,0.5,brave late braker; Monaco Q3 crash and second-highest crash bill; steadiest race laps of 2021 and no penalty points,1;4;12;14;16,f1_2021
-carlos_sainz-jr,0.3,0.0,0.2,0.4,0.3,0.0,0.3,consistent and improving all year; a few mistakes,1;14;15,f1_2021
-lando_norris,0.3,0.0,0.2,0.4,0.1,0.0,0.6,measured attacker; consistently ahead of team-mate,1;12;14,f1_2021
-daniel_ricciardo,0.7,0.25,0.1,0.1,0.3,0.0,0.1,late-braking lunges but clean (no penalty points in 2021; low crash bill); canny race execution (Monza win from a strong start),1;14;16,f1_2021
-fernando_alonso,0.6,0.4,0.8,0.6,0.5,0.3,0.6,racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one,1;3;4;5;14,f1_2021
-esteban_ocon,0.1,0.0,0.7,0.4,0.2,0.0,0.4,stubborn defender (Hungary win); lowest crash bill of 2021,1;4;14,f1_2021
-pierre_gasly,0.4,0.2,0.3,0.3,-0.3,0.0,0.3,quick and tidy in races but lost the most places on lap 1 of anyone in 2021 (31),1;2,f1_2021
-yuki_tsunoda,0.4,0.6,-0.2,-0.55,-0.1,0.1,-0.3,rookie: quick and brave but ruined weekends with mistakes (Imola Q1; Baku wall); most penalty points of 2021 (8),1;4;7;12;14;16,f1_2021
-sebastian_vettel,0.4,0.05,0.2,-0.1,0.35,0.0,0.5,most on-track overtakes of 2021 (132; Overtake Award); a few errors (rear-ended Ocon in Bahrain; Silverstone spin) but third-lowest crash bill,1;14;15;16,f1_2021
-lance_stroll,0.3,0.2,0.0,-0.2,0.45,0.0,0.3,serviceable racer; known for good launches; mid-pack crash bill,1;4;14;15,f1_2021
-kimi_raikkonen,0.2,-0.2,0.3,-0.1,0.7,0.0,0.2,gained 46 places at starts in 2021 (20 more than anyone); third most overtakes (127); some needless errors and contact,1;2;14;15,f1_2021
-antonio_giovinazzi,0.0,0.0,0.1,-0.1,0.0,0.0,-0.1,strong qualifier; race pace not always convincing,1,f1_2021
+max_verstappen,0.8,0.6,0.9,0.4,0.3,0.3,0.9,relentless attacker and uncompromising defender; contact-heavy title fight (Monza; Jeddah),1;4;12;14;17,f1_2021
+sergio_perez,0.35,0.35,0.8,0.0,0.4,0.0,-0.1,strong racecraft; time-sapping defence vs Hamilton in Abu Dhabi; inconsistent qualifying,1;12;14;16;17,f1_2021
+charles_leclerc,0.5,0.4,0.2,0.2,0.4,0.1,0.5,brave late braker; Monaco Q3 crash and second-highest crash bill; steadiest race laps of 2021 and no penalty points,1;4;12;14;16;17,f1_2021
+carlos_sainz-jr,0.3,0.0,0.1,0.4,0.3,0.0,0.3,consistent and improving all year; a few mistakes,1;14;15;17,f1_2021
+lando_norris,0.5,0.0,0.45,0.4,0.1,0.0,0.6,measured attacker; consistently ahead of team-mate,1;12;14;17,f1_2021
+daniel_ricciardo,0.35,0.25,0.35,0.1,0.3,0.0,0.1,late-braking lunges but clean (no penalty points in 2021; low crash bill); canny race execution (Monza win from a strong start),1;14;16;17,f1_2021
+fernando_alonso,0.5,0.4,0.8,0.6,0.5,0.3,0.6,racecraft second to none; Hungary rearguard vs Hamilton; says starts are his strongest point; lowest crash bill but one,1;3;4;5;14;17,f1_2021
+esteban_ocon,0.0,0.0,0.6,0.4,0.2,0.0,0.4,stubborn defender (Hungary win); lowest crash bill of 2021,1;4;14;17,f1_2021
+pierre_gasly,0.55,0.2,0.45,0.3,-0.3,0.0,0.3,quick and tidy in races but lost the most places on lap 1 of anyone in 2021 (31),1;2;17,f1_2021
+yuki_tsunoda,0.25,0.6,-0.2,-0.55,-0.1,0.1,-0.3,rookie: quick and brave but ruined weekends with mistakes (Imola Q1; Baku wall); most penalty points of 2021 (8),1;4;7;12;14;16;17,f1_2021
+sebastian_vettel,0.1,0.05,0.2,-0.1,0.35,0.0,0.5,most overtakes of 2021 (132) but mostly on slower cars or from low grid slots; a few errors (rear-ended Ocon in Bahrain; Silverstone spin) but third-lowest crash bill,1;14;15;16;17,f1_2021
+lance_stroll,0.15,0.2,0.0,-0.2,0.45,0.0,0.3,serviceable racer; known for good launches; mid-pack crash bill,1;4;14;15;17,f1_2021
+kimi_raikkonen,0.3,-0.2,0.4,-0.1,0.7,0.0,0.2,gained 46 places at starts in 2021 (20 more than anyone); third most overtakes (127); some needless errors and contact,1;2;14;15;17,f1_2021
+antonio_giovinazzi,0.1,0.0,0.1,-0.1,0.0,0.0,-0.1,strong qualifier; race pace not always convincing,1;17,f1_2021
 george_russell,0.3,0.2,0.4,0.2,-0.1,0.0,0.35,clever racer; made a slow car hard to pass,1;12;14,f1_2021
 nicholas_latifi,-0.4,-0.3,-0.2,-0.4,-0.3,-0.2,-0.4,cautious; gives way easily; fourth-highest crash bill (Abu Dhabi crash),1;4;14,f1_2021
 mick_schumacher,-0.1,0.0,0.2,-0.3,0.0,0.0,-0.3,rookie: intelligent and professional but highest crash bill of 2021 (Monaco; Jeddah),1;4;12;14,f1_2021

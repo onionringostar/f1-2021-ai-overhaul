@@ -12,7 +12,7 @@ KEY = os.environ.get('F1_MOD_GAME', '2021')
 
 if KEY == '2021':
     TITLE = 'F1 2021'
-    VERSION = 'v12.1'
+    VERSION = 'v12.2'
     EXES = ('F1_2021_dx12.exe',)
     ASSETS = '2021_asset_groups'
     STOCK_DB = {'f14e5178ad0d6f231863cbe9b3adc7b4f6d78612a1d108f95a53805992c0d4e2': '1.18.874931'}
