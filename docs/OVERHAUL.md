@@ -1,4 +1,4 @@
-# The AI overhaul (current version: v12.1, 2026-12-22)
+# The AI overhaul (current version: v12.2, 2026-12-24)
 
 There is one overhaul and one set of files. `INSTALL.bat` installs it, `RESTORE.bat` puts the original game files back.
 A new version changes the files below in place and updates this page; old versions live only in git history
@@ -203,3 +203,14 @@ Every track spot, driver trait and failure number was compared with outside data
 **Checked.** Built all 24 tracks from the saved original files: no unknown values, and the only passing bans added are 11 zones on no-pass sections (Baku castle, Jeddah T22, Melbourne T11, Monaco Swimming Pool, Singapore T10, Pouhon, Blanchimont, Degner). Everything else is allowed or is the original game's own ban. Monza's Ascari keeps its ban inside the chicane, after the braking zone.
 
 Test results from v9 to v12 say nothing useful about passing. The database part of the mod is the same as v12.
+
+## v12.2 (attack and defence checked against who was passed)
+Raw overtake totals reward starting low and passing slower cars. All 22 races of 2021 were re-checked lap by lap (source 17): every change of order that was not a pit stop, lap 1 or a safety car lap, split by how strong the other car was (Mercedes and Red Bull; McLaren and Ferrari; Alpine, AlphaTauri and Aston Martin; Williams, Alfa Romeo and Haas). Passes on a car that had just lost a lot of time were set aside. The main measure: when a driver ended a lap within 1.2 s of a car from another team, how often they got past on the next lap, against the field average for the same strength of opponent (1.0 = average). Defence is measured the same way from the other side.
+
+- Vettel: 35 such passes, 22 of them on weaker cars, 4 on stronger ones; 0.77 on the main measure. Attack 0.4 -> 0.1.
+- Ricciardo 0.72 (attack 0.7 -> 0.35, defend up, 2.24), Stroll 0.93 (0.3 -> 0.15), Ocon 0.80 (0.1 -> 0.0, defend 0.7 -> 0.6), Tsunoda 0.90 (0.4 -> 0.25), Perez 0.97 (0.5 -> 0.35).
+- Norris 1.74 and Gasly 1.46: attack and defend up. Raikkonen 1.32: attack and defend up a little. Giovinazzi 1.30: attack 0.0 -> 0.1.
+- Smaller trims: Verstappen attack 0.9 -> 0.8, Alonso 0.6 -> 0.5, Leclerc 0.6 -> 0.5 (defend 0.3 -> 0.2), Sainz defend 0.2 -> 0.1.
+- Unchanged: Hamilton, Bottas, Russell, Latifi, Mick Schumacher, Mazepin. The slowest cars have too few chances to judge, and Haas was far slower than the other two cars in its group.
+
+Limits: car speed still differs inside a group, and tyres and strategy are not separated out, so traits moved only part of the way. Not raced.

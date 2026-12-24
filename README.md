@@ -22,7 +22,7 @@ checked by script, but only partly raced in the game, so expect rough edges and 
 
 Installing again never stacks: every install starts from the backed-up original. To update, unzip the new version over the old folder. A new folder works too: `INSTALL.bat` finds the earlier copy next to it (or asks where it is), puts your original files back from there and then installs.
 
-## What it does (v1 to v12.1)
+## What it does (v1 to v12.2)
 **Awareness and racing room**
 - AI looks further ahead, keeps a bigger safety bubble, leaves a car's width when defending, and gives more room side by side and when pulling out.
 - v11: AI checks more carefully for a car beside or behind before it pulls out to pass or defend (earlier versions had this setting the wrong way round).
@@ -35,6 +35,7 @@ Installing again never stacks: every install starts from the backed-up original.
 
 **Drivers and variety**
 - 114 drivers have personalities (attack, risk, defend, consistency, starts, ERS use, wet skill) based on real form. It also covers legends and F2 drivers, and replaces placeholder ratings for Tsunoda, Schumacher and Mazepin.
+- v12.2: attack and defence re-checked against who each driver passed, so big overtake totals from slower cars no longer count in full (Vettel, Ricciardo, Stroll and others toned down; Norris and Gasly up).
 - Wet, slide and throttle confidence scale with each driver's control; drivers pounce on a rival's mistake at different speeds.
 - Bigger in-race pace swings, more varied lines and corner-exit slides. No two races are the same.
 
@@ -57,7 +58,7 @@ AI pace in this game comes from a target lap time set by the AI Difficulty slide
 - Dirty air and slipstream strength live in the car physics files and are not edited.
 - Pit strategy and safety-car restart variety are not reachable (the strategy settings only drive your race engineer's advice).
 - Which car fails and when is a random draw inside the game; the mod sets how many there can be.
-- v8 to v12.1 have not been raced in a measured test yet. Report anything odd, including a crash on a track load (then run `RESTORE.bat`).
+- v8 to v12.2 have not been raced in a measured test yet. Report anything odd, including a crash on a track load (then run `RESTORE.bat`).
 
 ## Files
 | File | What it does |

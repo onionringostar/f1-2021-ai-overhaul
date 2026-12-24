@@ -94,6 +94,7 @@ by the developers and are separate from this preset.
 14. Lap-by-lap 2021 race data (FastF1 export, https://huggingface.co/datasets/SeanKuo2006/F1-Telemetry-Data): places gained or lost on lap 1 against the grid, and lap-time scatter in clean running.
 15. Overtake Award 2021, on-track overtakes (Vettel 132, Alonso 128, Raikkonen 127, Stroll 118, Sainz 116, Perez 115, Ricciardo 112, Tsunoda 110): https://en.wikipedia.org/wiki/Overtake_Award
 16. RacingNews365, 2021 penalty points (Tsunoda 8, Perez and Verstappen 7, Vettel, Latifi and Mazepin 6; none for Ricciardo, Leclerc, Sainz and Schumacher): https://racingnews365.com/who-scored-the-most-penalty-points-during-the-2021-f1-season
+17. Lap-by-lap 2021 positions, lap times and pit stops (Jolpica F1 API, https://api.jolpi.ca/ergast/f1/2021/), analysed by opponent car strength; see OVERHAUL.md, v12.2.
 Wet values for legends and drivers outside 2021 are general reputation (Senna, Schumacher, Button strongest; Prost weakest).
 
 ## Possible v2 levers
